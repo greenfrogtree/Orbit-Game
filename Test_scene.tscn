@@ -1,3 +1,61 @@
-[gd_scene format=3 uid="uid://6gwhwgxxe3m6"]
+[gd_scene load_steps=9 format=3 uid="uid://6gwhwgxxe3m6"]
+
+[ext_resource type="Texture2D" uid="uid://qdwj74btuf6w" path="res://Goblin.ase" id="1_3kklm"]
+[ext_resource type="Texture2D" uid="uid://dchpmjm8unbjl" path="res://TestSquare.aseprite" id="1_v687w"]
+[ext_resource type="Script" path="res://Planet.gd" id="1_yvqut"]
+[ext_resource type="Script" path="res://TestSquare.gd" id="2_p2pe0"]
+[ext_resource type="Texture2D" uid="uid://cl3ntw6xcpil2" path="res://SmallWatermelon.aseprite" id="3_r2ou5"]
+[ext_resource type="Script" path="res://PPLayer.gd" id="6_jmdh7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_b8bbo"]
+radius = 6.0
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_kla0c"]
+viewport_path = NodePath("PPLayer/SubViewport")
 
 [node name="Node2D" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(240, 135)
+
+[node name="Planet" type="CharacterBody2D" parent="."]
+position = Vector2(99, 147)
+script = ExtResource("1_yvqut")
+
+[node name="SmallWatermelon2" type="Sprite2D" parent="Planet"]
+texture = ExtResource("3_r2ou5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Planet"]
+shape = SubResource("CircleShape2D_b8bbo")
+
+[node name="Label" type="Label" parent="Planet"]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Goblin" type="Sprite2D" parent="."]
+position = Vector2(87.0466, 67)
+texture = ExtResource("1_3kklm")
+
+[node name="TestSquare" type="Sprite2D" parent="." groups=["pp"]]
+position = Vector2(240, 135)
+scale = Vector2(1.77096, 1.77096)
+texture = ExtResource("1_v687w")
+script = ExtResource("2_p2pe0")
+
+[node name="PPLayer" type="CanvasLayer" parent="." node_paths=PackedStringArray("MainCam", "PPCam")]
+script = ExtResource("6_jmdh7")
+MainCam = NodePath("../Camera2D")
+PPCam = NodePath("SubViewport/PPCamera")
+
+[node name="SubViewport" type="SubViewport" parent="PPLayer"]
+transparent_bg = true
+canvas_item_default_texture_filter = 0
+size = Vector2i(480, 270)
+
+[node name="PPCamera" type="Camera2D" parent="PPLayer/SubViewport"]
+
+[node name="TextureRect" type="TextureRect" parent="PPLayer"]
+texture_filter = 1
+offset_right = 40.0
+offset_bottom = 40.0
+texture = SubResource("ViewportTexture_kla0c")
