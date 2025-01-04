@@ -1,0 +1,135 @@
+[gd_scene load_steps=8 format=3 uid="uid://d4k0epfwpj2p"]
+
+[ext_resource type="Script" path="res://Planet.gd" id="1_hsqjw"]
+[ext_resource type="Texture2D" uid="uid://dj2wl5ysotekk" path="res://Moon.png" id="2_q2dsd"]
+[ext_resource type="Script" path="res://Moon.gd" id="3_5u0pg"]
+[ext_resource type="Texture2D" uid="uid://bvc6kxhr54hik" path="res://Spike.png" id="4_fbiao"]
+[ext_resource type="Texture2D" uid="uid://bg86dtxae6bna" path="res://Slot.png" id="5_mawqu"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qulei"]
+radius = 6.0
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_n1scx"]
+viewport_path = NodePath("SubViewport")
+
+[node name="Player" type="CharacterBody2D"]
+position = Vector2(99, 147)
+script = ExtResource("1_hsqjw")
+accel_factor = 20
+max_adjustment = 100
+decel_factor = 20.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_qulei")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_left = -128.0
+offset_top = -128.0
+offset_right = 352.0
+offset_bottom = 142.0
+texture = SubResource("ViewportTexture_n1scx")
+stretch_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="SubViewport" type="SubViewport" parent="."]
+transparent_bg = true
+canvas_item_default_texture_filter = 0
+size = Vector2i(256, 256)
+size_2d_override_stretch = true
+
+[node name="Moon" type="Sprite2D" parent="SubViewport"]
+position = Vector2(128, 128)
+scale = Vector2(0.064, 0.064)
+texture = ExtResource("2_q2dsd")
+script = ExtResource("3_5u0pg")
+
+[node name="Lazer1" type="Sprite2D" parent="SubViewport/Moon"]
+modulate = Color(0, 1, 1, 1)
+scale = Vector2(4.6875, 4.6875)
+texture = ExtResource("4_fbiao")
+
+[node name="Shrapnel1" type="Sprite2D" parent="SubViewport/Moon"]
+modulate = Color(1, 0, 1, 1)
+scale = Vector2(4.6875, 4.6875)
+texture = ExtResource("4_fbiao")
+
+[node name="Saw1" type="Sprite2D" parent="SubViewport/Moon"]
+modulate = Color(1, 1, 0, 1)
+scale = Vector2(4.6875, 4.6875)
+texture = ExtResource("4_fbiao")
+
+[node name="Precision1" type="Sprite2D" parent="SubViewport/Moon"]
+modulate = Color(0, 0, 1, 1)
+scale = Vector2(4.6875, 4.6875)
+texture = ExtResource("4_fbiao")
+
+[node name="Launcher1" type="Sprite2D" parent="SubViewport/Moon"]
+scale = Vector2(4.6875, 4.6875)
+texture = ExtResource("4_fbiao")
+
+[node name="Blaster1" type="Sprite2D" parent="SubViewport/Moon"]
+visible = false
+
+[node name="Recon1" type="Sprite2D" parent="SubViewport/Moon"]
+
+[node name="Lava1" type="Sprite2D" parent="SubViewport/Moon"]
+visible = false
+
+[node name="Shield1" type="Sprite2D" parent="SubViewport/Moon"]
+visible = false
+
+[node name="Time1" type="Sprite2D" parent="SubViewport/Moon"]
+visible = false
+
+[node name="Lazer2" type="Sprite2D" parent="SubViewport/Moon"]
+visible = false
+
+[node name="Shrapnel2" type="Sprite2D" parent="SubViewport/Moon"]
+visible = false
+
+[node name="Saw2" type="Sprite2D" parent="SubViewport/Moon"]
+visible = false
+
+[node name="Precision2" type="Sprite2D" parent="SubViewport/Moon"]
+visible = false
+
+[node name="Launcher2" type="Sprite2D" parent="SubViewport/Moon"]
+visible = false
+
+[node name="Blaster2" type="Sprite2D" parent="SubViewport/Moon"]
+visible = false
+
+[node name="Recon2" type="Sprite2D" parent="SubViewport/Moon"]
+visible = false
+
+[node name="Shield2" type="Sprite2D" parent="SubViewport/Moon"]
+visible = false
+
+[node name="Slot" type="Sprite2D" parent="SubViewport/Moon"]
+z_index = -1
+scale = Vector2(0.46875, 1.5625)
+texture = ExtResource("5_mawqu")
+
+[node name="Slot2" type="Sprite2D" parent="SubViewport/Moon"]
+z_index = -1
+rotation = 1.25664
+scale = Vector2(0.46875, 1.5625)
+texture = ExtResource("5_mawqu")
+
+[node name="Slot3" type="Sprite2D" parent="SubViewport/Moon"]
+z_index = -1
+rotation = 2.51327
+scale = Vector2(0.46875, 1.5625)
+texture = ExtResource("5_mawqu")
+
+[node name="Slot4" type="Sprite2D" parent="SubViewport/Moon"]
+z_index = -1
+rotation = 3.76991
+scale = Vector2(0.46875, 1.5625)
+texture = ExtResource("5_mawqu")
+
+[node name="Slot5" type="Sprite2D" parent="SubViewport/Moon"]
+z_index = -1
+rotation = 5.02655
+scale = Vector2(0.46875, 1.5625)
+texture = ExtResource("5_mawqu")

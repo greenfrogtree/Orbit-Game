@@ -1,14 +1,10 @@
-[gd_scene load_steps=9 format=3 uid="uid://6gwhwgxxe3m6"]
+[gd_scene load_steps=7 format=3 uid="uid://6gwhwgxxe3m6"]
 
 [ext_resource type="Texture2D" uid="uid://qdwj74btuf6w" path="res://Goblin.ase" id="1_3kklm"]
 [ext_resource type="Texture2D" uid="uid://dchpmjm8unbjl" path="res://TestSquare.aseprite" id="1_v687w"]
-[ext_resource type="Script" path="res://Planet.gd" id="1_yvqut"]
 [ext_resource type="Script" path="res://TestSquare.gd" id="2_p2pe0"]
-[ext_resource type="Texture2D" uid="uid://cl3ntw6xcpil2" path="res://SmallWatermelon.aseprite" id="3_r2ou5"]
+[ext_resource type="PackedScene" uid="uid://d4k0epfwpj2p" path="res://Player.tscn" id="5_qchj8"]
 [ext_resource type="Script" path="res://PPLayer.gd" id="6_jmdh7"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_b8bbo"]
-radius = 6.0
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_kla0c"]
 viewport_path = NodePath("PPLayer/SubViewport")
@@ -17,20 +13,6 @@ viewport_path = NodePath("PPLayer/SubViewport")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(240, 135)
-
-[node name="Planet" type="CharacterBody2D" parent="."]
-position = Vector2(99, 147)
-script = ExtResource("1_yvqut")
-
-[node name="SmallWatermelon2" type="Sprite2D" parent="Planet"]
-texture = ExtResource("3_r2ou5")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Planet"]
-shape = SubResource("CircleShape2D_b8bbo")
-
-[node name="Label" type="Label" parent="Planet"]
-offset_right = 40.0
-offset_bottom = 23.0
 
 [node name="Goblin" type="Sprite2D" parent="."]
 position = Vector2(87.0466, 67)
@@ -59,3 +41,6 @@ texture_filter = 1
 offset_right = 40.0
 offset_bottom = 40.0
 texture = SubResource("ViewportTexture_kla0c")
+
+[node name="Player" parent="." instance=ExtResource("5_qchj8")]
+position = Vector2(96, 125)
