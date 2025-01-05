@@ -1,14 +1,21 @@
 extends CharacterBody2D
 var relposition = Vector2(0,0)
 @export var CENTER = Vector2(240,135)
-@export var accel_factor = 1
-@export var max_adjustment = 20
-@export var decel_factor = 0.5
+@export var accel_factor = 20
+@export var max_adjustment = 100
+@export var decel_factor = 20
+@export var health_tick = 0.2
 var state = "static"
 var radius = 100
 var theta = 0
 var tangent = Vector2()
 var adjustment = Vector2()
+var health_timer = 0
+var rotationdirection = 1
+var lockedrotation = 1
+var rotationlock = true
+@export var health = 100
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	pass # Replace with function body.
@@ -16,7 +23,10 @@ func _ready():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta):
 	pass
-	$SubViewport/Moon.rotation += 2*delta
+	health_timer -= delta
+	$Ports.rotation+= rotationdirection*delta
+	$SubViewport/Graphics.rotation = $Ports.rotation
+
 	#if relposition.x !=0:
 		#theta = atan(relposition.y/relposition.x)
 	#else:
@@ -26,13 +36,18 @@ func _physics_process(delta):
 			#theta = 3*PI/2
 	#if relposition.x > 0:
 		#theta = -theta
-	#$Label.text =str()
+
+	$Label.text =str(radius)
 	relposition = CENTER - global_position
 	radius = relposition.length()
 	tangent.y = -relposition.x
 	tangent.x= relposition.y 
-	velocity = tangent * max(0,(2-radius/100))
-	
+	velocity = tangent * (100/radius)
+			#--------------------------------Collision detection-------------------------------------
+	for i in get_slide_collision_count():
+		var collision = get_slide_collision(i)
+		if collision.get_collider().is_in_group("planet"):
+			damage(5)
 	if Input.is_action_pressed("further"):
 		adjustment = adjustment - (relposition *delta * accel_factor)
 		state = "moving_out"
@@ -46,5 +61,25 @@ func _physics_process(delta):
 	else:
 		adjustment -= adjustment *delta *decel_factor
 		pass
+	if Input.is_action_pressed("cw"):
+		rotationlock = false
+		rotationdirection += 10*delta
+		rotationdirection = max(2,rotationdirection)
+		rotationdirection = min(10, rotationdirection)
+	elif Input.is_action_pressed("ccw"):
+		rotationlock = false
+		rotationdirection -= 10*delta
+		rotationdirection = min(-2,rotationdirection)
+		rotationdirection = max(-10, rotationdirection)
+	else:
+		if !rotationlock:
+			rotationdirection = rotationdirection/2
+			rotationlock = true
+	
 	velocity += adjustment
 	move_and_slide()
+func damage(num):
+	if health_timer <= 0:
+		health -= num
+		health_timer = health_tick
+		print(health)

@@ -28,7 +28,7 @@ func refresh():
 				if i == 0: 
 					sprites2[ports[i]].rotation = 0
 				else: 
-					sprites2[ports[i]].rotation = i*TAU/5
+					sprites2[ports[i]].rotation_degrees = i* 72
 				
 			else: 
 				print('making visible')
@@ -36,6 +36,6 @@ func refresh():
 				if i == 0: 
 					sprites1[ports[i]].rotation = 0
 				else: 
-					sprites1[ports[i]].rotation = i*TAU/5
+					sprites1[ports[i]].rotation_degrees = i* 72
 					print(str(sprites1[ports[i]].rotation))
 					

@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://u6473eda00bn"]
+
+[ext_resource type="Script" path="res://bullet.gd" id="1_a2ofa"]
+[ext_resource type="Texture2D" uid="uid://b0gkyfa6oxoca" path="res://icon.svg" id="1_adq2n"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mw2dn"]
+radius = 11.1803
+
+[node name="Bullet" type="CharacterBody2D"]
+position = Vector2(75, 50)
+rotation = 1.65067
+script = ExtResource("1_a2ofa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_mw2dn")
+
+[node name="Icon" type="Sprite2D" parent="."]
+position = Vector2(-1.90735e-06, 3.05176e-05)
+scale = Vector2(0.171875, 0.171875)
+texture = ExtResource("1_adq2n")
+
+[node name="Line2D" type="Line2D" parent="."]
+visible = false
+position = Vector2(-1.90735e-06, 3.05176e-05)
+points = PackedVector2Array(5.73701e-07, -0.000177902, 0, -191.664)

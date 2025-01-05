@@ -6,6 +6,8 @@ extends CanvasLayer
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	pass # Replace with function body.
+	PPCam.global_position = MainCam.global_position
+	$SubViewport/PPCamera.position_smoothing_enabled = true
 	await get_tree().process_frame
 	var ppstuff: Array = get_tree().get_nodes_in_group("pp")
 	for i in ppstuff:
