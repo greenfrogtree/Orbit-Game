@@ -1,5 +1,5 @@
 extends Node
-var ports: Array = [1,1, 0,0,0]
+var ports: Array = [6,5, 0,0,0]
 
 #Empty: 0
 #Laser Cell: 1
@@ -17,7 +17,7 @@ var ability = 0
 #Big Red Button
 #Alien Allies
 
-
+signal add_to_group(node: Node, group_name: String)
 
 
 # Called when the node enters the scene tree for the first time.

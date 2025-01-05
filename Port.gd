@@ -4,11 +4,23 @@ extends Node2D
 @export var laser_damage = 10
 @export var laser_tick = 0.1
 @export var laser: Line2D
-@export var precisiontime = 2
-var precisiontimer = 0
-var bullet = preload("res://bullet.tscn")
-
+@export var precisiontime = 1
+@export var missiletime = 0.5
+@export var supertime = 0.25 
+@export var saw_damage = 30
+@export var saw_tick = 0.1
+@export var saw_sprite: Sprite2D
+var precisiontimer = precisiontime
+var missiletimer = missiletime
+var supertimer = supertime
+var precision_bullet = preload("res://bullet.tscn")
+var missile = preload("res://Missile.tscn")
+var superbullet = preload ("res://superbullet.tscn")
 var damage_tick = 0
+var saw_timer =0
+var saw_area = 0
+var saw_activated = false
+var saw_list: Array
 #Empty: 0
 #Laser Cell: 1
 #Shrapnel Turret: 2
@@ -25,6 +37,8 @@ var damage_tick = 0
 #Alien Allies
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	refresh()
+	$"SawArea/Saw Point".scale = Vector2(0.0,0.0)
 	match value:
 		1:
 			pass
@@ -36,6 +50,8 @@ func _ready():
 		4:
 			pass
 		5:
+			pass
+		6:
 			pass
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -51,11 +67,35 @@ func _process(delta):
 				if damage_tick<= 0:
 					$RayCast2D.get_collider().damage(laser_damage)
 					damage_tick = laser_tick
-					print("laser_damage")
+					#print("laser_damage")
 			else: laser.end()
 		2:
 			pass
 		3:
+			if saw_area > 0:
+				if !saw_activated:
+					saw_activated = true
+				
+				$"SawArea/Saw Point".scale = lerp($"SawArea/Saw Point".scale, Vector2(0.2,0.2), 0.5)
+				$"SawArea/Saw Point".position.y = lerpf($"SawArea/Saw Point".position.y, -28, 0.5)
+				$"SawArea/Saw Point".rotation += 15*delta
+					
+				saw_timer -= delta
+				if saw_timer <= 0:
+					saw_timer = saw_tick
+					for thing in saw_list:
+						thing.damage(saw_damage)
+			if saw_area <= 0:
+				$"SawArea/Saw Point".rotation += 5*delta
+				if saw_activated:
+					saw_activated = false
+				if 	$"SawArea/Saw Point".scale.length() >0.1:
+					$"SawArea/Saw Point".scale -= Vector2(0.5,0.5)*delta
+					$"SawArea/Saw Point".position.y += 20*delta
+				
+					
+					
+			
 			pass
 		4: 
 			
@@ -64,14 +104,57 @@ func _process(delta):
 				precisiontimer -= delta
 				if precisiontimer <= 0:
 					#fire
-					spawn(bullet)
+					spawn(precision_bullet)
+					print("spawn")
+					precisiontimer = precisiontime
 					pass
 
 		5:
+			if $RayCast2D.is_colliding() and $RayCast2D.get_collider().is_in_group("planet"):
+				#charging/play animation
+				missiletimer -= delta
+				if missiletimer <= 0:
+					#fire
+					spawn(missile)
+					print("spawn")
+					missiletimer = missiletime
+					pass
+			pass
+		6:
+			if $RayCast2D.is_colliding() and $RayCast2D.get_collider().is_in_group("planet"):
+				#charging/play animation
+				supertimer -= delta
+				if supertimer <= 0:
+					#fire
+					spawn(superbullet)
+					spawn(superbullet)
+					print("spawn")
+					supertimer = supertime
+					pass
 			pass
 func refresh():
 	value = Global.ports[num]
 func spawn(object):
 	var thing = object.instantiate()
-	thing.global_position = global_position
-	thing.rotation = get_parent().rotation
+	thing.global_position = $BulletExitPoint.global_position
+	thing.rotation = $BulletExitPoint.global_rotation
+
+	get_tree().get_root().add_child(thing)
+
+	
+	
+	
+
+func _on_saw_area_body_entered(body):
+	if body.is_in_group("planet"):
+		saw_area +=1
+		saw_list.append(body)
+
+	pass # Replace with function body.
+
+
+func _on_saw_area_body_exited(body):
+	if body.is_in_group("planet"):
+		saw_area -=1
+		saw_list.erase(body)
+	pass # Replace with function body.

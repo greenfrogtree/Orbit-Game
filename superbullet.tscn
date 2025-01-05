@@ -1,0 +1,35 @@
+[gd_scene load_steps=4 format=3 uid="uid://dxl3jetkbk2mk"]
+
+[ext_resource type="Script" path="res://bullet.gd" id="1_wmuxp"]
+[ext_resource type="Texture2D" uid="uid://b0gkyfa6oxoca" path="res://icon.svg" id="2_n2pg4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d4y6g"]
+size = Vector2(1.52379, 3.5756)
+
+[node name="Bullet" type="CharacterBody2D"]
+position = Vector2(75, 50)
+rotation = 1.65067
+collision_layer = 0
+script = ExtResource("1_wmuxp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.119686, -5.28593)
+scale = Vector2(2.49013, 3.22116)
+shape = SubResource("RectangleShape2D_d4y6g")
+
+[node name="Icon" type="Sprite2D" parent="."]
+rotation = -3.14159
+scale = Vector2(0.0321635, -0.164254)
+texture = ExtResource("2_n2pg4")
+
+[node name="Line2D" type="Line2D" parent="."]
+visible = false
+position = Vector2(-1.90735e-06, 3.05176e-05)
+points = PackedVector2Array(5.73701e-07, -0.000177902, 0, -191.664)
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="."]
+remote_path = NodePath("../Icon")
+update_rotation = false
+update_scale = false
+
+[node name="Node2D" type="Node2D" parent="."]

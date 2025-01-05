@@ -14,6 +14,8 @@ var health_timer = 0
 var rotationdirection = 1
 var lockedrotation = 1
 var rotationlock = true
+var good_rotation = 0
+var recalculationtimer = 0.5
 @export var health = 100
 
 # Called when the node enters the scene tree for the first time.
@@ -26,7 +28,15 @@ func _physics_process(delta):
 	health_timer -= delta
 	$Ports.rotation+= rotationdirection*delta
 	$SubViewport/Graphics.rotation = $Ports.rotation
-
+	recalculationtimer-=delta
+	if recalculationtimer <= 0:
+		
+		recalculationtimer= 0.25
+		if rotationlock:
+			rotationdirection = abs(rotationdirection * abs(((TAU/(TAU*radius/velocity.length()))/rotationdirection)))
+			print("recalculated")
+	#if rotationlock:
+		#rotationdirection = rotationdirection * abs(((TAU/(TAU*radius/velocity.length()))/rotationdirection))
 	#if relposition.x !=0:
 		#theta = atan(relposition.y/relposition.x)
 	#else:
@@ -48,16 +58,19 @@ func _physics_process(delta):
 		var collision = get_slide_collision(i)
 		if collision.get_collider().is_in_group("planet"):
 			damage(5)
+			#planet collision (needs juice)
 	if Input.is_action_pressed("further"):
 		adjustment = adjustment - (relposition *delta * accel_factor)
 		state = "moving_out"
 		if adjustment.length() > max_adjustment:
 			adjustment = adjustment * (max_adjustment/adjustment.length())
+		rotationdirection = rotationdirection * abs(((TAU/(TAU*radius/velocity.length()))/rotationdirection))
 	elif Input.is_action_pressed("closer"):
 		adjustment = adjustment + (relposition *delta * accel_factor)
 		state = "moving_in"
 		if adjustment.length() > max_adjustment:
 			adjustment = adjustment * (max_adjustment/adjustment.length())
+		rotationdirection = rotationdirection * abs(((TAU/(TAU*radius/velocity.length()))/rotationdirection))
 	else:
 		adjustment -= adjustment *delta *decel_factor
 		pass
@@ -73,7 +86,7 @@ func _physics_process(delta):
 		rotationdirection = max(-10, rotationdirection)
 	else:
 		if !rotationlock:
-			rotationdirection = rotationdirection/2
+			rotationdirection = rotationdirection * abs(((TAU/(TAU*radius/velocity.length()))/rotationdirection))
 			rotationlock = true
 	
 	velocity += adjustment

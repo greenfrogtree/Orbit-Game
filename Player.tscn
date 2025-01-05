@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://d4k0epfwpj2p"]
+[gd_scene load_steps=14 format=3 uid="uid://d4k0epfwpj2p"]
 
 [ext_resource type="Script" path="res://Player.gd" id="1_wtwne"]
 [ext_resource type="Texture2D" uid="uid://dj2wl5ysotekk" path="res://Moon.png" id="2_q2dsd"]
@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://cqik85pgkq3l2" path="res://laser.png" id="4_jhfox"]
 [ext_resource type="Texture2D" uid="uid://bg86dtxae6bna" path="res://Slot.png" id="5_mawqu"]
 [ext_resource type="Script" path="res://Lazer.gd" id="8_b3p70"]
+[ext_resource type="Texture2D" uid="uid://b0gkyfa6oxoca" path="res://icon.svg" id="9_bq2qd"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qulei"]
 radius = 8.06226
@@ -17,6 +18,9 @@ viewport_path = NodePath("SubViewport")
 
 [sub_resource type="Gradient" id="Gradient_3rg3a"]
 colors = PackedColorArray(0.545459, 0.894976, 0.99567, 1, 1, 1, 1, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vxgr3"]
+radius = 15.0
 
 [node name="Player" type="CharacterBody2D"]
 position = Vector2(99, 147)
@@ -49,7 +53,6 @@ script = ExtResource("3_5u0pg")
 
 [node name="Lazer1" type="Sprite2D" parent="SubViewport/Graphics"]
 visible = false
-modulate = Color(0, 1, 1, 1)
 z_index = -1
 position = Vector2(0, 10)
 rotation = -6.28319
@@ -172,10 +175,11 @@ offset_bottom = 23.0
 
 [node name="Ports" type="Node2D" parent="."]
 
-[node name="Port0" type="Node2D" parent="Ports" node_paths=PackedStringArray("laser")]
+[node name="Port0" type="Node2D" parent="Ports" node_paths=PackedStringArray("laser", "saw_sprite")]
 script = ExtResource("2_sgt2u")
 value = 1
 laser = NodePath("RayCast2D/Lazer")
+saw_sprite = NodePath("SawArea/Saw Point/SawSprite")
 
 [node name="RayCast2D" type="RayCast2D" parent="Ports/Port0"]
 target_position = Vector2(0, -200)
@@ -237,3 +241,27 @@ color_ramp = SubResource("Gradient_3rg3a")
 
 [node name="Laser_Start" type="Node2D" parent="Ports/Port0"]
 position = Vector2(0, -12)
+
+[node name="BulletExitPoint" type="Node2D" parent="Ports/Port0"]
+position = Vector2(0, -29)
+scale = Vector2(1, 0.984512)
+
+[node name="SawArea" type="Area2D" parent="Ports/Port0"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ports/Port0/SawArea"]
+position = Vector2(0, -28)
+shape = SubResource("CircleShape2D_vxgr3")
+
+[node name="Saw Point" type="Node2D" parent="Ports/Port0/SawArea"]
+position = Vector2(0, -28)
+scale = Vector2(1e-05, 1e-05)
+
+[node name="SawSprite" type="Sprite2D" parent="Ports/Port0/SawArea/Saw Point" groups=["pp"]]
+z_index = -1
+texture = ExtResource("9_bq2qd")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Ports/Port0/SawArea/Saw Point"]
+remote_path = NodePath("../SawSprite")
+
+[connection signal="body_entered" from="Ports/Port0/SawArea" to="Ports/Port0" method="_on_saw_area_body_entered"]
+[connection signal="body_exited" from="Ports/Port0/SawArea" to="Ports/Port0" method="_on_saw_area_body_exited"]

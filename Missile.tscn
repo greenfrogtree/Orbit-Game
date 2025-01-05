@@ -1,0 +1,44 @@
+[gd_scene load_steps=5 format=3 uid="uid://w44margm5jb5"]
+
+[ext_resource type="Script" path="res://Missile.gd" id="1_6p0y6"]
+[ext_resource type="Texture2D" uid="uid://b0gkyfa6oxoca" path="res://icon.svg" id="2_uwotu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d4y6g"]
+size = Vector2(4.44475, 3.5756)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_werrx"]
+radius = 0.0
+
+[node name="Missile" type="CharacterBody2D" node_paths=PackedStringArray("icon")]
+position = Vector2(75, 50)
+rotation = 1.65067
+script = ExtResource("1_6p0y6")
+icon = NodePath("Icon")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.254894, -5.94385)
+scale = Vector2(2.49013, 3.22116)
+shape = SubResource("RectangleShape2D_d4y6g")
+
+[node name="Icon" type="Sprite2D" parent="."]
+rotation = -3.14159
+scale = Vector2(0.0891029, -0.164254)
+texture = ExtResource("2_uwotu")
+
+[node name="Line2D" type="Line2D" parent="."]
+visible = false
+position = Vector2(-1.90735e-06, 3.05176e-05)
+points = PackedVector2Array(5.73701e-07, -0.000177902, 0, -191.664)
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="."]
+remote_path = NodePath("../Icon")
+update_rotation = false
+update_scale = false
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_werrx")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
