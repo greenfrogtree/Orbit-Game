@@ -1,18 +1,25 @@
 extends Node2D
 @export var value = 0
 @export var num = 0
-@export var laser_damage = 10
+@export var laser_damage = 1
 @export var laser_tick = 0.1
 @export var laser: Line2D
 @export var precisiontime = 1
 @export var missiletime = 0.5
-@export var supertime = 0.25 
+@export var supertime = 0.25
+@export var spreadtime = 2
 @export var saw_damage = 30
 @export var saw_tick = 0.1
 @export var saw_sprite: Sprite2D
+@export var regen_health = 2
+@export var regen_tick = 2
+var boosted = false
+var regen_timer = regen_tick
+var spreadtimer = spreadtime
 var precisiontimer = precisiontime
 var missiletimer = missiletime
 var supertimer = supertime
+var spreadbullet = preload("res://spreadbullet.tscn")
 var precision_bullet = preload("res://bullet.tscn")
 var missile = preload("res://Missile.tscn")
 var superbullet = preload ("res://superbullet.tscn")
@@ -21,6 +28,8 @@ var saw_timer =0
 var saw_area = 0
 var saw_activated = false
 var saw_list: Array
+var lamp_boost = 1
+var lamps_boosting = []
 #Empty: 0
 #Laser Cell: 1
 #Shrapnel Turret: 2
@@ -53,10 +62,23 @@ func _ready():
 			pass
 		6:
 			pass
+		7:
+			pass
+		8: 
+			var neighbors: Array = [-2,-2]
+			neighbors[0] = num - 1
+			neighbors[1] = num +1
+			if neighbors[0] == -1: neighbors[0] = 4
+			if neighbors[1] == 5: neighbors[1] = 0
+			if num in get_parent().ports[neighbors[0]].lamps_boosting:
+				pass
+			else:
+				get_parent().ports[neighbors[0]].lamps_boosting.append(num)
+				get_parent().ports[neighbors[0]].lamp_boost += 0.2
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	pass
+
 	match value:
 		1:
 			damage_tick -= delta
@@ -70,6 +92,15 @@ func _process(delta):
 					#print("laser_damage")
 			else: laser.end()
 		2:
+			if $RayCast2D.is_colliding() and $RayCast2D.get_collider().is_in_group("planet"):
+				#charging/play animation
+				spreadtimer -= delta
+				if spreadtimer <= 0:
+					#fire
+					spawn(spreadbullet)
+					print("spawn")
+					spreadtimer = spreadtime/lamp_boost
+					pass
 			pass
 		3:
 			if saw_area > 0:
@@ -82,7 +113,7 @@ func _process(delta):
 					
 				saw_timer -= delta
 				if saw_timer <= 0:
-					saw_timer = saw_tick
+					saw_timer = saw_tick/lamp_boost
 					for thing in saw_list:
 						thing.damage(saw_damage)
 			if saw_area <= 0:
@@ -106,7 +137,7 @@ func _process(delta):
 					#fire
 					spawn(precision_bullet)
 					print("spawn")
-					precisiontimer = precisiontime
+					precisiontimer = precisiontime/lamp_boost
 					pass
 
 		5:
@@ -117,7 +148,7 @@ func _process(delta):
 					#fire
 					spawn(missile)
 					print("spawn")
-					missiletimer = missiletime
+					missiletimer = missiletime/lamp_boost
 					pass
 			pass
 		6:
@@ -129,9 +160,23 @@ func _process(delta):
 					spawn(superbullet)
 					spawn(superbullet)
 					print("spawn")
-					supertimer = supertime
+					supertimer = supertime/lamp_boost
 					pass
 			pass
+		7:
+			regen_timer -= delta
+			if regen_timer <= 0: 
+				regen_timer = regen_tick
+				get_parent().get_parent().health += regen_health
+		8:
+			pass
+				
+		9:
+			pass
+			
+				
+				
+				
 func refresh():
 	value = Global.ports[num]
 func spawn(object):
@@ -158,3 +203,9 @@ func _on_saw_area_body_exited(body):
 		saw_area -=1
 		saw_list.erase(body)
 	pass # Replace with function body.
+
+
+func _on_area_2d_body_entered(body):
+	if value == 9:
+		if body.is_in_group("enemybullet"):
+			body.kill()

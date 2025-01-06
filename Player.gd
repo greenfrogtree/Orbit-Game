@@ -34,7 +34,6 @@ func _physics_process(delta):
 		recalculationtimer= 0.25
 		if rotationlock:
 			rotationdirection = abs(rotationdirection * abs(((TAU/(TAU*radius/velocity.length()))/rotationdirection)))
-			print("recalculated")
 	#if rotationlock:
 		#rotationdirection = rotationdirection * abs(((TAU/(TAU*radius/velocity.length()))/rotationdirection))
 	#if relposition.x !=0:
@@ -96,3 +95,4 @@ func damage(num):
 		health -= num
 		health_timer = health_tick
 		print(health)
+

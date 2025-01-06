@@ -1,8 +1,9 @@
 extends CharacterBody2D
 
 var direction: Vector2
-var speed = 1.5
+var speed = 1
 var damage = 10
+var damaged = false
 @export var explosionsize = 25
 @export var radius = 1
 @export var icon: Sprite2D
@@ -23,6 +24,8 @@ func _physics_process(delta):
 	for i in get_slide_collision_count():
 		var collision = get_slide_collision(i)
 		var thing = collision.get_collider()
+		if damaged:
+			return
 		if thing.is_in_group("planet"):
 			thing.damage(damage)
 			explode()

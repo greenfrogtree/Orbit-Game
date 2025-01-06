@@ -1,0 +1,130 @@
+[gd_scene load_steps=5 format=3 uid="uid://clqeruyxdx23r"]
+
+[ext_resource type="Script" path="res://bullet.gd" id="1_6xkxq"]
+[ext_resource type="Script" path="res://missileattack.gd" id="1_252g7"]
+[ext_resource type="Texture2D" uid="uid://b0gkyfa6oxoca" path="res://icon.svg" id="2_tgnqd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d4y6g"]
+size = Vector2(1.52379, 3.5756)
+
+[node name="missileattack" type="Node2D"]
+position = Vector2(227, 143)
+script = ExtResource("1_252g7")
+
+[node name="Bullet" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon") groups=["enemybullet"]]
+script = ExtResource("1_6xkxq")
+damage = 50.0
+icon = NodePath("Icon")
+time = 6
+launch = true
+appear_time = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet"]
+position = Vector2(-0.119686, -5.28593)
+scale = Vector2(2.49013, 3.22116)
+shape = SubResource("RectangleShape2D_d4y6g")
+
+[node name="Icon" type="Sprite2D" parent="Bullet"]
+rotation = -3.14159
+scale = Vector2(0.0321637, -0.164254)
+texture = ExtResource("2_tgnqd")
+
+[node name="Line2D" type="Line2D" parent="Bullet"]
+visible = false
+position = Vector2(-1.90735e-06, 3.05176e-05)
+points = PackedVector2Array(5.73701e-07, -0.000177902, 0, -191.664)
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Bullet"]
+remote_path = NodePath("../Icon")
+update_rotation = false
+update_scale = false
+
+[node name="Bullet2" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon") groups=["enemybullet"]]
+position = Vector2(7, 1)
+rotation = 0.212875
+script = ExtResource("1_6xkxq")
+damage = 50.0
+icon = NodePath("icon")
+time = 6
+launch = true
+appear_time = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet2"]
+position = Vector2(-0.119686, -5.28593)
+scale = Vector2(2.49013, 3.22116)
+shape = SubResource("RectangleShape2D_d4y6g")
+
+[node name="icon" type="Sprite2D" parent="Bullet2"]
+rotation = -3.14159
+scale = Vector2(0.0321637, -0.164254)
+texture = ExtResource("2_tgnqd")
+
+[node name="Line2D" type="Line2D" parent="Bullet2"]
+visible = false
+position = Vector2(-1.90735e-06, 3.05176e-05)
+points = PackedVector2Array(5.73701e-07, -0.000177902, 0, -191.664)
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Bullet2"]
+remote_path = NodePath("../icon")
+update_rotation = false
+update_scale = false
+
+[node name="Bullet3" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon") groups=["enemybullet"]]
+position = Vector2(14, 3)
+rotation = 0.434914
+script = ExtResource("1_6xkxq")
+damage = 50.0
+icon = NodePath("Icon")
+time = 6
+launch = true
+appear_time = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet3"]
+position = Vector2(-0.119686, -5.28593)
+scale = Vector2(2.49013, 3.22116)
+shape = SubResource("RectangleShape2D_d4y6g")
+
+[node name="Icon" type="Sprite2D" parent="Bullet3"]
+rotation = -3.14159
+scale = Vector2(0.0321637, -0.164254)
+texture = ExtResource("2_tgnqd")
+
+[node name="Line2D" type="Line2D" parent="Bullet3"]
+visible = false
+position = Vector2(-1.90735e-06, 3.05176e-05)
+points = PackedVector2Array(5.73701e-07, -0.000177902, 0, -191.664)
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Bullet3"]
+remote_path = NodePath("../Icon")
+update_rotation = false
+update_scale = false
+
+[node name="Bullet4" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon") groups=["enemybullet"]]
+position = Vector2(22, 8)
+rotation = 0.89478
+script = ExtResource("1_6xkxq")
+damage = 50.0
+icon = NodePath("Icon")
+time = 6
+launch = true
+appear_time = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet4"]
+position = Vector2(-0.119686, -5.28593)
+scale = Vector2(2.49013, 3.22116)
+shape = SubResource("RectangleShape2D_d4y6g")
+
+[node name="Icon" type="Sprite2D" parent="Bullet4"]
+rotation = -3.14159
+scale = Vector2(0.0321638, -0.164254)
+texture = ExtResource("2_tgnqd")
+
+[node name="Line2D" type="Line2D" parent="Bullet4"]
+visible = false
+position = Vector2(-1.90735e-06, 3.05176e-05)
+points = PackedVector2Array(5.73701e-07, -0.000177902, 0, -191.664)
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Bullet4"]
+remote_path = NodePath("../Icon")
+update_rotation = false
+update_scale = false

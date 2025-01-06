@@ -10,6 +10,8 @@ size = Vector2(1.52379, 3.5756)
 position = Vector2(75, 50)
 rotation = 1.65067
 script = ExtResource("1_a2ofa")
+damage = 50.0
+appear_time = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-0.119686, -5.28593)

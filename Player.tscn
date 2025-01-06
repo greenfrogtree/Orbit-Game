@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://d4k0epfwpj2p"]
+[gd_scene load_steps=16 format=3 uid="uid://d4k0epfwpj2p"]
 
 [ext_resource type="Script" path="res://Player.gd" id="1_wtwne"]
 [ext_resource type="Texture2D" uid="uid://dj2wl5ysotekk" path="res://Moon.png" id="2_q2dsd"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bvc6kxhr54hik" path="res://Spike.png" id="4_fbiao"]
 [ext_resource type="Texture2D" uid="uid://cqik85pgkq3l2" path="res://laser.png" id="4_jhfox"]
 [ext_resource type="Texture2D" uid="uid://bg86dtxae6bna" path="res://Slot.png" id="5_mawqu"]
+[ext_resource type="Script" path="res://Ports.gd" id="7_agh7f"]
 [ext_resource type="Script" path="res://Lazer.gd" id="8_b3p70"]
 [ext_resource type="Texture2D" uid="uid://b0gkyfa6oxoca" path="res://icon.svg" id="9_bq2qd"]
 
@@ -22,7 +23,11 @@ colors = PackedColorArray(0.545459, 0.894976, 0.99567, 1, 1, 1, 1, 1)
 [sub_resource type="CircleShape2D" id="CircleShape2D_vxgr3"]
 radius = 15.0
 
-[node name="Player" type="CharacterBody2D"]
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_yjh25"]
+a = Vector2(16, 10)
+b = Vector2(-10, 10)
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
 position = Vector2(99, 147)
 script = ExtResource("1_wtwne")
 
@@ -174,6 +179,7 @@ offset_right = 40.0
 offset_bottom = 23.0
 
 [node name="Ports" type="Node2D" parent="."]
+script = ExtResource("7_agh7f")
 
 [node name="Port0" type="Node2D" parent="Ports" node_paths=PackedStringArray("laser", "saw_sprite")]
 script = ExtResource("2_sgt2u")
@@ -200,7 +206,7 @@ script = ExtResource("8_b3p70")
 [node name="CPUParticles2D" type="CPUParticles2D" parent="Ports/Port0/RayCast2D/Lazer"]
 z_index = 1
 texture_filter = 1
-position = Vector2(0, -12)
+position = Vector2(1, -12)
 rotation = -1.59349
 emitting = false
 amount = 20
@@ -263,5 +269,12 @@ texture = ExtResource("9_bq2qd")
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Ports/Port0/SawArea/Saw Point"]
 remote_path = NodePath("../SawSprite")
 
+[node name="Area2D" type="Area2D" parent="Ports/Port0"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ports/Port0/Area2D"]
+position = Vector2(-2, -43)
+shape = SubResource("SegmentShape2D_yjh25")
+
 [connection signal="body_entered" from="Ports/Port0/SawArea" to="Ports/Port0" method="_on_saw_area_body_entered"]
 [connection signal="body_exited" from="Ports/Port0/SawArea" to="Ports/Port0" method="_on_saw_area_body_exited"]
+[connection signal="body_entered" from="Ports/Port0/Area2D" to="Ports/Port0" method="_on_area_2d_body_entered"]

@@ -27,10 +27,14 @@ position_smoothing_enabled = true
 script = ExtResource("1_eg8w7")
 Character = NodePath("../Player")
 
-[node name="Planet1" type="StaticBody2D" parent="." groups=["planet"]]
+[node name="Planet1" type="StaticBody2D" parent="." node_paths=PackedStringArray("player") groups=["planet"]]
 position = Vector2(240, 135)
 collision_layer = 3
 script = ExtResource("3_hinmp")
+health = null
+radius = null
+player = NodePath("../Player")
+CENTER = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Planet1" groups=["planet"]]
 shape = SubResource("CircleShape2D_46cc1")
@@ -46,6 +50,7 @@ texture = ExtResource("1_v687w")
 script = ExtResource("4_xrsi6")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Planet1"]
+layer = 3
 
 [node name="ProgressBar" type="ProgressBar" parent="Planet1/CanvasLayer"]
 offset_left = 130.0

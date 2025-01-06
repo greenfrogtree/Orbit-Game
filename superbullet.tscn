@@ -6,30 +6,54 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d4y6g"]
 size = Vector2(1.52379, 3.5756)
 
-[node name="Bullet" type="CharacterBody2D"]
-position = Vector2(75, 50)
-rotation = 1.65067
+[node name="Node2D" type="Node2D"]
+
+[node name="Bullet" type="CharacterBody2D" parent="."]
+position = Vector2(-4, 10)
 collision_layer = 0
 script = ExtResource("1_wmuxp")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet"]
 position = Vector2(-0.119686, -5.28593)
 scale = Vector2(2.49013, 3.22116)
 shape = SubResource("RectangleShape2D_d4y6g")
 
-[node name="Icon" type="Sprite2D" parent="."]
+[node name="Icon" type="Sprite2D" parent="Bullet"]
 rotation = -3.14159
 scale = Vector2(0.0321635, -0.164254)
 texture = ExtResource("2_n2pg4")
 
-[node name="Line2D" type="Line2D" parent="."]
+[node name="Line2D" type="Line2D" parent="Bullet"]
 visible = false
 position = Vector2(-1.90735e-06, 3.05176e-05)
 points = PackedVector2Array(5.73701e-07, -0.000177902, 0, -191.664)
 
-[node name="RemoteTransform2D" type="RemoteTransform2D" parent="."]
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Bullet"]
 remote_path = NodePath("../Icon")
 update_rotation = false
 update_scale = false
 
-[node name="Node2D" type="Node2D" parent="."]
+[node name="Bullet2" type="CharacterBody2D" parent="."]
+position = Vector2(4, 10)
+collision_layer = 0
+script = ExtResource("1_wmuxp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet2"]
+position = Vector2(-0.119686, -5.28593)
+scale = Vector2(2.49013, 3.22116)
+shape = SubResource("RectangleShape2D_d4y6g")
+
+[node name="Icon" type="Sprite2D" parent="Bullet2"]
+rotation = -3.14159
+scale = Vector2(0.0321634, -0.164254)
+texture = ExtResource("2_n2pg4")
+
+[node name="Line2D" type="Line2D" parent="Bullet2"]
+visible = false
+position = Vector2(-1.90735e-06, 3.05176e-05)
+points = PackedVector2Array(5.73701e-07, -0.000177902, 0, -191.664)
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Bullet2"]
+remote_path = NodePath("../Icon")
+update_rotation = false
+update_scale = false

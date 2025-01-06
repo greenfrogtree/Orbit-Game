@@ -1,6 +1,6 @@
 extends Node
-var ports: Array = [6,5, 0,0,0]
-
+var ports: Array = [2,5, 0,0,0]
+var boost: Array = [1,1,1,1,1]
 #Empty: 0
 #Laser Cell: 1
 #Shrapnel Turret: 2

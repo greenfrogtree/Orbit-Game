@@ -1,0 +1,93 @@
+[gd_scene load_steps=12 format=3 uid="uid://6gwhwgxxe3m6"]
+
+[ext_resource type="Script" path="res://Camera2D.gd" id="1_eg8w7"]
+[ext_resource type="Texture2D" uid="uid://dchpmjm8unbjl" path="res://TestSquare.aseprite" id="1_v687w"]
+[ext_resource type="Script" path="res://Planet1.gd" id="3_hinmp"]
+[ext_resource type="Script" path="res://TestPlanet.gd" id="4_xrsi6"]
+[ext_resource type="PackedScene" uid="uid://d4k0epfwpj2p" path="res://Player.tscn" id="5_qchj8"]
+[ext_resource type="Script" path="res://PPLayer.gd" id="6_jmdh7"]
+[ext_resource type="Texture2D" uid="uid://dj2wl5ysotekk" path="res://Moon.png" id="7_mb8sx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_46cc1"]
+radius = 54.46
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vdgqd"]
+radius = 61.8466
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_kla0c"]
+viewport_path = NodePath("PPLayer/SubViewport")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d8wk6"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="." node_paths=PackedStringArray("Character")]
+position = Vector2(240, 135)
+position_smoothing_enabled = true
+script = ExtResource("1_eg8w7")
+Character = NodePath("../Player")
+
+[node name="Planet1" type="StaticBody2D" parent="." node_paths=PackedStringArray("player") groups=["planet"]]
+position = Vector2(240, 135)
+collision_layer = 3
+script = ExtResource("3_hinmp")
+player = NodePath("../Player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Planet1" groups=["planet"]]
+shape = SubResource("CircleShape2D_46cc1")
+
+[node name="Area2D" type="Area2D" parent="Planet1" groups=["planet"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Planet1/Area2D"]
+shape = SubResource("CircleShape2D_vdgqd")
+
+[node name="TestPlanet" type="Sprite2D" parent="Planet1" groups=["pp"]]
+scale = Vector2(1.77096, 1.77096)
+texture = ExtResource("1_v687w")
+script = ExtResource("4_xrsi6")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Planet1"]
+layer = 3
+
+[node name="ProgressBar" type="ProgressBar" parent="Planet1/CanvasLayer"]
+offset_left = 130.0
+offset_top = 231.0
+offset_right = 351.0
+offset_bottom = 247.0
+show_percentage = false
+
+[node name="PPLayer" type="CanvasLayer" parent="." node_paths=PackedStringArray("MainCam", "PPCam")]
+script = ExtResource("6_jmdh7")
+MainCam = NodePath("../Camera2D")
+PPCam = NodePath("SubViewport/PPCamera")
+
+[node name="SubViewport" type="SubViewport" parent="PPLayer"]
+transparent_bg = true
+canvas_item_default_texture_filter = 0
+size = Vector2i(480, 270)
+
+[node name="PPCamera" type="Camera2D" parent="PPLayer/SubViewport"]
+position = Vector2(240, 135)
+
+[node name="TextureRect" type="TextureRect" parent="PPLayer"]
+texture_filter = 1
+offset_right = 40.0
+offset_bottom = 40.0
+texture = SubResource("ViewportTexture_kla0c")
+
+[node name="Player" parent="." instance=ExtResource("5_qchj8")]
+position = Vector2(96, 125)
+rotation = -0.000286555
+scale = Vector2(0.995749, 1.0295)
+
+[node name="RigidBody2D" type="RigidBody2D" parent="."]
+position = Vector2(-294, 175)
+gravity_scale = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D"]
+shape = SubResource("CircleShape2D_d8wk6")
+
+[node name="Moon" type="Sprite2D" parent="RigidBody2D"]
+position = Vector2(-3.05176e-05, -2)
+scale = Vector2(0.0998676, 0.0602531)
+texture = ExtResource("7_mb8sx")
