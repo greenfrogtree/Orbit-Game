@@ -1,20 +1,23 @@
 extends CharacterBody2D
 
 var direction: Vector2
-@export var speed = 1
+@export var speed:float= 1
 @export var damage = 12.5
 @export var icon: Sprite2D
 @export var time = 3
 @export var launch = false
 @export var launched = false
-@export var appear_time = 0
+@export var appear_time: float = 0
 @export var player_bullet = true
 var appear_stopwatch = 0
 var damaged = false
+var original_scale: Vector2
+var scaled = false
 func _ready():
-	
-	print(str($Line2D.points[1]))
-	print(str(to_global($Line2D.points[1])))
+	original_scale = icon.scale
+	icon.scale = Vector2(0,0)
+	#print(str($Line2D.points[1]))
+	#print(str(to_global($Line2D.points[1])))
 	direction = to_global($Line2D.points[1])-global_position
 	$Line2D.queue_free()
 	if icon:
@@ -23,10 +26,13 @@ func _ready():
 	
 func _physics_process(delta):
 	if appear_stopwatch < appear_time:
+		icon.scale = original_scale*appear_stopwatch/appear_time
 		scale = Vector2(1,1)*appear_stopwatch/appear_time
 		appear_stopwatch += delta
-		
-		return
+	if appear_time == 0 and !scaled:
+		icon.scale = original_scale
+		scale = Vector2(1,1)
+		scaled = true
 	# Add the gravity.
 	time -= delta
 	if time <= 0:

@@ -5,6 +5,10 @@ var relposition = Vector2(0,0)
 @export var max_adjustment = 100
 @export var decel_factor = 20
 @export var health_tick = 0.2
+@export var dash_accel = 10
+@export var dash_decel = 10
+@export var max_dash = 2
+@export var base_speed = 1.2
 var state = "static"
 var radius = 100
 var theta = 0
@@ -16,6 +20,8 @@ var lockedrotation = 1
 var rotationlock = true
 var good_rotation = 0
 var recalculationtimer = 0.5
+var velocity_factor = 1
+
 @export var health = 100
 
 # Called when the node enters the scene tree for the first time.
@@ -25,6 +31,13 @@ func _ready():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta):
 	pass
+	if Input.is_action_pressed("dash") and velocity_factor < max_dash :
+		velocity_factor += dash_accel *delta
+		rotationdirection = rotationdirection * abs(((TAU/(TAU*radius/velocity.length()))/rotationdirection))
+	else:
+		if velocity_factor > 1:
+			velocity_factor = (max(1, velocity_factor- dash_decel*delta))
+			rotationdirection = rotationdirection * abs(((TAU/(TAU*radius/velocity.length()))/rotationdirection))
 	health_timer -= delta
 	$Ports.rotation+= rotationdirection*delta
 	$SubViewport/Graphics.rotation = $Ports.rotation
@@ -51,11 +64,11 @@ func _physics_process(delta):
 	radius = relposition.length()
 	tangent.y = -relposition.x
 	tangent.x= relposition.y 
-	velocity = tangent * (100/radius)
+	velocity = tangent * (100/radius) * velocity_factor * base_speed
 			#--------------------------------Collision detection-------------------------------------
 	for i in get_slide_collision_count():
 		var collision = get_slide_collision(i)
-		if collision.get_collider().is_in_group("planet"):
+		if collision.get_collider() != null && collision.get_collider().is_in_group("planet"):
 			damage(5)
 			#planet collision (needs juice)
 	if Input.is_action_pressed("further"):

@@ -7,11 +7,12 @@ func _ready():
 	pass # Replace with function body.
 	print("time1")
 	#await get_tree().create_timer(1).timeout
+
+	await get_tree().create_timer(0.5).timeout
 	print("time2")
-	await get_tree().create_timer(1).timeout
 	for bullet in bullets:
-		bullet.launched = true
-		await get_tree().create_timer(1).timeout
+		if bullet!= null: bullet.launched = true
+		await get_tree().create_timer(0.1).timeout
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

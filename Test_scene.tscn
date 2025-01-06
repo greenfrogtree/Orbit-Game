@@ -1,9 +1,10 @@
-[gd_scene load_steps=12 format=3 uid="uid://6gwhwgxxe3m6"]
+[gd_scene load_steps=13 format=3 uid="uid://6gwhwgxxe3m6"]
 
 [ext_resource type="Script" path="res://Camera2D.gd" id="1_eg8w7"]
 [ext_resource type="Texture2D" uid="uid://dchpmjm8unbjl" path="res://TestSquare.aseprite" id="1_v687w"]
 [ext_resource type="Script" path="res://Planet1.gd" id="3_hinmp"]
 [ext_resource type="Script" path="res://TestPlanet.gd" id="4_xrsi6"]
+[ext_resource type="Texture2D" uid="uid://b0gkyfa6oxoca" path="res://icon.svg" id="5_lqnay"]
 [ext_resource type="PackedScene" uid="uid://d4k0epfwpj2p" path="res://Player.tscn" id="5_qchj8"]
 [ext_resource type="Script" path="res://PPLayer.gd" id="6_jmdh7"]
 [ext_resource type="Texture2D" uid="uid://dj2wl5ysotekk" path="res://Moon.png" id="7_mb8sx"]
@@ -31,10 +32,7 @@ Character = NodePath("../Player")
 position = Vector2(240, 135)
 collision_layer = 3
 script = ExtResource("3_hinmp")
-health = null
-radius = null
 player = NodePath("../Player")
-CENTER = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Planet1" groups=["planet"]]
 shape = SubResource("CircleShape2D_46cc1")
@@ -58,6 +56,19 @@ offset_top = 231.0
 offset_right = 351.0
 offset_bottom = 247.0
 show_percentage = false
+
+[node name="Icon" type="Sprite2D" parent="Planet1"]
+scale = Vector2(0.0936943, 1.30515)
+texture = ExtResource("5_lqnay")
+
+[node name="Rotation" type="Node2D" parent="Planet1"]
+
+[node name="MissileLaunchPoint" type="Node2D" parent="Planet1/Rotation"]
+position = Vector2(1, -66)
+
+[node name="Icon" type="Sprite2D" parent="Planet1/Rotation/MissileLaunchPoint"]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("5_lqnay")
 
 [node name="PPLayer" type="CanvasLayer" parent="." node_paths=PackedStringArray("MainCam", "PPCam")]
 script = ExtResource("6_jmdh7")
