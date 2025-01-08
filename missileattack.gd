@@ -3,7 +3,7 @@ extends Node2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	var bullets = [$Bullet, $Bullet2, $Bullet3, $Bullet4]
+	var bullets = [$Bullet4, $Bullet3, $Bullet2, $Bullet]
 	pass # Replace with function body.
 	print("time1")
 	#await get_tree().create_timer(1).timeout

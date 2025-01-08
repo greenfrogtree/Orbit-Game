@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://dxl3jetkbk2mk"]
+[gd_scene load_steps=5 format=3 uid="uid://dxl3jetkbk2mk"]
 
 [ext_resource type="Script" path="res://bullet.gd" id="1_wmuxp"]
 [ext_resource type="Texture2D" uid="uid://b0gkyfa6oxoca" path="res://icon.svg" id="2_n2pg4"]
@@ -6,12 +6,16 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d4y6g"]
 size = Vector2(1.52379, 3.5756)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_52e4x"]
+size = Vector2(8.05429, 20)
+
 [node name="Node2D" type="Node2D"]
 
-[node name="Bullet" type="CharacterBody2D" parent="."]
+[node name="Bullet" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon")]
 position = Vector2(-4, 10)
 collision_layer = 0
 script = ExtResource("1_wmuxp")
+icon = NodePath("Icon")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet"]
 position = Vector2(-0.119686, -5.28593)
@@ -33,10 +37,17 @@ remote_path = NodePath("../Icon")
 update_rotation = false
 update_scale = false
 
-[node name="Bullet2" type="CharacterBody2D" parent="."]
+[node name="Area2D" type="Area2D" parent="Bullet"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet/Area2D"]
+position = Vector2(0.0398979, 0)
+shape = SubResource("RectangleShape2D_52e4x")
+
+[node name="Bullet2" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon")]
 position = Vector2(4, 10)
 collision_layer = 0
 script = ExtResource("1_wmuxp")
+icon = NodePath("Icon")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet2"]
 position = Vector2(-0.119686, -5.28593)
@@ -57,3 +68,9 @@ points = PackedVector2Array(5.73701e-07, -0.000177902, 0, -191.664)
 remote_path = NodePath("../Icon")
 update_rotation = false
 update_scale = false
+
+[node name="Area2D" type="Area2D" parent="Bullet2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet2/Area2D"]
+position = Vector2(0.0398979, 0)
+shape = SubResource("RectangleShape2D_52e4x")

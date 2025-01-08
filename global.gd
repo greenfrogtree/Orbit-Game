@@ -1,5 +1,5 @@
 extends Node
-var ports: Array = [2,5, 0,0,0]
+var ports: Array = [1,2,3,4,6]
 var boost: Array = [1,1,1,1,1]
 #Empty: 0
 #Laser Cell: 1

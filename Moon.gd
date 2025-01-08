@@ -1,4 +1,4 @@
-extends Sprite2D
+extends Node2D
 var ports: Array = [0,0,0,0,0]
 @onready var sprites1: Array = [null, $Lazer1, $Shrapnel1, $Saw1, $Precision1, $Launcher1, $Blaster1, $Recon1, $Lava1, $Shield1, $Time1]
 @onready var sprites2: Array = [null, $Lazer2, $Shrapnel2, $Saw2, $Precision2, $Launcher2, $Blaster2, $Recon2, null, $Shield2, null]

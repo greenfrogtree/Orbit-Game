@@ -1,10 +1,12 @@
 extends StaticBody2D
 @export var health = 1000
-@export var radius = 60
+@export var radius = 75
 @export var player: CharacterBody2D
 @export var CENTER = Vector2(240,135)
 @onready var missiles = preload("res://missileattack.tscn")
 @onready var spread = preload("res://spreadbullet.tscn")
+var rng = RandomNumberGenerator.new()
+var elapsed_time= 0
 var missiletimer = 1
 @onready var mlaunch = $Rotation/MissileLaunchPoint
 var angle = 0
@@ -19,6 +21,8 @@ func _ready():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	pass
+	elapsed_time += delta
+	$Land.material.set_shader_parameter("time", elapsed_time *$Land.material.get_shader_parameter("time_speed")*2)
 	missiletimer -= delta
 	if missiletimer <= 0:
 		missile_attack()
@@ -29,7 +33,7 @@ func _process(delta):
 		angle = atan(direction.y/direction.x)+PI/2 +PI
 	else:
 		angle = atan(direction.y/direction.x)+PI/2
-	mlaunch.get_parent().rotation = angle
+	
 func damage(num):
 	health-= num
 	#Health bar stuff
@@ -38,9 +42,11 @@ func missile_attack():
 	#var direction = player.global_position-CENTER
 	#var ratio = radius/direction.length()
 	#var launchpoint = direction *ratio
+	var offset = rng.randf_range(0.25,2.0)
+	mlaunch.get_parent().rotation = angle+PI/2* offset
 	var spawnedmissiles = missiles.instantiate()
 	spawnedmissiles.global_position = mlaunch.global_position
-	spawnedmissiles.global_rotation = angle
+	spawnedmissiles.global_rotation = angle+PI/2 * offset
 	get_tree().get_root().add_child(spawnedmissiles)
 	
 	

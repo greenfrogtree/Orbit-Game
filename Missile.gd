@@ -24,14 +24,15 @@ func _physics_process(delta):
 	for i in get_slide_collision_count():
 		var collision = get_slide_collision(i)
 		var thing = collision.get_collider()
-		if damaged:
-			return
-		if thing.is_in_group("planet"):
-			thing.damage(damage)
-			explode()
-		if thing.is_in_group("bullet"):
-			thing.kill()
-			explode()
+		if thing != null:
+			if damaged:
+				return
+			if thing.is_in_group("planet"):
+				thing.damage(damage)
+				explode()
+			if thing.is_in_group("bullet"):
+				thing.kill()
+				explode()
 	$Area2D/CollisionShape2D.shape.radius = radius
 	velocity = direction *speed
 	move_and_slide()

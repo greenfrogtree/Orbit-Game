@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://6gwhwgxxe3m6"]
+[gd_scene load_steps=18 format=3 uid="uid://6gwhwgxxe3m6"]
 
 [ext_resource type="Script" path="res://Camera2D.gd" id="1_eg8w7"]
 [ext_resource type="Texture2D" uid="uid://dchpmjm8unbjl" path="res://TestSquare.aseprite" id="1_v687w"]
@@ -7,18 +7,40 @@
 [ext_resource type="Texture2D" uid="uid://b0gkyfa6oxoca" path="res://icon.svg" id="5_lqnay"]
 [ext_resource type="PackedScene" uid="uid://d4k0epfwpj2p" path="res://Player.tscn" id="5_qchj8"]
 [ext_resource type="Script" path="res://PPLayer.gd" id="6_jmdh7"]
-[ext_resource type="Texture2D" uid="uid://dj2wl5ysotekk" path="res://Moon.png" id="7_mb8sx"]
+[ext_resource type="Script" path="res://WeakPoint.gd" id="6_lvoqq"]
+[ext_resource type="Shader" path="res://Land.gdshader" id="7_c2ib3"]
+[ext_resource type="Texture2D" uid="uid://ceckcsu61wuwu" path="res://Space Background.png" id="10_p25is"]
+[ext_resource type="Texture2D" uid="uid://fxxu4hhixycs" path="res://Space Background (1).png" id="11_f2dav"]
+[ext_resource type="Texture2D" uid="uid://cv0f6ys11ce2n" path="res://Space Background (3).png" id="12_baqeg"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_46cc1"]
-radius = 54.46
+radius = 63.0317
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vdgqd"]
-radius = 61.8466
+radius = 64.0703
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nkyp5"]
+size = Vector2(11, 20)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_05paw"]
+shader = ExtResource("7_c2ib3")
+shader_parameter/pixels = 125.0
+shader_parameter/rotation = 0.0
+shader_parameter/light_origin = Vector2(0.39, 0.39)
+shader_parameter/time_speed = 0.2
+shader_parameter/dither_size = 2.0
+shader_parameter/should_dither = false
+shader_parameter/light_border_1 = 0.287
+shader_parameter/light_border_2 = 0.476
+shader_parameter/river_cutoff = 0.233
+shader_parameter/colors = PackedColorArray(0.388235, 0.670588, 0.247059, 1, 0.231373, 0.490196, 0.309804, 1, 0.184314, 0.341176, 0.32549, 1, 0.156863, 0.207843, 0.25098, 1, 0.309804, 0.643137, 0.721569, 1, 0.25098, 0.286275, 0.45098, 1)
+shader_parameter/size = 4.6
+shader_parameter/OCTAVES = 7
+shader_parameter/seed = 1.0
+shader_parameter/time = 0.0
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_kla0c"]
 viewport_path = NodePath("PPLayer/SubViewport")
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_d8wk6"]
 
 [node name="Node2D" type="Node2D"]
 
@@ -43,6 +65,8 @@ shape = SubResource("CircleShape2D_46cc1")
 shape = SubResource("CircleShape2D_vdgqd")
 
 [node name="TestPlanet" type="Sprite2D" parent="Planet1" groups=["pp"]]
+visible = false
+position = Vector2(1, -4)
 scale = Vector2(1.77096, 1.77096)
 texture = ExtResource("1_v687w")
 script = ExtResource("4_xrsi6")
@@ -57,18 +81,43 @@ offset_right = 351.0
 offset_bottom = 247.0
 show_percentage = false
 
-[node name="Icon" type="Sprite2D" parent="Planet1"]
-scale = Vector2(0.0936943, 1.30515)
-texture = ExtResource("5_lqnay")
-
 [node name="Rotation" type="Node2D" parent="Planet1"]
 
 [node name="MissileLaunchPoint" type="Node2D" parent="Planet1/Rotation"]
-position = Vector2(1, -66)
+position = Vector2(1, -74)
 
 [node name="Icon" type="Sprite2D" parent="Planet1/Rotation/MissileLaunchPoint"]
+visible = false
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("5_lqnay")
+
+[node name="WeakPoint" type="StaticBody2D" parent="Planet1" node_paths=PackedStringArray("planet") groups=["planet"]]
+collision_layer = 3
+script = ExtResource("6_lvoqq")
+planet = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Planet1/WeakPoint"]
+position = Vector2(-59.5, -1)
+shape = SubResource("RectangleShape2D_nkyp5")
+
+[node name="Icon" type="Sprite2D" parent="Planet1/WeakPoint"]
+position = Vector2(-59, -1)
+scale = Vector2(0.0895676, 0.160788)
+texture = ExtResource("5_lqnay")
+
+[node name="Land" type="ColorRect" parent="Planet1"]
+material = SubResource("ShaderMaterial_05paw")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -62.5
+offset_top = -62.5
+offset_right = 62.5
+offset_bottom = 62.5
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="PPLayer" type="CanvasLayer" parent="." node_paths=PackedStringArray("MainCam", "PPCam")]
 script = ExtResource("6_jmdh7")
@@ -94,14 +143,17 @@ position = Vector2(96, 125)
 rotation = -0.000286555
 scale = Vector2(0.995749, 1.0295)
 
-[node name="RigidBody2D" type="RigidBody2D" parent="."]
-position = Vector2(-294, 175)
-gravity_scale = 0.0
+[node name="SpaceBackground" type="Sprite2D" parent="."]
+z_index = -3
+position = Vector2(248, 209)
+texture = ExtResource("10_p25is")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D"]
-shape = SubResource("CircleShape2D_d8wk6")
+[node name="SpaceBackground(1)" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(271, 145)
+texture = ExtResource("11_f2dav")
 
-[node name="Moon" type="Sprite2D" parent="RigidBody2D"]
-position = Vector2(-3.05176e-05, -2)
-scale = Vector2(0.0998676, 0.0602531)
-texture = ExtResource("7_mb8sx")
+[node name="SpaceBackground(3)" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(241, 133)
+texture = ExtResource("12_baqeg")

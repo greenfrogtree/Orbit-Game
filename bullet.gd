@@ -25,6 +25,10 @@ func _ready():
 		Global.add_to_group.emit(icon, "pp")
 	
 func _physics_process(delta):
+	if Input.is_key_pressed(KEY_0):
+		speed = 0.0
+	if Input.is_key_pressed(KEY_1):
+		speed = 1.0
 	if appear_stopwatch < appear_time:
 		icon.scale = original_scale*appear_stopwatch/appear_time
 		scale = Vector2(1,1)*appear_stopwatch/appear_time
@@ -43,13 +47,14 @@ func _physics_process(delta):
 		if damaged:
 			return	
 		if player_bullet:
-			if thing.is_in_group("planet"):
-				thing.damage(damage)
-				print("damaged" + str(i))
-				damaged = true
-				die()
-			if thing.is_in_group("bullet"):
-				thing.kill()
+			if thing != null:
+				if thing.is_in_group("planet"):
+					thing.damage(damage)
+					print("damaged" + str(i))
+					damaged = true
+					die()
+				if thing.is_in_group("bullet"):
+					thing.kill()
 		if !player_bullet:
 			if thing.is_in_group("player"):
 				thing.damage(damage)
@@ -61,3 +66,20 @@ func _physics_process(delta):
 	move_and_slide()
 func die():
 	queue_free()
+
+
+func _on_area_2d_body_entered(thing):
+	pass # Replace with function body.
+	if player_bullet:
+			if thing.is_in_group("planet"):
+				thing.damage(damage)
+				damaged = true
+				die()
+			if thing.is_in_group("bullet"):
+				thing.kill()
+	if !player_bullet:
+		if thing.is_in_group("player"):
+			thing.damage(damage)
+			print("side")
+			damaged = true
+			die()
