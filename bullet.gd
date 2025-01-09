@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 var direction: Vector2
 @export var speed:float= 1
+@export var original_speed: float = 1
 @export var damage = 12.5
 @export var icon: Sprite2D
 @export var time = 3
@@ -9,10 +10,14 @@ var direction: Vector2
 @export var launched = false
 @export var appear_time: float = 0
 @export var player_bullet = true
+@export var homing = false
+@export var homing_time = 1
 var appear_stopwatch = 0
 var damaged = false
 var original_scale: Vector2
 var scaled = false
+var target = null
+var target_rotation = 0
 func _ready():
 	original_scale = icon.scale
 	icon.scale = Vector2(0,0)
@@ -25,6 +30,16 @@ func _ready():
 		Global.add_to_group.emit(icon, "pp")
 	
 func _physics_process(delta):
+	if target  != null and homing:
+		direction = target.global_position - global_position
+		speed = original_speed * max(1,direction.length()/75)
+		if direction.x <= 0:
+			target_rotation = atan(direction.y/direction.x)+PI/2 +PI
+			icon.rotation = target_rotation
+		else:
+			target_rotation= atan(direction.y/direction.x)+PI/2
+			icon.rotation = target_rotation
+	
 	if Input.is_key_pressed(KEY_0):
 		speed = 0.0
 	if Input.is_key_pressed(KEY_1):
@@ -83,3 +98,10 @@ func _on_area_2d_body_entered(thing):
 			print("side")
 			damaged = true
 			die()
+
+
+func _on_homing_area_body_entered(body):
+	if body.is_in_group("player"):
+		target = body
+		
+	pass # Replace with function body.

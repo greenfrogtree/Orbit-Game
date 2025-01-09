@@ -418,7 +418,6 @@ scale = Vector2(1e-05, 1e-05)
 
 [node name="SawSprite" type="Sprite2D" parent="Ports/Port1/SawArea/Saw Point" groups=["pp"]]
 z_index = -1
-scale = Vector2(1, 1)
 texture = ExtResource("9_bq2qd")
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Ports/Port1/SawArea/Saw Point"]
@@ -448,7 +447,7 @@ remote_path = NodePath("../Lazer")
 
 [node name="Lazer" type="Line2D" parent="Ports/Port2/RayCast2D" groups=["pp"]]
 z_index = 1
-position = Vector2(7.62939e-06, -12)
+position = Vector2(0, -12)
 points = PackedVector2Array(0, -11, 0, -44)
 width = 4.0
 default_color = Color(0.411765, 1, 1, 1)
@@ -611,7 +610,6 @@ scale = Vector2(1e-05, 1e-05)
 
 [node name="SawSprite" type="Sprite2D" parent="Ports/Port3/SawArea/Saw Point" groups=["pp"]]
 z_index = -1
-scale = Vector2(1, 1)
 texture = ExtResource("9_bq2qd")
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Ports/Port3/SawArea/Saw Point"]
@@ -641,7 +639,8 @@ remote_path = NodePath("../Lazer")
 
 [node name="Lazer" type="Line2D" parent="Ports/Port4/RayCast2D" groups=["pp"]]
 z_index = 1
-position = Vector2(-1.52588e-05, -12)
+position = Vector2(7.62939e-06, -12)
+scale = Vector2(1, 1)
 points = PackedVector2Array(0, -11, 0, -44)
 width = 4.0
 default_color = Color(0.411765, 1, 1, 1)

@@ -8,7 +8,7 @@
 size = Vector2(1.52379, 3.5756)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y7phe"]
-size = Vector2(8.05429, 20)
+size = Vector2(17.6671, 20)
 
 [node name="missileattack" type="Node2D"]
 script = ExtResource("1_252g7")
@@ -49,7 +49,7 @@ update_scale = false
 [node name="Area2D" type="Area2D" parent="Bullet"]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet/Area2D"]
-position = Vector2(0.0398979, 0)
+position = Vector2(0.0917969, -4.76837e-07)
 shape = SubResource("RectangleShape2D_y7phe")
 
 [node name="Bullet2" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon") groups=["enemybullet"]]
