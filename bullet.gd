@@ -71,10 +71,11 @@ func _physics_process(delta):
 				if thing.is_in_group("bullet"):
 					thing.kill()
 		if !player_bullet:
-			if thing.is_in_group("player"):
-				thing.damage(damage)
-				damaged = true
-				die()
+			if thing != null:
+				if thing.is_in_group("player"):
+					thing.damage(damage)
+					damaged = true
+					die()
 	velocity = direction *speed
 	if launch and !launched:
 		velocity = Vector2(0,0)
@@ -86,6 +87,7 @@ func die():
 func _on_area_2d_body_entered(thing):
 	pass # Replace with function body.
 	if player_bullet:
+		if thing != null:
 			if thing.is_in_group("planet"):
 				thing.damage(damage)
 				damaged = true
@@ -93,11 +95,12 @@ func _on_area_2d_body_entered(thing):
 			if thing.is_in_group("bullet"):
 				thing.kill()
 	if !player_bullet:
-		if thing.is_in_group("player"):
-			thing.damage(damage)
-			print("side")
-			damaged = true
-			die()
+		if thing != null:
+			if thing.is_in_group("player"):
+				thing.damage(damage)
+				print("side")
+				damaged = true
+				die()
 
 
 func _on_homing_area_body_entered(body):

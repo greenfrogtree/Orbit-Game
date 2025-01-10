@@ -7,8 +7,13 @@ var relposition = Vector2(0,0)
 @export var health_tick = 0.2
 @export var dash_accel = 10
 @export var dash_decel = 10
-@export var max_dash = 2
+@export var max_dash = 1.75
 @export var base_speed = 1.2
+@export var direction_change_speed = 1
+@export var thrusters_limit = 0.5
+@export var thrusters_cooldown = 0.5
+var dash_cooldown = 0
+var cur_dash = 0
 var state = "static"
 var radius = 100
 var theta = 0
@@ -21,7 +26,11 @@ var rotationlock = true
 var good_rotation = 0
 var recalculationtimer = 0.5
 var velocity_factor = 1
-
+var to_ccw = false
+var changing_factor = 1
+var changing_direction = false
+var rotation_direction = 1
+var dash_held = 0
 @export var health = 100
 
 # Called when the node enters the scene tree for the first time.
@@ -31,15 +40,46 @@ func _ready():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta):
 	pass
-	if Input.is_action_pressed("dash") and velocity_factor < max_dash :
+	if Input.is_action_just_released("Switch"):
+		changing_direction = true
+		if to_ccw:
+			to_ccw = false
+			rotation_direction = 1
+		else:
+			to_ccw = true
+			rotation_direction = -1
+	if changing_direction:
+		if to_ccw:
+			changing_factor -= direction_change_speed * delta
+			if changing_factor < -1:
+				changing_factor = -1
+				changing_direction = false
+		if !to_ccw:
+			changing_factor += direction_change_speed * delta
+			if changing_factor > -1:
+				changing_factor = 1
+				changing_direction = false	 
+	dash_cooldown -= 0	
+	if Input.is_action_pressed("dash") and velocity_factor < max_dash and cur_dash <thrusters_limit and dash_cooldown <= 0:
+		cur_dash += delta
+		dash_held += delta
 		velocity_factor += dash_accel *delta
 		rotationdirection = rotationdirection * abs(((TAU/(TAU*radius/velocity.length()))/rotationdirection))
+	elif cur_dash >= thrusters_limit:
+		dash_cooldown = thrusters_cooldown
+		cur_dash = 0
+		velocity_factor = 1
+	elif !Input.is_action_pressed("dash"):
+		cur_dash  =0
+		dash_cooldown = dash_held
+		dash_held = 0
+		velocity_factor = 1
 	else:
 		if velocity_factor > 1:
 			velocity_factor = (max(1, velocity_factor- dash_decel*delta))
 			rotationdirection = rotationdirection * abs(((TAU/(TAU*radius/velocity.length()))/rotationdirection))
 	health_timer -= delta
-	$Ports.rotation+= rotationdirection*delta
+	$Ports.rotation+= rotationdirection*delta*rotation_direction
 	$SubViewport/Graphics.rotation = $Ports.rotation
 	recalculationtimer-=delta
 	if recalculationtimer <= 0:
@@ -64,7 +104,7 @@ func _physics_process(delta):
 	radius = relposition.length()
 	tangent.y = -relposition.x
 	tangent.x= relposition.y 
-	velocity = tangent * (100/radius) * velocity_factor * base_speed
+	velocity = tangent * (100/radius) * velocity_factor * base_speed*changing_factor
 			#--------------------------------Collision detection-------------------------------------
 	for i in get_slide_collision_count():
 		var collision = get_slide_collision(i)
@@ -88,14 +128,26 @@ func _physics_process(delta):
 		pass
 	if Input.is_action_pressed("cw"):
 		rotationlock = false
-		rotationdirection += 10*delta
-		rotationdirection = max(2,rotationdirection)
-		rotationdirection = min(10, rotationdirection)
+		if rotation_direction == 1:
+			rotationdirection += 10*delta
+			rotationdirection = max(2,rotationdirection)
+			rotationdirection = min(10, rotationdirection)
+		else:
+			rotationdirection -= 10*delta 
+			rotationdirection = min(-2,rotationdirection)
+			rotationdirection = max(-10, rotationdirection)
+		
 	elif Input.is_action_pressed("ccw"):
 		rotationlock = false
-		rotationdirection -= 10*delta
-		rotationdirection = min(-2,rotationdirection)
-		rotationdirection = max(-10, rotationdirection)
+		if rotation_direction == 1:
+			rotationdirection -= 10*delta 
+			rotationdirection = min(-2,rotationdirection)
+			rotationdirection = max(-10, rotationdirection)
+		else:
+			rotationdirection += 10*delta
+			rotationdirection = max(2,rotationdirection)
+			rotationdirection = min(10, rotationdirection)
+			
 	else:
 		if !rotationlock:
 			rotationdirection = rotationdirection * abs(((TAU/(TAU*radius/velocity.length()))/rotationdirection))
