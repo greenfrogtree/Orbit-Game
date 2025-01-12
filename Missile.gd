@@ -11,8 +11,8 @@ func _ready():
 	var originalshape = $Area2D/CollisionShape2D.shape
 	var newshape = $Area2D/CollisionShape2D.shape.duplicate()
 	$Area2D/CollisionShape2D.shape = newshape
-	print(str($Line2D.points[1]))
-	print(str(to_global($Line2D.points[1])))
+	#print(str($Line2D.points[1]))
+	#print(str(to_global($Line2D.points[1])))
 	direction = to_global($Line2D.points[1])-global_position
 	$Line2D.queue_free()
 	if icon:

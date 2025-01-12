@@ -12,7 +12,7 @@ func _process(delta):
 	pass
 func refresh():
 	ports = Global.ports
-	print(str(ports))
+	#print(str(ports))
 	for thing in sprites1:
 		if thing != null:
 			thing.visible = false
@@ -20,8 +20,8 @@ func refresh():
 		if thing != null:
 			thing.visible = false
 	for i in range(ports.size()):
-		print(ports[i])
-		print(sprites1[ports[i]])
+		#print(ports[i])
+		#print(sprites1[ports[i]])
 		if ports[i] != 0:
 			if sprites1[ports[i]].visible:
 				sprites2[ports[i]].visible = true
@@ -31,11 +31,11 @@ func refresh():
 					sprites2[ports[i]].rotation_degrees = i* 72
 				
 			else: 
-				print('making visible')
+				#print('making visible')
 				sprites1[ports[i]].visible = true
 				if i == 0: 
 					sprites1[ports[i]].rotation = 0
 				else: 
 					sprites1[ports[i]].rotation_degrees = i* 72
-					print(str(sprites1[ports[i]].rotation))
+					#print(str(sprites1[ports[i]].rotation))
 					

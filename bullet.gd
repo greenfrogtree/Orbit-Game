@@ -65,7 +65,7 @@ func _physics_process(delta):
 			if thing != null:
 				if thing.is_in_group("planet"):
 					thing.damage(damage)
-					print("damaged" + str(i))
+					#print("damaged" + str(i))
 					damaged = true
 					die()
 				if thing.is_in_group("bullet"):
@@ -98,7 +98,7 @@ func _on_area_2d_body_entered(thing):
 		if thing != null:
 			if thing.is_in_group("player"):
 				thing.damage(damage)
-				print("side")
+				#print("side")
 				damaged = true
 				die()
 

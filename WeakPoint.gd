@@ -10,5 +10,5 @@ func _ready():
 func _process(delta):
 	pass
 func damage(num):
-	print("WEAK POINT")
+	#print("WEAK POINT")
 	planet.damage(num *factor)

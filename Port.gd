@@ -47,7 +47,7 @@ var lamps_boosting = []
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	refresh()
-	$"SawArea/Saw Point".scale = Vector2(0.0,0.0)
+
 	match value:
 		1:
 			pass
@@ -55,6 +55,8 @@ func _ready():
 		2:
 			pass
 		3:
+			$"SawArea/Saw Point".scale = Vector2(0.15,0.15)
+			$"SawArea/Saw Point".position = Vector2(0,-25)
 			pass
 		4:
 			pass
@@ -98,11 +100,12 @@ func _process(delta):
 				if spreadtimer <= 0:
 					#fire
 					spawn(spreadbullet)
-					print("spawn")
+					#print("spawn")
 					spreadtimer = spreadtime/lamp_boost
 					pass
 			pass
 		3:
+			
 			if saw_area > 0:
 				if !saw_activated:
 					saw_activated = true
@@ -136,7 +139,7 @@ func _process(delta):
 				if precisiontimer <= 0:
 					#fire
 					spawn(precision_bullet)
-					print("spawn")
+					#print("spawn")
 					precisiontimer = precisiontime/lamp_boost
 					pass
 
@@ -147,7 +150,7 @@ func _process(delta):
 				if missiletimer <= 0:
 					#fire
 					spawn(missile)
-					print("spawn")
+					#print("spawn")
 					missiletimer = missiletime/lamp_boost
 					pass
 			pass
@@ -159,7 +162,7 @@ func _process(delta):
 					#fire
 					spawn(superbullet)
 					spawn(superbullet)
-					print("spawn")
+					#print("spawn")
 					supertimer = supertime/lamp_boost
 					pass
 			pass

@@ -18,8 +18,9 @@ var radius = Vector2(0,0)
 var CENTER = Vector2(240,135)
 @export var r_direction = 1
 @export var planet_radius = 75
-
-
+@export var target_distance = 150
+var relposition
+var tangent= Vector2(0,0)
 
 var appear_stopwatch = 0
 var damaged = false
@@ -66,7 +67,7 @@ func _physics_process(delta):
 			if thing != null:
 				if thing.is_in_group("planet"):
 					thing.damage(damage)
-					print("damaged" + str(i))
+					#print("damaged" + str(i))
 					damaged = true
 					die()
 				if thing.is_in_group("bullet"):
@@ -77,11 +78,20 @@ func _physics_process(delta):
 					thing.damage(damage)
 					damaged = true
 					die()
-	velocity = direction *speed
+	relposition = CENTER - global_position
+	#print(str(global_position))
+	radius = relposition.length()
+	tangent.y = -relposition.x
+	tangent.x= relposition.y 
+	velocity = tangent * (speed*100/radius)
+	#print(str(radius))
+	if target_radius_true and radius < target_radius:
+		velocity += speed * -1* relposition
 	if launch and !launched:
 		velocity = Vector2(0,0)
 	move_and_slide()
 func die():
+	#print("orbit dead")
 	queue_free()
 
 

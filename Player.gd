@@ -159,5 +159,5 @@ func damage(num):
 	if health_timer <= 0:
 		health -= num
 		health_timer = health_tick
-		print(health)
+		#print(health)
 
