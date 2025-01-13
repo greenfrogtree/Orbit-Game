@@ -7,6 +7,8 @@ var damaged = false
 @export var explosionsize = 25
 @export var radius = 1
 @export var icon: Sprite2D
+@export var player_bullet = true
+
 func _ready():
 	var originalshape = $Area2D/CollisionShape2D.shape
 	var newshape = $Area2D/CollisionShape2D.shape.duplicate()
@@ -58,3 +60,22 @@ func _on_area_2d_body_entered(body):
 	if body.is_in_group("bullet"):
 		body.kill()
 	
+
+
+func _on_area_2d_2_body_entered(thing):
+	if player_bullet:
+		if thing != null:
+			if thing.is_in_group("planet"):
+				thing.damage(damage)
+				damaged = true
+				explode()
+			if thing.is_in_group("bullet"):
+				thing.die()
+	if !player_bullet:
+		if thing != null:
+			if thing.is_in_group("player"):
+				thing.damage(damage)
+				#print("side")
+				damaged = true
+				explode()
+	pass # Replace with function body.

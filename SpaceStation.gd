@@ -13,6 +13,11 @@ var relposition = Vector2(0,0)
 @export var thrusters_limit = 0.5
 @export var thrusters_cooldown = 0.5
 @export var target_radius = 150
+@export var damageamount = 5
+@export var damage_tick = 0.1
+@export var seed:float = 1
+@export var lazerlist: Array
+var player
 var dash_cooldown = 0
 var cur_dash = 0
 var state = "static"
@@ -33,30 +38,66 @@ var changing_direction = false
 var rotation_direction = 1
 var dash_held = 0
 @export var health = 100
-
+@export var num = 0
+var elapsed_time = 0
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	pass # Replace with function body.
-	global_position = CENTER - Vector2(radius,0)
+	$SubViewport/Graphics/Moon2.material.set_shader_parameter("seed", seed)
+	match num:
+		0:
+			global_position = CENTER - Vector2(radius,0)
+		1:
+			global_position = CENTER - Vector2(0,radius)
+		2:
+			global_position = CENTER + Vector2(radius,0)
+		3:
+			global_position = CENTER + Vector2(0, radius)
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta):
+	elapsed_time += delta
+	$SubViewport/Graphics/Moon.material.set_shader_parameter("time", elapsed_time *$SubViewport/Graphics/Moon.material.get_shader_parameter("time_speed")*12)
+	$SubViewport/Graphics/Moon2.material.set_shader_parameter("time", elapsed_time *$SubViewport/Graphics/Moon2.material.get_shader_parameter("time_speed")*12)
 	pass
+	if player and damage_tick <= 0:
 
+		player.damage(damageamount)
+		damage_tick = 0.1
+	damage_tick -= delta
 	relposition = CENTER - global_position
 	radius = relposition.length()
 	tangent.y = -relposition.x
 	tangent.x= relposition.y 
 	velocity = tangent * (100/radius) * base_speed
-	print(str(abs(radius-target_radius)))
+	#print(str(abs(radius-target_radius)))
 	if abs(radius-target_radius) >= 1:
-		velocity += relposition
+		if radius-target_radius >= 0:
+			velocity += relposition*delta*10
+		elif radius-target_radius <= 0:
+			velocity -= relposition* delta*10
 			#--------------------------------Collision detection-------------------------------------
 
 	velocity += adjustment
 	move_and_slide()
 func damage(num):
-	if health_timer <= 0:
-		health -= num
-		health_timer = health_tick
+	get_parent().damage(num)
 		#print(health)
+
+
+
+func _on_area_2d_body_entered(body):
+	if body != null and body.is_in_group("player"):
+		player = body
+		player.base_speed/=4
+	pass # Replace with function body.
+
+
+func _on_area_2d_body_exited(body):
+	pass # Replace with function body.
+	if body == player:
+		body.base_speed*= 4
+		player = null
+func lazers():
+	for i in lazerlist:
+		i.emitting = true
 

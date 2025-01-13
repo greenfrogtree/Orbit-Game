@@ -30,6 +30,7 @@ player_bullet = false
 position = Vector2(-0.119686, -5.28593)
 scale = Vector2(2.49013, 3.22116)
 shape = SubResource("RectangleShape2D_d4y6g")
+disabled = true
 
 [node name="Icon" type="Sprite2D" parent="Bullet"]
 rotation = -3.14159
@@ -63,6 +64,7 @@ time = 6
 launch = true
 appear_time = 0.5
 player_bullet = false
+collision_disabled = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet2"]
 position = Vector2(-0.119686, -5.28593)
@@ -101,6 +103,7 @@ time = 6
 launch = true
 appear_time = 0.5
 player_bullet = false
+collision_disabled = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet3"]
 position = Vector2(-0.119686, -5.28593)
@@ -139,6 +142,7 @@ time = 6
 launch = true
 appear_time = 0.5
 player_bullet = false
+collision_disabled = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet4"]
 position = Vector2(-0.119686, -5.28593)

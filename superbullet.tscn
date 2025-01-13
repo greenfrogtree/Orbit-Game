@@ -16,6 +16,7 @@ position = Vector2(-4, 10)
 collision_layer = 0
 script = ExtResource("1_wmuxp")
 icon = NodePath("Icon")
+collision_disabled = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet"]
 position = Vector2(-0.119686, -5.28593)
@@ -48,6 +49,7 @@ position = Vector2(4, 10)
 collision_layer = 0
 script = ExtResource("1_wmuxp")
 icon = NodePath("Icon")
+collision_disabled = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet2"]
 position = Vector2(-0.119686, -5.28593)
@@ -74,3 +76,6 @@ update_scale = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet2/Area2D"]
 position = Vector2(0.0398979, 0)
 shape = SubResource("RectangleShape2D_52e4x")
+
+[connection signal="body_entered" from="Bullet/Area2D" to="Bullet" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Bullet2/Area2D" to="Bullet2" method="_on_area_2d_body_entered"]

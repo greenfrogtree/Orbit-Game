@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://di7ce1wqgi6sg"]
+[gd_scene load_steps=24 format=3 uid="uid://di7ce1wqgi6sg"]
 
 [ext_resource type="Script" path="res://Camera2D.gd" id="1_e04su"]
 [ext_resource type="Script" path="res://PlanetX.gd" id="2_38aqu"]
@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://ceckcsu61wuwu" path="res://Space Background.png" id="11_frv3r"]
 [ext_resource type="Texture2D" uid="uid://fxxu4hhixycs" path="res://Space Background (1).png" id="12_d4osa"]
 [ext_resource type="Texture2D" uid="uid://cv0f6ys11ce2n" path="res://Space Background (3).png" id="13_5mx66"]
+[ext_resource type="Texture2D" uid="uid://bvc6kxhr54hik" path="res://Spike.png" id="16_xsai2"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_46cc1"]
 radius = 63.0317
@@ -90,9 +91,6 @@ collision_layer = 3
 script = ExtResource("2_38aqu")
 player = NodePath("../Player")
 
-[node name="SpaceStation" parent="Planet1" instance=ExtResource("3_ph8x3")]
-position = Vector2(-141, 12)
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Planet1" groups=["planet"]]
 shape = SubResource("CircleShape2D_46cc1")
 
@@ -119,6 +117,7 @@ offset_bottom = 247.0
 show_percentage = false
 
 [node name="Rotation" type="Node2D" parent="Planet1"]
+scale = Vector2(1, 0.995188)
 
 [node name="MissileLaunchPoint" type="Node2D" parent="Planet1/Rotation"]
 position = Vector2(1, -74)
@@ -183,6 +182,44 @@ offset_right = 62.5
 offset_bottom = 62.5
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="SpaceStation" parent="Planet1" instance=ExtResource("3_ph8x3")]
+position = Vector2(-141, 12)
+
+[node name="SpaceStation2" parent="Planet1" instance=ExtResource("3_ph8x3")]
+position = Vector2(-62, -75)
+seed = 1.5
+num = 1
+
+[node name="SpaceStation3" parent="Planet1" instance=ExtResource("3_ph8x3")]
+position = Vector2(-141, 12)
+seed = 3.0
+num = 2
+
+[node name="SpaceStation4" parent="Planet1" instance=ExtResource("3_ph8x3")]
+position = Vector2(-141, 12)
+seed = 4.0
+num = 3
+
+[node name="Radiation" type="RayCast2D" parent="Planet1"]
+visible = false
+enabled = false
+target_position = Vector2(0, -100)
+collision_mask = 6
+collide_with_areas = true
+
+[node name="Spike" type="Sprite2D" parent="Planet1/Radiation"]
+position = Vector2(1, -40)
+texture = ExtResource("16_xsai2")
+
+[node name="RayCast2D" type="RayCast2D" parent="Planet1/Radiation"]
+position = Vector2(-1, -139)
+enabled = false
+target_position = Vector2(0, -1000)
+
+[node name="Spike2" type="Sprite2D" parent="Planet1/Radiation/RayCast2D"]
+position = Vector2(0, -60)
+texture = ExtResource("16_xsai2")
 
 [node name="PPLayer" type="CanvasLayer" parent="." node_paths=PackedStringArray("MainCam", "PPCam")]
 script = ExtResource("9_pnoas")

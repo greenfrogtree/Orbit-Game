@@ -12,6 +12,7 @@ var relposition = Vector2(0,0)
 @export var direction_change_speed = 1
 @export var thrusters_limit = 0.5
 @export var thrusters_cooldown = 0.5
+var switch_cooldown = 0
 var dash_cooldown = 0
 var cur_dash = 0
 var state = "static"
@@ -31,6 +32,10 @@ var changing_factor = 1
 var changing_direction = false
 var rotation_direction = 1
 var dash_held = 0
+var collided = false
+var collision_normal = Vector2(0,0)
+var collision_timer = 0
+var collision_type = 0
 @export var health = 100
 
 # Called when the node enters the scene tree for the first time.
@@ -40,7 +45,10 @@ func _ready():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta):
 	pass
-	if Input.is_action_just_released("Switch"):
+	dash_cooldown -= delta
+	switch_cooldown -= delta
+	if Input.is_action_just_released("Switch") and switch_cooldown <= 0:
+		switch_cooldown = 1
 		changing_direction = true
 		if to_ccw:
 			to_ccw = false
@@ -48,36 +56,43 @@ func _physics_process(delta):
 		else:
 			to_ccw = true
 			rotation_direction = -1
+		
 	if changing_direction:
 		if to_ccw:
-			changing_factor -= direction_change_speed * delta
+			changing_factor -= direction_change_speed * delta*15
 			if changing_factor < -1:
+				print("alreadyccw")
 				changing_factor = -1
 				changing_direction = false
 		if !to_ccw:
-			changing_factor += direction_change_speed * delta
-			if changing_factor > -1:
+			changing_factor += direction_change_speed * delta*15
+			if changing_factor > 1:
+				print("alreadycw")
 				changing_factor = 1
 				changing_direction = false	 
-	dash_cooldown -= 0	
-	if Input.is_action_pressed("dash") and velocity_factor < max_dash and cur_dash <thrusters_limit and dash_cooldown <= 0:
+	if Input.is_action_pressed("dash") and cur_dash <thrusters_limit and dash_cooldown <= 0:
 		cur_dash += delta
 		dash_held += delta
-		velocity_factor += dash_accel *delta
-		rotationdirection = rotationdirection * abs(((TAU/(TAU*radius/velocity.length()))/rotationdirection))
+		if velocity_factor < max_dash:
+			velocity_factor += dash_accel *delta
+			rotationdirection = rotationdirection * abs(((TAU/(TAU*radius/velocity.length()))/rotationdirection))
 	elif cur_dash >= thrusters_limit:
 		dash_cooldown = thrusters_cooldown
 		cur_dash = 0
 		velocity_factor = 1
 	elif !Input.is_action_pressed("dash"):
-		cur_dash  =0
-		dash_cooldown = dash_held
-		dash_held = 0
+		dash_cooldown = max(cur_dash,dash_cooldown)
+		cur_dash = 0
 		velocity_factor = 1
 	else:
+		dash_cooldown = max(cur_dash,dash_cooldown)
+		cur_dash  =0
+		
+		dash_held = 0
 		if velocity_factor > 1:
 			velocity_factor = (max(1, velocity_factor- dash_decel*delta))
 			rotationdirection = rotationdirection * abs(((TAU/(TAU*radius/velocity.length()))/rotationdirection))
+	#print(str(dash_cooldown))
 	health_timer -= delta
 	$Ports.rotation+= rotationdirection*delta*rotation_direction
 	$SubViewport/Graphics.rotation = $Ports.rotation
@@ -110,6 +125,12 @@ func _physics_process(delta):
 		var collision = get_slide_collision(i)
 		if collision.get_collider() != null && collision.get_collider().is_in_group("planet"):
 			damage(5)
+			collision_timer = 0.1
+			collision_normal = collision.get_normal()*100
+			if collision.get_collider().is_in_group("station"):
+				collision_type = 1
+			else:
+				collision_type = 0
 			#planet collision (needs juice)
 	if Input.is_action_pressed("further"):
 		adjustment = adjustment - (relposition *delta * accel_factor)
@@ -153,7 +174,14 @@ func _physics_process(delta):
 			rotationdirection = rotationdirection * abs(((TAU/(TAU*radius/velocity.length()))/rotationdirection))
 			rotationlock = true
 	
+	collision_timer -= delta
 	velocity += adjustment
+	if collision_timer >= 0 and collision_type == 1:
+		velocity = collision_normal
+	elif collision_timer >= 0 and collision_type == 0:
+		velocity = -relposition
+	
+	
 	move_and_slide()
 func damage(num):
 	if health_timer <= 0:

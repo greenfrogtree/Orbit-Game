@@ -1,0 +1,293 @@
+[gd_scene load_steps=5 format=3 uid="uid://b47hrk71euua0"]
+
+[ext_resource type="Script" path="res://bullet.gd" id="1_rnyba"]
+[ext_resource type="Texture2D" uid="uid://b0gkyfa6oxoca" path="res://icon.svg" id="2_pp6b5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d4y6g"]
+size = Vector2(1.52379, 1.07814)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_orteu"]
+size = Vector2(4.12666, 3.68449)
+
+[node name="Node2D" type="Node2D"]
+scale = Vector2(2.9, 2.9)
+
+[node name="Bullet" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon")]
+position = Vector2(-15, 0)
+rotation = -0.523599
+collision_layer = 0
+script = ExtResource("1_rnyba")
+speed = 0.1
+icon = NodePath("Icon")
+player_bullet = false
+collision_disabled = true
+override_scale = true
+realscale = Vector2(0.093, 0.093)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet"]
+position = Vector2(0, -2.38419e-07)
+scale = Vector2(2.49013, 3.22116)
+shape = SubResource("RectangleShape2D_d4y6g")
+disabled = true
+
+[node name="Icon" type="Sprite2D" parent="Bullet"]
+rotation = -3.14159
+scale = Vector2(0.0321635, -0.0301412)
+texture = ExtResource("2_pp6b5")
+
+[node name="Line2D" type="Line2D" parent="Bullet"]
+visible = false
+position = Vector2(-1.90735e-06, 3.05176e-05)
+points = PackedVector2Array(5.73701e-07, -0.000177902, 0, -191.664)
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Bullet"]
+remote_path = NodePath("../Icon")
+update_rotation = false
+update_scale = false
+
+[node name="Area2D" type="Area2D" parent="Bullet"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet/Area2D"]
+position = Vector2(0.150848, -0.07444)
+shape = SubResource("RectangleShape2D_orteu")
+
+[node name="Bullet2" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon")]
+position = Vector2(15, 0)
+rotation = 0.523599
+collision_layer = 0
+script = ExtResource("1_rnyba")
+speed = 0.1
+icon = NodePath("Icon")
+player_bullet = false
+collision_disabled = true
+override_scale = true
+realscale = Vector2(0.093, 0.093)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet2"]
+position = Vector2(-1.11759e-07, 5.96046e-08)
+scale = Vector2(2.49013, 3.22116)
+shape = SubResource("RectangleShape2D_d4y6g")
+disabled = true
+
+[node name="Icon" type="Sprite2D" parent="Bullet2"]
+rotation = -3.14159
+scale = Vector2(0.0321634, -0.0313717)
+texture = ExtResource("2_pp6b5")
+
+[node name="Line2D" type="Line2D" parent="Bullet2"]
+visible = false
+position = Vector2(-1.90735e-06, 3.05176e-05)
+points = PackedVector2Array(5.73701e-07, -0.000177902, 0, -191.664)
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Bullet2"]
+remote_path = NodePath("../Icon")
+update_rotation = false
+update_scale = false
+
+[node name="Area2D" type="Area2D" parent="Bullet2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet2/Area2D"]
+position = Vector2(0.150848, -0.07444)
+shape = SubResource("RectangleShape2D_orteu")
+
+[node name="Bullet3" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon")]
+position = Vector2(-10, 0)
+rotation = -0.349066
+collision_layer = 0
+script = ExtResource("1_rnyba")
+speed = 0.1
+icon = NodePath("Icon")
+player_bullet = false
+collision_disabled = true
+override_scale = true
+realscale = Vector2(0.093, 0.093)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet3"]
+position = Vector2(0, -2.38419e-07)
+scale = Vector2(2.49013, 3.22116)
+shape = SubResource("RectangleShape2D_d4y6g")
+disabled = true
+
+[node name="Icon" type="Sprite2D" parent="Bullet3"]
+rotation = -3.14159
+scale = Vector2(0.0321635, -0.0301412)
+texture = ExtResource("2_pp6b5")
+
+[node name="Line2D" type="Line2D" parent="Bullet3"]
+visible = false
+position = Vector2(-1.90735e-06, 3.05176e-05)
+points = PackedVector2Array(5.73701e-07, -0.000177902, 0, -191.664)
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Bullet3"]
+remote_path = NodePath("../Icon")
+update_rotation = false
+update_scale = false
+
+[node name="Area2D" type="Area2D" parent="Bullet3"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet3/Area2D"]
+position = Vector2(0.150848, -0.07444)
+shape = SubResource("RectangleShape2D_orteu")
+
+[node name="Bullet4" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon")]
+position = Vector2(10, 0)
+rotation = 0.349066
+collision_layer = 0
+script = ExtResource("1_rnyba")
+speed = 0.1
+icon = NodePath("Icon")
+player_bullet = false
+collision_disabled = true
+override_scale = true
+realscale = Vector2(0.093, 0.093)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet4"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(-1.11759e-07, 5.96046e-08)
+scale = Vector2(2.49013, 3.22116)
+shape = SubResource("RectangleShape2D_d4y6g")
+disabled = true
+
+[node name="Icon" type="Sprite2D" parent="Bullet4"]
+rotation = -3.14159
+scale = Vector2(0.0321634, -0.0313716)
+texture = ExtResource("2_pp6b5")
+
+[node name="Line2D" type="Line2D" parent="Bullet4"]
+visible = false
+modulate = Color(0, 0, 0, 1)
+position = Vector2(-1.90735e-06, 3.05176e-05)
+points = PackedVector2Array(5.73701e-07, -0.000177902, 0, -191.664)
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Bullet4"]
+modulate = Color(0, 0, 0, 1)
+remote_path = NodePath("../Icon")
+update_rotation = false
+update_scale = false
+
+[node name="Area2D" type="Area2D" parent="Bullet4"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet4/Area2D"]
+position = Vector2(0.150848, -0.07444)
+shape = SubResource("RectangleShape2D_orteu")
+
+[node name="Bullet5" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon")]
+position = Vector2(-5, 0)
+rotation = -0.174533
+collision_layer = 0
+script = ExtResource("1_rnyba")
+speed = 0.1
+icon = NodePath("Icon")
+player_bullet = false
+collision_disabled = true
+override_scale = true
+realscale = Vector2(0.093, 0.093)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet5"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(0, -2.38419e-07)
+scale = Vector2(2.49013, 3.22116)
+shape = SubResource("RectangleShape2D_d4y6g")
+
+[node name="Icon" type="Sprite2D" parent="Bullet5"]
+rotation = -3.14159
+scale = Vector2(0.0321634, -0.030141)
+texture = ExtResource("2_pp6b5")
+
+[node name="Line2D" type="Line2D" parent="Bullet5"]
+visible = false
+position = Vector2(-1.90735e-06, 3.05176e-05)
+points = PackedVector2Array(5.73701e-07, -0.000177902, 0, -191.664)
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Bullet5"]
+remote_path = NodePath("../Icon")
+update_rotation = false
+update_scale = false
+
+[node name="Area2D" type="Area2D" parent="Bullet5"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet5/Area2D"]
+position = Vector2(0.150848, -0.07444)
+shape = SubResource("RectangleShape2D_orteu")
+
+[node name="Bullet6" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon")]
+position = Vector2(5, 0)
+rotation = 0.174533
+collision_layer = 0
+script = ExtResource("1_rnyba")
+speed = 0.1
+icon = NodePath("Icon")
+player_bullet = false
+collision_disabled = true
+override_scale = true
+realscale = Vector2(0.093, 0.093)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet6"]
+position = Vector2(-1.11759e-07, 5.96046e-08)
+scale = Vector2(2.49013, 3.22116)
+shape = SubResource("RectangleShape2D_d4y6g")
+
+[node name="Icon" type="Sprite2D" parent="Bullet6"]
+rotation = -3.14159
+scale = Vector2(0.0321634, -0.0313715)
+texture = ExtResource("2_pp6b5")
+
+[node name="Line2D" type="Line2D" parent="Bullet6"]
+visible = false
+position = Vector2(-1.90735e-06, 3.05176e-05)
+points = PackedVector2Array(5.73701e-07, -0.000177902, 0, -191.664)
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Bullet6"]
+remote_path = NodePath("../Icon")
+update_rotation = false
+update_scale = false
+
+[node name="Area2D" type="Area2D" parent="Bullet6"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet6/Area2D"]
+position = Vector2(0.150848, -0.07444)
+shape = SubResource("RectangleShape2D_orteu")
+
+[node name="Bullet7" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon")]
+collision_layer = 0
+script = ExtResource("1_rnyba")
+speed = 0.1
+icon = NodePath("Icon")
+player_bullet = false
+collision_disabled = true
+override_scale = true
+realscale = Vector2(0.093, 0.093)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet7"]
+position = Vector2(-1.11759e-07, 5.96046e-08)
+scale = Vector2(2.49013, 3.22116)
+shape = SubResource("RectangleShape2D_d4y6g")
+
+[node name="Icon" type="Sprite2D" parent="Bullet7"]
+rotation = -3.14159
+scale = Vector2(0.0321633, -0.0313716)
+texture = ExtResource("2_pp6b5")
+
+[node name="Line2D" type="Line2D" parent="Bullet7"]
+visible = false
+position = Vector2(-1.90735e-06, 3.05176e-05)
+points = PackedVector2Array(5.73701e-07, -0.000177902, 0, -191.664)
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Bullet7"]
+remote_path = NodePath("../Icon")
+update_rotation = false
+update_scale = false
+
+[node name="Area2D" type="Area2D" parent="Bullet7"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet7/Area2D"]
+position = Vector2(0.150848, -0.07444)
+shape = SubResource("RectangleShape2D_orteu")
+
+[connection signal="body_entered" from="Bullet/Area2D" to="Bullet" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Bullet2/Area2D" to="Bullet2" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Bullet3/Area2D" to="Bullet3" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Bullet4/Area2D" to="Bullet4" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Bullet5/Area2D" to="Bullet5" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Bullet6/Area2D" to="Bullet6" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Bullet7/Area2D" to="Bullet7" method="_on_area_2d_body_entered"]

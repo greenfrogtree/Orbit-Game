@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://w44margm5jb5"]
+[gd_scene load_steps=6 format=3 uid="uid://w44margm5jb5"]
 
 [ext_resource type="Script" path="res://Missile.gd" id="1_6p0y6"]
 [ext_resource type="Texture2D" uid="uid://b0gkyfa6oxoca" path="res://icon.svg" id="2_uwotu"]
@@ -8,6 +8,9 @@ size = Vector2(4.44475, 3.5756)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_werrx"]
 radius = 0.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pbucm"]
+size = Vector2(12.9586, 24.0831)
 
 [node name="Missile" type="CharacterBody2D" node_paths=PackedStringArray("icon")]
 position = Vector2(75, 50)
@@ -19,6 +22,7 @@ icon = NodePath("Icon")
 position = Vector2(0.254894, -5.94385)
 scale = Vector2(2.49013, 3.22116)
 shape = SubResource("RectangleShape2D_d4y6g")
+disabled = true
 
 [node name="Icon" type="Sprite2D" parent="."]
 rotation = -3.14159
@@ -40,5 +44,12 @@ update_scale = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 shape = SubResource("CircleShape2D_werrx")
 
+[node name="Area2D2" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2"]
+position = Vector2(-0.0797892, -0.996812)
+shape = SubResource("RectangleShape2D_pbucm")
+
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Area2D2" to="." method="_on_area_2d_2_body_entered"]

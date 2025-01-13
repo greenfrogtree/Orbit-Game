@@ -1,7 +1,10 @@
-[gd_scene load_steps=7 format=3 uid="uid://biod56i6yurv7"]
+[gd_scene load_steps=12 format=3 uid="uid://biod56i6yurv7"]
 
 [ext_resource type="Script" path="res://SpaceStation.gd" id="1_0qxti"]
+[ext_resource type="Shader" path="res://Craters.gdshader" id="3_ckt3d"]
 [ext_resource type="Shader" path="res://Moon.gdshader" id="3_x5u2y"]
+[ext_resource type="Script" path="res://SpaceStationArea.gd" id="4_kk0ls"]
+[ext_resource type="Script" path="res://AsteroidLazer.gd" id="5_blf0y"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qulei"]
 radius = 8.06226
@@ -11,7 +14,7 @@ viewport_path = NodePath("SubViewport")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_n6qer"]
 shader = ExtResource("3_x5u2y")
-shader_parameter/pixels = 16.0
+shader_parameter/pixels = 28.989
 shader_parameter/rotation = 0.425
 shader_parameter/light_origin = Vector2(0.3, 0.3)
 shader_parameter/time_speed = 0.2
@@ -25,11 +28,28 @@ shader_parameter/seed = 2.443
 shader_parameter/time = 0.0
 shader_parameter/should_dither = true
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_wrlh4"]
-radius = 9.0
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2qk4x"]
+shader = ExtResource("3_ckt3d")
+shader_parameter/pixels = 28.989
+shader_parameter/rotation = 0.0
+shader_parameter/light_origin = Vector2(0.39, 0.39)
+shader_parameter/time_speed = 0.2
+shader_parameter/light_border = 0.22
+shader_parameter/colors = PackedColorArray(0.298039, 0.407843, 0.521569, 1, 0.137255, 0.247059, 0.352941, 1)
+shader_parameter/size = 3.0
+shader_parameter/seed = 1.0
+shader_parameter/time = 0.0
 
-[node name="SpaceStation" type="CharacterBody2D" groups=["planet"]]
+[sub_resource type="CircleShape2D" id="CircleShape2D_wrlh4"]
+radius = 13.0
+
+[sub_resource type="Gradient" id="Gradient_b4ig2"]
+colors = PackedColorArray(0.545459, 0.894976, 0.99567, 1, 1, 1, 1, 1)
+
+[node name="SpaceStation" type="CharacterBody2D" groups=["planet", "station"]]
 position = Vector2(99, 147)
+collision_layer = 4
+collision_mask = 0
 script = ExtResource("1_0qxti")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["player"]]
@@ -53,7 +73,7 @@ size_2d_override_stretch = true
 [node name="Graphics" type="Node2D" parent="SubViewport"]
 z_index = 1
 position = Vector2(128, 128)
-scale = Vector2(0.064, 0.064)
+scale = Vector2(0.117, 0.117)
 
 [node name="Moon" type="ColorRect" parent="SubViewport/Graphics"]
 material = SubResource("ShaderMaterial_n6qer")
@@ -70,7 +90,265 @@ offset_bottom = 128.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Moon2" type="ColorRect" parent="SubViewport/Graphics"]
+material = SubResource("ShaderMaterial_2qk4x")
+custom_minimum_size = Vector2(258, 256)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -128.0
+offset_right = 128.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Area2D" type="Area2D" parent="." groups=["station"]]
+script = ExtResource("4_kk0ls")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 shape = SubResource("CircleShape2D_wrlh4")
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+target_position = Vector2(0, -50)
+collision_mask = 6
+script = ExtResource("5_blf0y")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="RayCast2D"]
+position = Vector2(0, -12)
+remote_path = NodePath("../Lazer")
+
+[node name="Lazer" type="Line2D" parent="RayCast2D" groups=["pp"]]
+visible = false
+z_index = 1
+position = Vector2(0, -12)
+points = PackedVector2Array(0, -1, 0, -44)
+width = 4.0
+default_color = Color(0.411765, 1, 1, 1)
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="RayCast2D/Lazer"]
+z_index = 1
+texture_filter = 1
+position = Vector2(0, -4)
+rotation = -1.59349
+emitting = false
+amount = 20
+lifetime = 0.2
+randomness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(3, 3)
+gravity = Vector2(0, 0)
+initial_velocity_min = 4.0
+initial_velocity_max = 40.0
+angular_velocity_max = 2.45
+angle_max = 180.0
+scale_amount_min = 3.8
+scale_amount_max = 3.8
+color = Color(0.576471, 0.94902, 0.996078, 1)
+color_ramp = SubResource("Gradient_b4ig2")
+
+[node name="CPUParticles2D2" type="CPUParticles2D" parent="RayCast2D/Lazer"]
+z_index = 1
+texture_filter = 1
+position = Vector2(-1, -41)
+rotation = -1.59349
+emitting = false
+amount = 20
+lifetime = 0.2
+randomness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(3, 3)
+gravity = Vector2(0, 0)
+initial_velocity_min = 4.0
+initial_velocity_max = 40.0
+angular_velocity_max = 2.45
+angle_max = 180.0
+scale_amount_min = 3.8
+scale_amount_max = 3.8
+color = Color(0.576471, 0.94902, 0.996078, 1)
+color_ramp = SubResource("Gradient_b4ig2")
+
+[node name="RayCast2D2" type="RayCast2D" parent="."]
+rotation = 1.5708
+target_position = Vector2(0, -50)
+collision_mask = 6
+script = ExtResource("5_blf0y")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="RayCast2D2"]
+position = Vector2(0, -12)
+remote_path = NodePath("../Lazer")
+
+[node name="Lazer" type="Line2D" parent="RayCast2D2" groups=["pp"]]
+visible = false
+z_index = 1
+position = Vector2(0, -12)
+points = PackedVector2Array(0, -1, 0, -44)
+width = 4.0
+default_color = Color(0.411765, 1, 1, 1)
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="RayCast2D2/Lazer"]
+z_index = 1
+texture_filter = 1
+position = Vector2(0, -4)
+rotation = -1.59349
+emitting = false
+amount = 20
+lifetime = 0.2
+randomness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(3, 3)
+gravity = Vector2(0, 0)
+initial_velocity_min = 4.0
+initial_velocity_max = 40.0
+angular_velocity_max = 2.45
+angle_max = 180.0
+scale_amount_min = 3.8
+scale_amount_max = 3.8
+color = Color(0.576471, 0.94902, 0.996078, 1)
+color_ramp = SubResource("Gradient_b4ig2")
+
+[node name="CPUParticles2D2" type="CPUParticles2D" parent="RayCast2D2/Lazer"]
+z_index = 1
+texture_filter = 1
+position = Vector2(-1, -41)
+rotation = -1.59349
+emitting = false
+amount = 20
+lifetime = 0.2
+randomness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(3, 3)
+gravity = Vector2(0, 0)
+initial_velocity_min = 4.0
+initial_velocity_max = 40.0
+angular_velocity_max = 2.45
+angle_max = 180.0
+scale_amount_min = 3.8
+scale_amount_max = 3.8
+color = Color(0.576471, 0.94902, 0.996078, 1)
+color_ramp = SubResource("Gradient_b4ig2")
+
+[node name="RayCast2D3" type="RayCast2D" parent="."]
+rotation = 3.14159
+target_position = Vector2(0, -50)
+collision_mask = 6
+script = ExtResource("5_blf0y")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="RayCast2D3"]
+position = Vector2(0, -12)
+remote_path = NodePath("../Lazer")
+
+[node name="Lazer" type="Line2D" parent="RayCast2D3" groups=["pp"]]
+visible = false
+z_index = 1
+position = Vector2(0, -12)
+points = PackedVector2Array(0, -1, 0, -44)
+width = 4.0
+default_color = Color(0.411765, 1, 1, 1)
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="RayCast2D3/Lazer"]
+z_index = 1
+texture_filter = 1
+position = Vector2(0, -4)
+rotation = -1.59349
+emitting = false
+amount = 20
+lifetime = 0.2
+randomness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(3, 3)
+gravity = Vector2(0, 0)
+initial_velocity_min = 4.0
+initial_velocity_max = 40.0
+angular_velocity_max = 2.45
+angle_max = 180.0
+scale_amount_min = 3.8
+scale_amount_max = 3.8
+color = Color(0.576471, 0.94902, 0.996078, 1)
+color_ramp = SubResource("Gradient_b4ig2")
+
+[node name="CPUParticles2D2" type="CPUParticles2D" parent="RayCast2D3/Lazer"]
+z_index = 1
+texture_filter = 1
+position = Vector2(-1, -41)
+rotation = -1.59349
+emitting = false
+amount = 20
+lifetime = 0.2
+randomness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(3, 3)
+gravity = Vector2(0, 0)
+initial_velocity_min = 4.0
+initial_velocity_max = 40.0
+angular_velocity_max = 2.45
+angle_max = 180.0
+scale_amount_min = 3.8
+scale_amount_max = 3.8
+color = Color(0.576471, 0.94902, 0.996078, 1)
+color_ramp = SubResource("Gradient_b4ig2")
+
+[node name="RayCast2D4" type="RayCast2D" parent="."]
+rotation = 4.71239
+target_position = Vector2(0, -50)
+collision_mask = 6
+script = ExtResource("5_blf0y")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="RayCast2D4"]
+position = Vector2(0, -12)
+remote_path = NodePath("../Lazer")
+
+[node name="Lazer" type="Line2D" parent="RayCast2D4" groups=["pp"]]
+visible = false
+z_index = 1
+position = Vector2(0, -12)
+points = PackedVector2Array(0, -1, 0, -44)
+width = 4.0
+default_color = Color(0.411765, 1, 1, 1)
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="RayCast2D4/Lazer"]
+z_index = 1
+texture_filter = 1
+position = Vector2(0, -4)
+rotation = -1.59349
+emitting = false
+amount = 20
+lifetime = 0.2
+randomness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(3, 3)
+gravity = Vector2(0, 0)
+initial_velocity_min = 4.0
+initial_velocity_max = 40.0
+angular_velocity_max = 2.45
+angle_max = 180.0
+scale_amount_min = 3.8
+scale_amount_max = 3.8
+color = Color(0.576471, 0.94902, 0.996078, 1)
+color_ramp = SubResource("Gradient_b4ig2")
+
+[node name="CPUParticles2D2" type="CPUParticles2D" parent="RayCast2D4/Lazer"]
+z_index = 1
+texture_filter = 1
+position = Vector2(-1, -41)
+rotation = -1.59349
+emitting = false
+amount = 20
+lifetime = 0.2
+randomness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(3, 3)
+gravity = Vector2(0, 0)
+initial_velocity_min = 4.0
+initial_velocity_max = 40.0
+angular_velocity_max = 2.45
+angle_max = 180.0
+scale_amount_min = 3.8
+scale_amount_max = 3.8
+color = Color(0.576471, 0.94902, 0.996078, 1)
+color_ramp = SubResource("Gradient_b4ig2")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://dshj068l63vk8"]
+[gd_scene load_steps=5 format=3 uid="uid://dshj068l63vk8"]
 
 [ext_resource type="Script" path="res://bullet.gd" id="1_7or5g"]
 [ext_resource type="Texture2D" uid="uid://b0gkyfa6oxoca" path="res://icon.svg" id="2_hxyqu"]
@@ -6,20 +6,25 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d4y6g"]
 size = Vector2(1.52379, 1.07814)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_orteu"]
+size = Vector2(4.12666, 3.68449)
+
 [node name="Node2D" type="Node2D"]
 scale = Vector2(3.10966, 3.05321)
 
 [node name="Bullet" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon")]
 position = Vector2(-15, 0)
-rotation = -0.785398
+rotation = -0.523599
 collision_layer = 0
 script = ExtResource("1_7or5g")
 icon = NodePath("Icon")
+collision_disabled = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet"]
 position = Vector2(0, -2.38419e-07)
 scale = Vector2(2.49013, 3.22116)
 shape = SubResource("RectangleShape2D_d4y6g")
+disabled = true
 
 [node name="Icon" type="Sprite2D" parent="Bullet"]
 rotation = -3.14159
@@ -36,17 +41,25 @@ remote_path = NodePath("../Icon")
 update_rotation = false
 update_scale = false
 
+[node name="Area2D" type="Area2D" parent="Bullet"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet/Area2D"]
+position = Vector2(0.150848, -0.07444)
+shape = SubResource("RectangleShape2D_orteu")
+
 [node name="Bullet2" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon")]
 position = Vector2(15, 0)
-rotation = 0.785398
+rotation = 0.523599
 collision_layer = 0
 script = ExtResource("1_7or5g")
 icon = NodePath("Icon")
+collision_disabled = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet2"]
 position = Vector2(-1.11759e-07, 5.96046e-08)
 scale = Vector2(2.49013, 3.22116)
 shape = SubResource("RectangleShape2D_d4y6g")
+disabled = true
 
 [node name="Icon" type="Sprite2D" parent="Bullet2"]
 rotation = -3.14159
@@ -63,17 +76,25 @@ remote_path = NodePath("../Icon")
 update_rotation = false
 update_scale = false
 
+[node name="Area2D" type="Area2D" parent="Bullet2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet2/Area2D"]
+position = Vector2(0.150848, -0.07444)
+shape = SubResource("RectangleShape2D_orteu")
+
 [node name="Bullet3" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon")]
 position = Vector2(-10, 0)
-rotation = -0.523599
+rotation = -0.349066
 collision_layer = 0
 script = ExtResource("1_7or5g")
 icon = NodePath("Icon")
+collision_disabled = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet3"]
 position = Vector2(0, -2.38419e-07)
 scale = Vector2(2.49013, 3.22116)
 shape = SubResource("RectangleShape2D_d4y6g")
+disabled = true
 
 [node name="Icon" type="Sprite2D" parent="Bullet3"]
 rotation = -3.14159
@@ -90,18 +111,26 @@ remote_path = NodePath("../Icon")
 update_rotation = false
 update_scale = false
 
+[node name="Area2D" type="Area2D" parent="Bullet3"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet3/Area2D"]
+position = Vector2(0.150848, -0.07444)
+shape = SubResource("RectangleShape2D_orteu")
+
 [node name="Bullet4" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon")]
 position = Vector2(10, 0)
-rotation = 0.523599
+rotation = 0.349066
 collision_layer = 0
 script = ExtResource("1_7or5g")
 icon = NodePath("Icon")
+collision_disabled = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet4"]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(-1.11759e-07, 5.96046e-08)
 scale = Vector2(2.49013, 3.22116)
 shape = SubResource("RectangleShape2D_d4y6g")
+disabled = true
 
 [node name="Icon" type="Sprite2D" parent="Bullet4"]
 rotation = -3.14159
@@ -120,12 +149,19 @@ remote_path = NodePath("../Icon")
 update_rotation = false
 update_scale = false
 
+[node name="Area2D" type="Area2D" parent="Bullet4"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet4/Area2D"]
+position = Vector2(0.150848, -0.07444)
+shape = SubResource("RectangleShape2D_orteu")
+
 [node name="Bullet5" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon")]
 position = Vector2(-5, 0)
-rotation = -0.261799
+rotation = -0.174533
 collision_layer = 0
 script = ExtResource("1_7or5g")
 icon = NodePath("Icon")
+collision_disabled = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet5"]
 modulate = Color(0, 0, 0, 1)
@@ -148,12 +184,19 @@ remote_path = NodePath("../Icon")
 update_rotation = false
 update_scale = false
 
+[node name="Area2D" type="Area2D" parent="Bullet5"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet5/Area2D"]
+position = Vector2(0.150848, -0.07444)
+shape = SubResource("RectangleShape2D_orteu")
+
 [node name="Bullet6" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon")]
 position = Vector2(5, 0)
-rotation = 0.261799
+rotation = 0.174533
 collision_layer = 0
 script = ExtResource("1_7or5g")
 icon = NodePath("Icon")
+collision_disabled = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet6"]
 position = Vector2(-1.11759e-07, 5.96046e-08)
@@ -175,10 +218,17 @@ remote_path = NodePath("../Icon")
 update_rotation = false
 update_scale = false
 
+[node name="Area2D" type="Area2D" parent="Bullet6"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet6/Area2D"]
+position = Vector2(0.150848, -0.07444)
+shape = SubResource("RectangleShape2D_orteu")
+
 [node name="Bullet7" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon")]
 collision_layer = 0
 script = ExtResource("1_7or5g")
 icon = NodePath("Icon")
+collision_disabled = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet7"]
 position = Vector2(-1.11759e-07, 5.96046e-08)
@@ -199,3 +249,17 @@ points = PackedVector2Array(5.73701e-07, -0.000177902, 0, -191.664)
 remote_path = NodePath("../Icon")
 update_rotation = false
 update_scale = false
+
+[node name="Area2D" type="Area2D" parent="Bullet7"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet7/Area2D"]
+position = Vector2(0.150848, -0.07444)
+shape = SubResource("RectangleShape2D_orteu")
+
+[connection signal="body_entered" from="Bullet/Area2D" to="Bullet" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Bullet2/Area2D" to="Bullet2" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Bullet3/Area2D" to="Bullet3" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Bullet4/Area2D" to="Bullet4" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Bullet5/Area2D" to="Bullet5" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Bullet6/Area2D" to="Bullet6" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Bullet7/Area2D" to="Bullet7" method="_on_area_2d_body_entered"]

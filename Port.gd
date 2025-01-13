@@ -212,3 +212,18 @@ func _on_area_2d_body_entered(body):
 	if value == 9:
 		if body.is_in_group("enemybullet"):
 			body.kill()
+
+
+func _on_saw_area_area_entered(area):
+	if area.is_in_group("station"):
+		saw_area +=1
+		saw_list.append(area)
+
+	pass # Replace with function body.
+
+
+func _on_saw_area_area_exited(area):
+	if area.is_in_group("station"):
+		saw_area -=1
+		saw_list.erase(area)	
+	pass # Replace with function body.

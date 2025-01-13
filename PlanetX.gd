@@ -7,13 +7,19 @@ extends StaticBody2D
 @onready var homing = preload("res://homingbullet.tscn")
 @onready var spread = preload("res://spreadbullet.tscn")
 @onready var orbit = preload("res://orbitingbullet.tscn")
+@onready var spreadshot = preload("res://AsteroidSpray.tscn")
+@export var radiation_gap = 30
 var rng = RandomNumberGenerator.new()
 var elapsed_time= 0
 var missiletimer = 1
+@export var radiation_rotation = 0
 var attack = "missiles"
-var attack_timer = 5
+var attack_timer = 1
 var orbit_distance = 100
 var orbit_speed = 1
+var radiation_timer = 0
+var radiation_active= false
+var radiation_speed = 1
 @onready var mlaunch = $Rotation/MissileLaunchPoint
 var angle = 0
 # Called when the node enters the scene tree for the first time.
@@ -26,19 +32,25 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	radiation_timer -= delta
+	if radiation_active:
+		if radiation_timer <=0:
+			radiation_active = false
+			$Radiation.enabled = false
+			$Radiation/RayCast2D.enabled = false
+			$Radiation.visible = false
+		$Radiation.rotation += TAU/4 *delta * radiation_speed
 	pass
 	attack_timer -= delta
 	if attack_timer <= 0:
-		var random = rng.randi_range(0,2)
+		var random = rng.randi_range(0,1)
 		#print("reroll:" +str(random))
 		if random == 0:
-			attack= "missiles"
-			attack_timer = 5
+			attack= "radiation"
+			attack_timer = 6
 		elif random == 1:
-			attack = "orbit"
-			attack_timer = 5
-			orbit_speed = rng.randf_range(0.25,2)
-			orbit_distance= rng.randi_range(80,130)
+			attack = "spread"
+			attack_timer = 2
 		elif random == 2:
 			attack ="homing"
 			attack_timer = 5
@@ -48,11 +60,12 @@ func _process(delta):
 	$Lakes.material.set_shader_parameter("time", elapsed_time *$Lakes.material.get_shader_parameter("time_speed")*2)
 	$Cloud.material.set_shader_parameter("time", elapsed_time *$Cloud.material.get_shader_parameter("time_speed")*2)
 	missiletimer -= delta
-	if missiletimer <= 0 and attack == "missiles":
-		missile_attack()
-		missiletimer = 1.5
-	elif missiletimer <= 0 and attack == "homing":
-		homing_attack()
+	if missiletimer <= 0 and attack == "radiation":
+		var gap = rng.randi_range(80,130)
+		radiation_attack(gap)
+		missiletimer = 6
+	elif missiletimer <= 0 and attack == "spread":
+		spread_shot()
 		missiletimer = 1
 	elif missiletimer <= 0 and attack == "orbit":
 		orbiting_attack(orbit_speed,orbit_distance)
@@ -97,8 +110,25 @@ func orbiting_attack(speed,target_radius):
 	#var thing = object.instantiate()
 	#thing.global_position = $BulletExitPoint.global_position
 	#thing.rotation = $BulletExitPoint.global_rotation
-#
+func radiation_attack(gap_distance):
+	$Radiation.rotation = angle + 3*PI/2*player.rotation_direction
+	$Radiation.visible = true
+	$Radiation.enabled = true
+	$Radiation/RayCast2D.enabled = true
+	$Radiation.target_position = Vector2(0, -gap_distance)
+	$Radiation/RayCast2D.position = Vector2(0,-gap_distance - radiation_gap)
+	radiation_active = true
+	radiation_timer = 6
+	
 	#.add_child(thing)
+func spread_shot():
+	print("spreadshot")
+	var offset = rng.randf_range(0.25,2.0) *player.rotation_direction
+	mlaunch.get_parent().rotation = angle+PI/2* offset
+	var spawnedmissiles = spreadshot.instantiate()
+	spawnedmissiles.global_position = mlaunch.global_position
+	spawnedmissiles.global_rotation = angle+PI/2 * offset
+	get_tree().get_root().add_child(spawnedmissiles)
 	
 
 

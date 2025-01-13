@@ -12,6 +12,9 @@ var direction: Vector2
 @export var player_bullet = true
 @export var homing = false
 @export var homing_time = 1
+@export var collision_disabled = false
+@export var override_scale = false
+@export var realscale: Vector2
 var appear_stopwatch = 0
 var damaged = false
 var original_scale: Vector2
@@ -19,7 +22,13 @@ var scaled = false
 var target = null
 var target_rotation = 0
 func _ready():
-	original_scale = icon.scale
+	if collision_disabled:
+		$CollisionShape2D.disabled = true
+
+	if override_scale:
+		original_scale = realscale
+	else:
+		original_scale = icon.scale
 	icon.scale = Vector2(0,0)
 	#print(str($Line2D.points[1]))
 	#print(str(to_global($Line2D.points[1])))
@@ -93,7 +102,7 @@ func _on_area_2d_body_entered(thing):
 				damaged = true
 				die()
 			if thing.is_in_group("bullet"):
-				thing.kill()
+				thing.die()
 	if !player_bullet:
 		if thing != null:
 			if thing.is_in_group("player"):
@@ -101,7 +110,6 @@ func _on_area_2d_body_entered(thing):
 				#print("side")
 				damaged = true
 				die()
-
 
 func _on_homing_area_body_entered(body):
 	if body.is_in_group("player"):
