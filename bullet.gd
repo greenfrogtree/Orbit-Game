@@ -39,9 +39,10 @@ func _ready():
 		Global.add_to_group.emit(icon, "pp")
 	
 func _physics_process(delta):
+
 	if target  != null and homing:
 		direction = target.global_position - global_position
-		speed = original_speed * max(1,direction.length()/75)
+		speed = original_speed * max(1.5,direction.length()/75)
 		if direction.x <= 0:
 			target_rotation = atan(direction.y/direction.x)+PI/2 +PI
 			icon.rotation = target_rotation
@@ -104,10 +105,16 @@ func _on_area_2d_body_entered(thing):
 			if thing.is_in_group("bullet"):
 				thing.die()
 	if !player_bullet:
+		if thing == null:
+			print("null!")
 		if thing != null:
+			print(thing)
 			if thing.is_in_group("player"):
 				thing.damage(damage)
 				#print("side")
+				damaged = true
+				die()
+			if thing.is_in_group("station"):
 				damaged = true
 				die()
 
@@ -116,3 +123,28 @@ func _on_homing_area_body_entered(body):
 		target = body
 		
 	pass # Replace with function body.
+
+
+func _on_area_2d_area_entered(thing):
+	pass # Replace with function body.
+	if player_bullet:
+		if thing != null:
+			if thing.is_in_group("planet"):
+				thing.damage(damage)
+				damaged = true
+				die()
+			if thing.is_in_group("bullet"):
+				thing.die()
+	if !player_bullet:
+		if thing == null:
+			print("null!")
+		if thing != null:
+			print(thing)
+			if thing.is_in_group("player"):
+				thing.damage(damage)
+				#print("side")
+				damaged = true
+				die()
+			if thing.is_in_group("station"):
+				damaged = true
+				die()

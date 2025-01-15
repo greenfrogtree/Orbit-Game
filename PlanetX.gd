@@ -9,7 +9,9 @@ extends StaticBody2D
 @onready var orbit = preload("res://orbitingbullet.tscn")
 @onready var spreadshot = preload("res://AsteroidSpray.tscn")
 @export var radiation_gap = 30
+@onready var stations = [$SpaceStation, $SpaceStation2, $SpaceStation3, $SpaceStation4]
 var rng = RandomNumberGenerator.new()
+
 var elapsed_time= 0
 var missiletimer = 1
 @export var radiation_rotation = 0
@@ -43,17 +45,18 @@ func _process(delta):
 	pass
 	attack_timer -= delta
 	if attack_timer <= 0:
-		var random = rng.randi_range(0,1)
+		var random = rng.randi_range(0,2)
 		#print("reroll:" +str(random))
 		if random == 0:
 			attack= "radiation"
 			attack_timer = 6
 		elif random == 1:
 			attack = "spread"
-			attack_timer = 2
-		elif random == 2:
-			attack ="homing"
 			attack_timer = 5
+		elif random == 2:
+			attack ="lazer"
+			attack_timer = 5
+			lazer_attack()
 	
 	elapsed_time += delta
 	$Land.material.set_shader_parameter("time", elapsed_time *$Land.material.get_shader_parameter("time_speed")*2)
@@ -61,15 +64,13 @@ func _process(delta):
 	$Cloud.material.set_shader_parameter("time", elapsed_time *$Cloud.material.get_shader_parameter("time_speed")*2)
 	missiletimer -= delta
 	if missiletimer <= 0 and attack == "radiation":
-		var gap = rng.randi_range(80,130)
+		var gap = rng.randi_range(80,200)
 		radiation_attack(gap)
 		missiletimer = 6
 	elif missiletimer <= 0 and attack == "spread":
-		spread_shot()
-		missiletimer = 1
-	elif missiletimer <= 0 and attack == "orbit":
-		orbiting_attack(orbit_speed,orbit_distance)
-		missiletimer = 0.5
+		spread_pattern()
+		missiletimer = 5
+
 	$CanvasLayer/ProgressBar.value = health
 	var direction = player.global_position-CENTER
 	if direction.x <= 0:
@@ -117,18 +118,33 @@ func radiation_attack(gap_distance):
 	$Radiation/RayCast2D.enabled = true
 	$Radiation.target_position = Vector2(0, -gap_distance)
 	$Radiation/RayCast2D.position = Vector2(0,-gap_distance - radiation_gap)
+	$Radiation/Line2D.points[1].y = -gap_distance
 	radiation_active = true
 	radiation_timer = 6
 	
 	#.add_child(thing)
-func spread_shot():
+func spread_shot(offset):
 	print("spreadshot")
-	var offset = rng.randf_range(0.25,2.0) *player.rotation_direction
-	mlaunch.get_parent().rotation = angle+PI/2* offset
+	#var offset =  player.rotation_direction#rng.randf_range(0.25,2.0)
+	mlaunch.get_parent().rotation = offset
 	var spawnedmissiles = spreadshot.instantiate()
 	spawnedmissiles.global_position = mlaunch.global_position
-	spawnedmissiles.global_rotation = angle+PI/2 * offset
+	spawnedmissiles.global_rotation = offset
 	get_tree().get_root().add_child(spawnedmissiles)
-	
+func spread_pattern():
+	var offset = player.rotation_direction *rng.randf_range(1,1.2)
+	offset  = angle+PI* offset
+	spread_shot(offset)
+	await get_tree().create_timer(1).timeout
+	spread_shot(offset)
+	await get_tree().create_timer(1).timeout
+	spread_shot(offset)
+	await get_tree().create_timer(1).timeout
+func lazer_attack():
+	for i in stations:
+		i.lazers()
+	await get_tree().create_timer(5).timeout
+	for i in stations:
+		i.lazers_end()
 
 

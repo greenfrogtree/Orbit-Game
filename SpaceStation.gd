@@ -16,7 +16,7 @@ var relposition = Vector2(0,0)
 @export var damageamount = 5
 @export var damage_tick = 0.1
 @export var seed:float = 1
-@export var lazerlist: Array
+@onready var lazerlist = [$RayCast2D, $RayCast2D2, $RayCast2D3, $RayCast2D4]
 var player
 var dash_cooldown = 0
 var cur_dash = 0
@@ -55,6 +55,7 @@ func _ready():
 			global_position = CENTER + Vector2(0, radius)
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta):
+	#print(str(self))
 	elapsed_time += delta
 	$SubViewport/Graphics/Moon.material.set_shader_parameter("time", elapsed_time *$SubViewport/Graphics/Moon.material.get_shader_parameter("time_speed")*12)
 	$SubViewport/Graphics/Moon2.material.set_shader_parameter("time", elapsed_time *$SubViewport/Graphics/Moon2.material.get_shader_parameter("time_speed")*12)
@@ -99,5 +100,10 @@ func _on_area_2d_body_exited(body):
 		player = null
 func lazers():
 	for i in lazerlist:
-		i.emitting = true
+		i.enabled = true
+		i.start()
+func lazers_end():
+	for i in lazerlist:
+		i.enabled = false
+		i.end()
 

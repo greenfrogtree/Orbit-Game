@@ -15,7 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://ceckcsu61wuwu" path="res://Space Background.png" id="11_frv3r"]
 [ext_resource type="Texture2D" uid="uid://fxxu4hhixycs" path="res://Space Background (1).png" id="12_d4osa"]
 [ext_resource type="Texture2D" uid="uid://cv0f6ys11ce2n" path="res://Space Background (3).png" id="13_5mx66"]
-[ext_resource type="Texture2D" uid="uid://bvc6kxhr54hik" path="res://Spike.png" id="16_xsai2"]
+[ext_resource type="Texture2D" uid="uid://cklk3v63ieawy" path="res://Space Background (4).png" id="16_qorab"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_46cc1"]
 radius = 63.0317
@@ -90,6 +90,7 @@ position = Vector2(240, 135)
 collision_layer = 3
 script = ExtResource("2_38aqu")
 player = NodePath("../Player")
+radiation_gap = 50
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Planet1" groups=["planet"]]
 shape = SubResource("CircleShape2D_46cc1")
@@ -208,18 +209,16 @@ target_position = Vector2(0, -100)
 collision_mask = 6
 collide_with_areas = true
 
-[node name="Spike" type="Sprite2D" parent="Planet1/Radiation"]
-position = Vector2(1, -40)
-texture = ExtResource("16_xsai2")
+[node name="Line2D" type="Line2D" parent="Planet1/Radiation"]
+points = PackedVector2Array(0, 0, 0, -100)
 
 [node name="RayCast2D" type="RayCast2D" parent="Planet1/Radiation"]
 position = Vector2(-1, -139)
 enabled = false
 target_position = Vector2(0, -1000)
 
-[node name="Spike2" type="Sprite2D" parent="Planet1/Radiation/RayCast2D"]
-position = Vector2(0, -60)
-texture = ExtResource("16_xsai2")
+[node name="Line2D" type="Line2D" parent="Planet1/Radiation/RayCast2D"]
+points = PackedVector2Array(0, 0, 0, -100)
 
 [node name="PPLayer" type="CanvasLayer" parent="." node_paths=PackedStringArray("MainCam", "PPCam")]
 script = ExtResource("9_pnoas")
@@ -259,3 +258,8 @@ texture = ExtResource("12_d4osa")
 z_index = -1
 position = Vector2(241, 133)
 texture = ExtResource("13_5mx66")
+
+[node name="SpaceBackground(4)2" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(235, 780)
+texture = ExtResource("16_qorab")

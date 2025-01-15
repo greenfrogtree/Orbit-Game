@@ -99,3 +99,8 @@ func orbiting_attack(speed,target_radius):
 #
 	#.add_child(thing)
 	
+
+
+func _on_button_button_down():
+	get_tree().change_scene_to_file("res://Planet_X.tscn")
+	pass # Replace with function body.

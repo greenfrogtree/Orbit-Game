@@ -4,7 +4,7 @@ var on = false
 func _ready():
 	pass # Replace with function body.
 	await get_tree().create_timer(1).timeout
-	start()
+
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
@@ -16,15 +16,16 @@ func _process(delta):
 		#$CPUParticles2D.position = points[0]
 		#$CPUParticles2D2.position = points[1]
 func start():
-	$Lazer/CPUParticles2D.emitting = true
-	$Lazer/CPUParticles2D2.emitting = true
-	$Lazer.visible = true
+	if $Lazer/CPUParticles2D != null:
+		$Lazer/CPUParticles2D.emitting = true
+		$Lazer/CPUParticles2D2.emitting = true
+		$Lazer.visible = true
 	#$CPUParticles2D.position = points[0]
 	#$CPUParticles2D2.position = points[1]
 	on = true
 	
 func end():
 	visible = false
-	$CPUParticles2D.emitting = false
+	$Lazer/CPUParticles2D.emitting = false
 	$Lazer/CPUParticles2D2.emitting = false
 	on =false

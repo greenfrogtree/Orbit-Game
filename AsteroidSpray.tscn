@@ -14,11 +14,12 @@ scale = Vector2(2.9, 2.9)
 
 [node name="Bullet" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon")]
 position = Vector2(-15, 0)
-rotation = -0.523599
+rotation = -0.785398
 collision_layer = 0
 script = ExtResource("1_rnyba")
-speed = 0.1
+speed = 0.075
 icon = NodePath("Icon")
+time = 10
 player_bullet = false
 collision_disabled = true
 override_scale = true
@@ -53,11 +54,12 @@ shape = SubResource("RectangleShape2D_orteu")
 
 [node name="Bullet2" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon")]
 position = Vector2(15, 0)
-rotation = 0.523599
+rotation = 0.785398
 collision_layer = 0
 script = ExtResource("1_rnyba")
-speed = 0.1
+speed = 0.075
 icon = NodePath("Icon")
+time = 10
 player_bullet = false
 collision_disabled = true
 override_scale = true
@@ -92,11 +94,12 @@ shape = SubResource("RectangleShape2D_orteu")
 
 [node name="Bullet3" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon")]
 position = Vector2(-10, 0)
-rotation = -0.349066
+rotation = -0.523599
 collision_layer = 0
 script = ExtResource("1_rnyba")
-speed = 0.1
+speed = 0.075
 icon = NodePath("Icon")
+time = 10
 player_bullet = false
 collision_disabled = true
 override_scale = true
@@ -131,11 +134,12 @@ shape = SubResource("RectangleShape2D_orteu")
 
 [node name="Bullet4" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon")]
 position = Vector2(10, 0)
-rotation = 0.349066
+rotation = 0.523599
 collision_layer = 0
 script = ExtResource("1_rnyba")
-speed = 0.1
+speed = 0.075
 icon = NodePath("Icon")
+time = 10
 player_bullet = false
 collision_disabled = true
 override_scale = true
@@ -173,11 +177,12 @@ shape = SubResource("RectangleShape2D_orteu")
 
 [node name="Bullet5" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon")]
 position = Vector2(-5, 0)
-rotation = -0.174533
+rotation = -0.261799
 collision_layer = 0
 script = ExtResource("1_rnyba")
-speed = 0.1
+speed = 0.075
 icon = NodePath("Icon")
+time = 10
 player_bullet = false
 collision_disabled = true
 override_scale = true
@@ -212,11 +217,12 @@ shape = SubResource("RectangleShape2D_orteu")
 
 [node name="Bullet6" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon")]
 position = Vector2(5, 0)
-rotation = 0.174533
+rotation = 0.261799
 collision_layer = 0
 script = ExtResource("1_rnyba")
-speed = 0.1
+speed = 0.075
 icon = NodePath("Icon")
+time = 10
 player_bullet = false
 collision_disabled = true
 override_scale = true
@@ -251,8 +257,9 @@ shape = SubResource("RectangleShape2D_orteu")
 [node name="Bullet7" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon")]
 collision_layer = 0
 script = ExtResource("1_rnyba")
-speed = 0.1
+speed = 0.075
 icon = NodePath("Icon")
+time = 10
 player_bullet = false
 collision_disabled = true
 override_scale = true
@@ -284,10 +291,17 @@ update_scale = false
 position = Vector2(0.150848, -0.07444)
 shape = SubResource("RectangleShape2D_orteu")
 
+[connection signal="area_entered" from="Bullet/Area2D" to="Bullet" method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Bullet/Area2D" to="Bullet" method="_on_area_2d_body_entered"]
+[connection signal="area_entered" from="Bullet2/Area2D" to="Bullet2" method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Bullet2/Area2D" to="Bullet2" method="_on_area_2d_body_entered"]
+[connection signal="area_entered" from="Bullet3/Area2D" to="Bullet3" method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Bullet3/Area2D" to="Bullet3" method="_on_area_2d_body_entered"]
+[connection signal="area_entered" from="Bullet4/Area2D" to="Bullet4" method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Bullet4/Area2D" to="Bullet4" method="_on_area_2d_body_entered"]
+[connection signal="area_entered" from="Bullet5/Area2D" to="Bullet5" method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Bullet5/Area2D" to="Bullet5" method="_on_area_2d_body_entered"]
+[connection signal="area_entered" from="Bullet6/Area2D" to="Bullet6" method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Bullet6/Area2D" to="Bullet6" method="_on_area_2d_body_entered"]
+[connection signal="area_entered" from="Bullet7/Area2D" to="Bullet7" method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Bullet7/Area2D" to="Bullet7" method="_on_area_2d_body_entered"]

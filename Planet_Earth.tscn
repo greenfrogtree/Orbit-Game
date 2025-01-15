@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://6gwhwgxxe3m6"]
+[gd_scene load_steps=21 format=3 uid="uid://6gwhwgxxe3m6"]
 
 [ext_resource type="Script" path="res://Camera2D.gd" id="1_eg8w7"]
 [ext_resource type="Texture2D" uid="uid://dchpmjm8unbjl" path="res://TestSquare.aseprite" id="1_v687w"]
@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://ceckcsu61wuwu" path="res://Space Background.png" id="10_p25is"]
 [ext_resource type="Texture2D" uid="uid://fxxu4hhixycs" path="res://Space Background (1).png" id="11_f2dav"]
 [ext_resource type="Texture2D" uid="uid://cv0f6ys11ce2n" path="res://Space Background (3).png" id="12_baqeg"]
+[ext_resource type="Texture2D" uid="uid://cklk3v63ieawy" path="res://Space Background (4).png" id="14_6ycas"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_46cc1"]
 radius = 63.0317
@@ -98,6 +99,13 @@ offset_top = 231.0
 offset_right = 351.0
 offset_bottom = 247.0
 show_percentage = false
+
+[node name="Button" type="Button" parent="Planet1/CanvasLayer"]
+offset_left = 357.0
+offset_top = 12.0
+offset_right = 461.0
+offset_bottom = 52.0
+text = "Other Boss"
 
 [node name="Rotation" type="Node2D" parent="Planet1"]
 
@@ -189,3 +197,10 @@ texture = ExtResource("11_f2dav")
 z_index = -1
 position = Vector2(241, 133)
 texture = ExtResource("12_baqeg")
+
+[node name="SpaceBackground(4)2" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(235, 780)
+texture = ExtResource("14_6ycas")
+
+[connection signal="button_down" from="Planet1/CanvasLayer/Button" to="Planet1" method="_on_button_button_down"]
