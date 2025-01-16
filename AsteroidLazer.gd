@@ -1,5 +1,8 @@
 extends RayCast2D
 var on = false
+@export var lazer: Line2D
+@export var particles: CPUParticles2D
+@export var particles2: CPUParticles2D
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	pass # Replace with function body.
@@ -16,16 +19,23 @@ func _process(delta):
 		#$CPUParticles2D.position = points[0]
 		#$CPUParticles2D2.position = points[1]
 func start():
-	if $Lazer/CPUParticles2D != null:
-		$Lazer/CPUParticles2D.emitting = true
-		$Lazer/CPUParticles2D2.emitting = true
-		$Lazer.visible = true
+	await blink(3)
+	if lazer != null:
+		particles.emitting = true
+		particles2.emitting = true
+		lazer.visible = true
 	#$CPUParticles2D.position = points[0]
 	#$CPUParticles2D2.position = points[1]
 	on = true
 	
 func end():
-	visible = false
-	$Lazer/CPUParticles2D.emitting = false
-	$Lazer/CPUParticles2D2.emitting = false
+	lazer.visible = false
+	particles.emitting = false
+	particles2.emitting = false
 	on =false
+func blink(num):
+	for i in range(num):
+		lazer.visible = true
+		await get_tree().create_timer(0.1).timeout
+		lazer.visible = false
+		await get_tree().create_timer(0.1).timeout

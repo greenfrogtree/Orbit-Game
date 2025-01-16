@@ -111,16 +111,19 @@ script = ExtResource("4_kk0ls")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 shape = SubResource("CircleShape2D_wrlh4")
 
-[node name="RayCast2D" type="RayCast2D" parent="."]
+[node name="RayCast2D" type="RayCast2D" parent="." node_paths=PackedStringArray("lazer", "particles", "particles2")]
 target_position = Vector2(0, -81)
 collision_mask = 6
 script = ExtResource("5_blf0y")
+lazer = NodePath("Lazer")
+particles = NodePath("Lazer/CPUParticles2D")
+particles2 = NodePath("Lazer/CPUParticles2D2")
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="RayCast2D"]
 position = Vector2(0, -12)
 remote_path = NodePath("../Lazer")
 
-[node name="Lazer" type="Line2D" parent="RayCast2D"]
+[node name="Lazer" type="Line2D" parent="RayCast2D" groups=["pp"]]
 visible = false
 z_index = 1
 position = Vector2(0, -12)
@@ -170,17 +173,20 @@ scale_amount_max = 3.8
 color = Color(0.576471, 0.94902, 0.996078, 1)
 color_ramp = SubResource("Gradient_b4ig2")
 
-[node name="RayCast2D2" type="RayCast2D" parent="."]
+[node name="RayCast2D2" type="RayCast2D" parent="." node_paths=PackedStringArray("lazer", "particles", "particles2")]
 rotation = 1.5708
 target_position = Vector2(0, -81)
 collision_mask = 6
 script = ExtResource("5_blf0y")
+lazer = NodePath("Lazer")
+particles = NodePath("Lazer/CPUParticles2D")
+particles2 = NodePath("Lazer/CPUParticles2D2")
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="RayCast2D2"]
 position = Vector2(0, -12)
 remote_path = NodePath("../Lazer")
 
-[node name="Lazer" type="Line2D" parent="RayCast2D2"]
+[node name="Lazer" type="Line2D" parent="RayCast2D2" groups=["pp"]]
 visible = false
 z_index = 1
 position = Vector2(0, -12)
@@ -230,17 +236,20 @@ scale_amount_max = 3.8
 color = Color(0.576471, 0.94902, 0.996078, 1)
 color_ramp = SubResource("Gradient_b4ig2")
 
-[node name="RayCast2D3" type="RayCast2D" parent="."]
+[node name="RayCast2D3" type="RayCast2D" parent="." node_paths=PackedStringArray("lazer", "particles", "particles2")]
 rotation = 3.14159
 target_position = Vector2(0, -81)
 collision_mask = 6
 script = ExtResource("5_blf0y")
+lazer = NodePath("Lazer")
+particles = NodePath("Lazer/CPUParticles2D")
+particles2 = NodePath("Lazer/CPUParticles2D2")
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="RayCast2D3"]
 position = Vector2(0, -12)
 remote_path = NodePath("../Lazer")
 
-[node name="Lazer" type="Line2D" parent="RayCast2D3"]
+[node name="Lazer" type="Line2D" parent="RayCast2D3" groups=["pp"]]
 visible = false
 z_index = 1
 position = Vector2(0, -12)
@@ -290,20 +299,23 @@ scale_amount_max = 3.8
 color = Color(0.576471, 0.94902, 0.996078, 1)
 color_ramp = SubResource("Gradient_b4ig2")
 
-[node name="RayCast2D4" type="RayCast2D" parent="."]
+[node name="RayCast2D4" type="RayCast2D" parent="." node_paths=PackedStringArray("lazer", "particles", "particles2")]
 rotation = 4.71239
 target_position = Vector2(0, -81)
 collision_mask = 6
 script = ExtResource("5_blf0y")
+lazer = NodePath("Lazer")
+particles = NodePath("Lazer/CPUParticles2D")
+particles2 = NodePath("Lazer/CPUParticles2D2")
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="RayCast2D4"]
 position = Vector2(0, -12)
 remote_path = NodePath("../Lazer")
 
-[node name="Lazer" type="Line2D" parent="RayCast2D4"]
+[node name="Lazer" type="Line2D" parent="RayCast2D4" groups=["pp"]]
 visible = false
 z_index = 1
-position = Vector2(0, -12)
+position = Vector2(1.52588e-05, -12)
 points = PackedVector2Array(0, -1, 0, -67)
 width = 4.0
 default_color = Color(0.411765, 1, 1, 1)

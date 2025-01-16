@@ -12,6 +12,7 @@ var relposition = Vector2(0,0)
 @export var direction_change_speed = 1
 @export var thrusters_limit = 0.5
 @export var thrusters_cooldown = 0.5
+var impact_timer = 0
 var switch_cooldown = 0
 var dash_cooldown = 0
 var cur_dash = 0
@@ -47,7 +48,7 @@ func _physics_process(delta):
 	pass
 	dash_cooldown -= delta
 	switch_cooldown -= delta
-	if Input.is_action_just_released("Switch") and switch_cooldown <= 0:
+	if Input.is_action_just_released("Switch") and switch_cooldown <= 0 and impact_timer <=0:
 		switch_cooldown = 1
 		changing_direction = true
 		if to_ccw:
@@ -126,6 +127,7 @@ func _physics_process(delta):
 		if collision.get_collider() != null && collision.get_collider().is_in_group("planet"):
 			damage(5)
 			collision_timer = 0.1
+			impact_timer = 0.2
 			collision_normal = collision.get_normal()*100
 			if collision.get_collider().is_in_group("station"):
 				collision_type = 1
@@ -175,12 +177,13 @@ func _physics_process(delta):
 			rotationlock = true
 	
 	collision_timer -= delta
+	impact_timer -= delta
 	velocity += adjustment
 	if collision_timer >= 0 and collision_type == 1:
 		velocity = collision_normal
 	elif collision_timer >= 0 and collision_type == 0:
 		velocity = -relposition
-	
+
 	
 	move_and_slide()
 func damage(num):

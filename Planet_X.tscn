@@ -218,6 +218,8 @@ enabled = false
 target_position = Vector2(0, -1000)
 
 [node name="Line2D" type="Line2D" parent="Planet1/Radiation/RayCast2D"]
+position = Vector2(0, -14.4167)
+scale = Vector2(1, 2.44167)
 points = PackedVector2Array(0, 0, 0, -100)
 
 [node name="PPLayer" type="CanvasLayer" parent="." node_paths=PackedStringArray("MainCam", "PPCam")]
