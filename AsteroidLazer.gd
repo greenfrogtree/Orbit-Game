@@ -3,15 +3,23 @@ var on = false
 @export var lazer: Line2D
 @export var particles: CPUParticles2D
 @export var particles2: CPUParticles2D
+@export var damagetick = 0.2
+@export var damage = 5
+var damage_timer = 0
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	pass # Replace with function body.
-	await get_tree().create_timer(1).timeout
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	pass
+	damage_timer -= delta
+	if is_colliding() and get_collider().is_in_group("player"):
+		if damage_timer <= 0:
+			get_collider().damage(5)
+			damage_timer = damagetick
+
 	#if on:
 		#$CPUParticles2D.position = points[0]
 		#$CPUParticles2D2.position = points[1]
@@ -19,10 +27,12 @@ func _process(delta):
 		#$CPUParticles2D.position = points[0]
 		#$CPUParticles2D2.position = points[1]
 func start():
-	await blink(3)
 	if lazer != null:
 		particles.emitting = true
 		particles2.emitting = true
+	await blink(3)
+	print("blinking done")
+	if lazer != null:
 		lazer.visible = true
 	#$CPUParticles2D.position = points[0]
 	#$CPUParticles2D2.position = points[1]

@@ -55,6 +55,7 @@ Character = NodePath("../Player")
 position = Vector2(240, 135)
 collision_layer = 3
 script = ExtResource("2_o2pld")
+radius = 65
 player = NodePath("../Player")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Planet1" groups=["planet"]]

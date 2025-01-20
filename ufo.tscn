@@ -1,0 +1,95 @@
+[gd_scene load_steps=6 format=3 uid="uid://bkkuhtrvy8ehx"]
+
+[ext_resource type="Script" path="res://UFO.gd" id="1_i8x76"]
+[ext_resource type="Script" path="res://AsteroidLazer.gd" id="2_cv117"]
+[ext_resource type="Script" path="res://global.gd" id="3_gk8e6"]
+[ext_resource type="Texture2D" uid="uid://b0gkyfa6oxoca" path="res://icon.svg" id="3_w6qce"]
+
+[sub_resource type="Gradient" id="Gradient_5eaur"]
+colors = PackedColorArray(0.545459, 0.894976, 0.99567, 1, 1, 1, 1, 1)
+
+[node name="UFO" type="Node2D" node_paths=PackedStringArray("lazer", "icon", "particles2")]
+position = Vector2(0, 252)
+script = ExtResource("1_i8x76")
+trigger_timer = 1.5
+active_time = 2.0
+lazer = NodePath("Node2D/RayCast2D/Lazer")
+icon = NodePath("Node2D/Icon")
+particles2 = NodePath("Node2D/RayCast2D/Lazer/CPUParticles2D2")
+
+[node name="Node2D" type="Node2D" parent="."]
+position = Vector2(0, -252)
+
+[node name="RayCast2D" type="RayCast2D" parent="Node2D" node_paths=PackedStringArray("lazer", "particles", "particles2")]
+target_position = Vector2(0, -153)
+collision_mask = 6
+script = ExtResource("2_cv117")
+lazer = NodePath("Lazer")
+particles = NodePath("Lazer/CPUParticles2D")
+particles2 = NodePath("Lazer/CPUParticles2D2")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Node2D/RayCast2D"]
+position = Vector2(0, -12)
+remote_path = NodePath("../Lazer")
+script = ExtResource("3_gk8e6")
+
+[node name="Lazer" type="Line2D" parent="Node2D/RayCast2D" groups=["pp"]]
+visible = false
+z_index = 1
+position = Vector2(0, -12)
+points = PackedVector2Array(0, 10, 0, -134)
+width = 4.0
+default_color = Color(0.411765, 1, 1, 1)
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Node2D/RayCast2D/Lazer"]
+z_index = 1
+texture_filter = 1
+position = Vector2(0, 10)
+rotation = -1.59349
+emitting = false
+amount = 20
+lifetime = 0.1
+randomness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(3, 3)
+gravity = Vector2(0, 0)
+initial_velocity_min = 4.0
+initial_velocity_max = 40.0
+angular_velocity_max = 2.45
+angle_max = 180.0
+scale_amount_min = 3.8
+scale_amount_max = 3.8
+color = Color(0.576471, 0.94902, 0.996078, 1)
+color_ramp = SubResource("Gradient_5eaur")
+
+[node name="CPUParticles2D2" type="CPUParticles2D" parent="Node2D/RayCast2D/Lazer"]
+z_index = 1
+texture_filter = 1
+position = Vector2(0, -64)
+rotation = -1.59349
+emitting = false
+amount = 20
+lifetime = 0.1
+randomness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(3, 3)
+gravity = Vector2(0, 0)
+initial_velocity_min = 4.0
+initial_velocity_max = 40.0
+angular_velocity_max = 2.45
+angle_max = 180.0
+scale_amount_min = 3.8
+scale_amount_max = 3.8
+color = Color(0.576471, 0.94902, 0.996078, 1)
+color_ramp = SubResource("Gradient_5eaur")
+
+[node name="Icon" type="Sprite2D" parent="Node2D"]
+position = Vector2(0, -12)
+scale = Vector2(0.161917, 0.161917)
+texture = ExtResource("3_w6qce")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Node2D"]
+position = Vector2(0, -12)
+remote_path = NodePath("../Icon")
+update_scale = false
+script = ExtResource("3_gk8e6")

@@ -134,13 +134,13 @@ func _physics_process(delta):
 			else:
 				collision_type = 0
 			#planet collision (needs juice)
-	if Input.is_action_pressed("further"):
+	if Input.is_action_pressed("further") and changing_factor != 0:
 		adjustment = adjustment - (relposition *delta * accel_factor)
 		state = "moving_out"
 		if adjustment.length() > max_adjustment:
 			adjustment = adjustment * (max_adjustment/adjustment.length())
 		rotationdirection = rotationdirection * abs(((TAU/(TAU*radius/velocity.length()))/rotationdirection))
-	elif Input.is_action_pressed("closer"):
+	elif Input.is_action_pressed("closer")and changing_factor != 0:
 		adjustment = adjustment + (relposition *delta * accel_factor)
 		state = "moving_in"
 		if adjustment.length() > max_adjustment:
@@ -183,8 +183,6 @@ func _physics_process(delta):
 		velocity = collision_normal
 	elif collision_timer >= 0 and collision_type == 0:
 		velocity = -relposition
-
-	
 	move_and_slide()
 func damage(num):
 	if health_timer <= 0:

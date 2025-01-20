@@ -23,7 +23,7 @@ shape = SubResource("RectangleShape2D_d4y6g")
 
 [node name="Icon" type="Sprite2D" parent="."]
 rotation = -3.14159
-scale = Vector2(0.0321637, -0.164254)
+scale = Vector2(0.0321636, -0.164254)
 texture = ExtResource("1_adq2n")
 
 [node name="Line2D" type="Line2D" parent="."]

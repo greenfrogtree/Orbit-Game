@@ -18,3 +18,4 @@ func _process(delta):
 	position.y = CENTERY + (Character.position.y-CENTERY)/2
 	position.x = CENTERX + (Character.position.x-CENTERX)/2
 	
+

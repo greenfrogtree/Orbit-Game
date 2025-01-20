@@ -8,6 +8,7 @@ extends StaticBody2D
 @onready var spread = preload("res://spreadbullet.tscn")
 @onready var orbit = preload("res://orbitingbullet.tscn")
 @onready var spreadshot = preload("res://AsteroidSpray.tscn")
+@onready var ufo = preload("res://ufo.tscn")
 @export var radiation_gap = 30
 @onready var stations = [$SpaceStation, $SpaceStation2, $SpaceStation3, $SpaceStation4]
 var rng = RandomNumberGenerator.new()
@@ -45,11 +46,11 @@ func _process(delta):
 	pass
 	attack_timer -= delta
 	if attack_timer <= 0:
-		var random = rng.randi_range(0,1)
+		var random = rng.randi_range(0,0)
 		#print("reroll:" +str(random))
 		if random == 0:
-			attack= "radiation"
-			attack_timer = 6
+			attack= "ufo"
+			attack_timer = 2
 		elif random == 1:
 			attack = "spread"
 			attack_timer = 5
@@ -59,10 +60,9 @@ func _process(delta):
 	elapsed_time += delta
 	$Land.material.set_shader_parameter("time", elapsed_time *$Land.material.get_shader_parameter("time_speed")*10)
 	missiletimer -= delta
-	if missiletimer <= 0 and attack == "radiation":
-		var gap = rng.randi_range(80,200)
-		radiation_attack(gap)
-		missiletimer = 6
+	if missiletimer <= 0 and attack == "ufo":
+		ufo_attack()
+		missiletimer = 2
 	elif missiletimer <= 0 and attack == "spread":
 		spread_pattern()
 		missiletimer = 5
@@ -88,6 +88,14 @@ func missile_attack():
 	spawnedmissiles.global_position = mlaunch.global_position
 	spawnedmissiles.global_rotation = angle+PI/2 * offset
 	get_tree().get_root().add_child(spawnedmissiles)
+func ufo_attack():
+	var offset= PI/2 *player.rotation_direction
+	var spawnedufo = ufo.instantiate()
+	spawnedufo.global_position = global_position
+	spawnedufo.rotation = angle+PI/2 * offset
+	spawnedufo.player = player
+	spawnedufo.radius = radius
+	get_tree().get_root().add_child(spawnedufo)
 func homing_attack():
 	var offset = rng.randf_range(0.25,1.0)*player.rotation_direction
 	mlaunch.get_parent().rotation = angle+PI/2* offset

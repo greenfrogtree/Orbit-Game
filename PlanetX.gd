@@ -60,6 +60,8 @@ func _process(delta):
 	
 	elapsed_time += delta
 	$Land.material.set_shader_parameter("time", elapsed_time *$Land.material.get_shader_parameter("time_speed")*10)
+	$Lakes.material.set_shader_parameter("time", elapsed_time *$Lakes.material.get_shader_parameter("time_speed")*2)
+	$Cloud.material.set_shader_parameter("time", elapsed_time *$Cloud.material.get_shader_parameter("time_speed")*2)
 	missiletimer -= delta
 	if missiletimer <= 0 and attack == "radiation":
 		var gap = rng.randi_range(80,200)
