@@ -8,6 +8,7 @@ extends StaticBody2D
 @onready var spread = preload("res://spreadbullet.tscn")
 @onready var orbit = preload("res://orbitingbullet.tscn")
 @onready var spreadshot = preload("res://AsteroidSpray.tscn")
+@onready var ringshot = preload("res://ringbullets.tscn")
 @onready var ufo = preload("res://ufo.tscn")
 @export var radiation_gap = 30
 @onready var stations = [$SpaceStation, $SpaceStation2, $SpaceStation3, $SpaceStation4]
@@ -46,13 +47,13 @@ func _process(delta):
 	pass
 	attack_timer -= delta
 	if attack_timer <= 0:
-		var random = rng.randi_range(0,0)
+		var random = rng.randi_range(0,1)
 		#print("reroll:" +str(random))
 		if random == 0:
 			attack= "ufo"
 			attack_timer = 2
 		elif random == 1:
-			attack = "spread"
+			attack = "ring"
 			attack_timer = 5
 		elif random == 2:
 			attack ="lazer"
@@ -63,9 +64,9 @@ func _process(delta):
 	if missiletimer <= 0 and attack == "ufo":
 		ufo_attack()
 		missiletimer = 2
-	elif missiletimer <= 0 and attack == "spread":
-		spread_pattern()
-		missiletimer = 5
+	elif missiletimer <= 0 and attack == "ring":
+		ring_shot()
+		missiletimer = 4
 
 	$CanvasLayer/ProgressBar.value = health
 	var direction = player.global_position-CENTER
@@ -144,6 +145,10 @@ func spread_pattern():
 	await get_tree().create_timer(1).timeout
 	spread_shot(offset)
 	await get_tree().create_timer(1).timeout
-
+func ring_shot():
+	var spawnedmissiles = ringshot.instantiate()
+	spawnedmissiles.global_position = CENTER
+	#spawnedmissiles.global_rotation = angle+PI/2 * offset
+	get_tree().get_root().add_child(spawnedmissiles)
 
 

@@ -22,6 +22,7 @@ target_radius_true = true
 position = Vector2(-0.119686, -5.28593)
 scale = Vector2(2.49013, 3.22116)
 shape = SubResource("RectangleShape2D_d4y6g")
+disabled = true
 
 [node name="Icon" type="Sprite2D" parent="."]
 rotation = -3.14159

@@ -1,9 +1,10 @@
-[gd_scene load_steps=21 format=3 uid="uid://6gwhwgxxe3m6"]
+[gd_scene load_steps=22 format=3 uid="uid://6gwhwgxxe3m6"]
 
 [ext_resource type="Script" path="res://Camera2D.gd" id="1_eg8w7"]
 [ext_resource type="Texture2D" uid="uid://dchpmjm8unbjl" path="res://TestSquare.aseprite" id="1_v687w"]
 [ext_resource type="Script" path="res://Planet1.gd" id="3_hinmp"]
 [ext_resource type="Script" path="res://TestPlanet.gd" id="4_xrsi6"]
+[ext_resource type="Script" path="res://ProgressBar2.gd" id="5_abnnr"]
 [ext_resource type="Texture2D" uid="uid://b0gkyfa6oxoca" path="res://icon.svg" id="5_lqnay"]
 [ext_resource type="PackedScene" uid="uid://d4k0epfwpj2p" path="res://Player.tscn" id="5_qchj8"]
 [ext_resource type="Script" path="res://PPLayer.gd" id="6_jmdh7"]
@@ -106,6 +107,16 @@ offset_top = 12.0
 offset_right = 461.0
 offset_bottom = 52.0
 text = "Other Boss"
+
+[node name="ProgressBar2" type="ProgressBar" parent="Planet1/CanvasLayer" node_paths=PackedStringArray("player")]
+offset_left = 443.0
+offset_top = 193.0
+offset_right = 575.0
+offset_bottom = 206.0
+rotation = -1.57079
+show_percentage = false
+script = ExtResource("5_abnnr")
+player = NodePath("../../../Player")
 
 [node name="Rotation" type="Node2D" parent="Planet1"]
 

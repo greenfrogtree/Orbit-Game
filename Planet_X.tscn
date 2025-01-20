@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://di7ce1wqgi6sg"]
+[gd_scene load_steps=25 format=3 uid="uid://di7ce1wqgi6sg"]
 
 [ext_resource type="Script" path="res://Camera2D.gd" id="1_e04su"]
 [ext_resource type="Script" path="res://PlanetX.gd" id="2_38aqu"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://biod56i6yurv7" path="res://SpaceStation.tscn" id="3_ph8x3"]
 [ext_resource type="Script" path="res://TestPlanet.gd" id="4_tx65u"]
 [ext_resource type="Texture2D" uid="uid://b0gkyfa6oxoca" path="res://icon.svg" id="5_5kdkq"]
+[ext_resource type="Script" path="res://ProgressBar2.gd" id="5_7n8qb"]
 [ext_resource type="Script" path="res://WeakPoint.gd" id="6_uubgy"]
 [ext_resource type="Shader" path="res://Ice.gdshader" id="7_5d27m"]
 [ext_resource type="Shader" path="res://Cloud.gdshader" id="8_4idq4"]
@@ -116,6 +117,16 @@ offset_top = 231.0
 offset_right = 351.0
 offset_bottom = 247.0
 show_percentage = false
+
+[node name="ProgressBar2" type="ProgressBar" parent="Planet1/CanvasLayer" node_paths=PackedStringArray("player")]
+offset_left = 443.0
+offset_top = 193.0
+offset_right = 575.0
+offset_bottom = 206.0
+rotation = -1.57079
+show_percentage = false
+script = ExtResource("5_7n8qb")
+player = NodePath("../../../Player")
 
 [node name="Rotation" type="Node2D" parent="Planet1"]
 scale = Vector2(1, 0.995188)

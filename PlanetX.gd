@@ -9,9 +9,9 @@ extends StaticBody2D
 @onready var orbit = preload("res://orbitingbullet.tscn")
 @onready var spreadshot = preload("res://AsteroidSpray.tscn")
 @export var radiation_gap = 30
+@export var radiation_damage = 30
 @onready var stations = [$SpaceStation, $SpaceStation2, $SpaceStation3, $SpaceStation4]
 var rng = RandomNumberGenerator.new()
-
 var elapsed_time= 0
 var missiletimer = 1
 @export var radiation_rotation = 0
@@ -42,6 +42,10 @@ func _process(delta):
 			$Radiation/RayCast2D.enabled = false
 			$Radiation.visible = false
 		$Radiation.rotation += TAU/4 *delta * radiation_speed
+		if $Radiation.is_colliding() and $Radiation.get_collider().is_in_group("player"):
+			$Radiation.get_collider().damage(radiation_damage)
+		if $Radiation/RayCast2D.is_colliding() and $Radiation/RayCast2D.get_collider().is_in_group("player"):
+			$Radiation/RayCast2D.get_collider().damage(radiation_damage)
 	pass
 	attack_timer -= delta
 	if attack_timer <= 0:

@@ -4,7 +4,7 @@ var on = false
 @export var particles: CPUParticles2D
 @export var particles2: CPUParticles2D
 @export var damagetick = 0.2
-@export var damage = 5
+@export var damage = 50
 var damage_timer = 0
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -17,9 +17,9 @@ func _process(delta):
 	damage_timer -= delta
 	if is_colliding() and get_collider().is_in_group("player"):
 		if damage_timer <= 0:
-			get_collider().damage(5)
+			get_collider().damage(damage)
 			damage_timer = damagetick
-
+	
 	#if on:
 		#$CPUParticles2D.position = points[0]
 		#$CPUParticles2D2.position = points[1]

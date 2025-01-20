@@ -59,6 +59,7 @@ b = Vector2(-10, 10)
 
 [node name="Player" type="CharacterBody2D" groups=["player"]]
 position = Vector2(99, 147)
+collision_layer = 3
 script = ExtResource("1_wtwne")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["player"]]

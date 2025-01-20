@@ -1,0 +1,523 @@
+[gd_scene load_steps=9 format=3 uid="uid://cwc2dy71ed11o"]
+
+[ext_resource type="Script" path="res://ringbullets.gd" id="1_bgpbk"]
+[ext_resource type="Script" path="res://bullet.gd" id="1_k5ttt"]
+[ext_resource type="Texture2D" uid="uid://b0gkyfa6oxoca" path="res://icon.svg" id="2_xca2h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d4y6g"]
+size = Vector2(1.52379, 1.07814)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yj3ec"]
+radius = 15.0
+
+[sub_resource type="Gradient" id="Gradient_exili"]
+colors = PackedColorArray(0.686115, 0.537867, 0.181147, 1, 0.963355, 0.934148, 0.586246, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_u5yv0"]
+radius = 15.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nt3l3"]
+radius = 15.0
+
+[node name="Node2D" type="Node2D"]
+position = Vector2(189, 125)
+scale = Vector2(1, 0.982)
+script = ExtResource("1_bgpbk")
+
+[node name="Bullet" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon", "particles")]
+position = Vector2(0, 65.8452)
+rotation = 3.14159
+collision_layer = 0
+script = ExtResource("1_k5ttt")
+speed = 0.25
+icon = NodePath("Icon")
+particles = NodePath("CPUParticles2D")
+time = 5
+launch = true
+appear_time = 2.0
+player_bullet = false
+collision_disabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet"]
+position = Vector2(0, -2.38419e-07)
+scale = Vector2(2.49013, 3.22116)
+shape = SubResource("RectangleShape2D_d4y6g")
+disabled = true
+
+[node name="Icon" type="Sprite2D" parent="Bullet"]
+visible = false
+rotation = -3.14159
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_xca2h")
+
+[node name="Line2D" type="Line2D" parent="Bullet"]
+visible = false
+position = Vector2(-1.90735e-06, 3.05176e-05)
+points = PackedVector2Array(5.73701e-07, -0.000177902, 0, -191.664)
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Bullet"]
+remote_path = NodePath("../Icon")
+update_rotation = false
+update_scale = false
+
+[node name="Area2D" type="Area2D" parent="Bullet"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet/Area2D"]
+position = Vector2(-4.76837e-07, -0.346231)
+shape = SubResource("CircleShape2D_yj3ec")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Bullet"]
+amount = 30
+lifetime = 0.13
+emission_shape = 1
+emission_sphere_radius = 12.64
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 15.0
+initial_velocity_max = 25.0
+orbit_velocity_min = 0.1
+orbit_velocity_max = 0.4
+angle_min = -305.5
+scale_amount_min = 3.0
+scale_amount_max = 5.0
+color_ramp = SubResource("Gradient_exili")
+
+[node name="RemoteTransform2D2" type="RemoteTransform2D" parent="Bullet"]
+remote_path = NodePath("../CPUParticles2D")
+update_rotation = false
+
+[node name="Bullet2" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon", "particles")]
+position = Vector2(0, -64.1548)
+collision_layer = 0
+script = ExtResource("1_k5ttt")
+speed = 0.25
+icon = NodePath("Icon")
+particles = NodePath("CPUParticles2D")
+time = 5
+launch = true
+appear_time = 2.0
+player_bullet = false
+collision_disabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet2"]
+position = Vector2(-1.11759e-07, 5.96046e-08)
+scale = Vector2(2.49013, 3.22116)
+shape = SubResource("RectangleShape2D_d4y6g")
+disabled = true
+
+[node name="Icon" type="Sprite2D" parent="Bullet2"]
+rotation = -3.14159
+scale = Vector2(0.0321634, -0.0313717)
+texture = ExtResource("2_xca2h")
+
+[node name="Line2D" type="Line2D" parent="Bullet2"]
+visible = false
+position = Vector2(-1.90735e-06, 3.05176e-05)
+points = PackedVector2Array(5.73701e-07, -0.000177902, 0, -191.664)
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Bullet2"]
+remote_path = NodePath("../Icon")
+update_rotation = false
+update_scale = false
+
+[node name="Area2D" type="Area2D" parent="Bullet2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet2/Area2D"]
+position = Vector2(0.150848, -0.07444)
+shape = SubResource("CircleShape2D_u5yv0")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Bullet2"]
+amount = 30
+lifetime = 0.1
+emission_shape = 1
+emission_sphere_radius = 12.64
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 15.0
+initial_velocity_max = 25.0
+orbit_velocity_min = 0.1
+orbit_velocity_max = 0.4
+angle_min = -305.5
+scale_amount_min = 3.0
+scale_amount_max = 5.0
+color_ramp = SubResource("Gradient_exili")
+
+[node name="RemoteTransform2D2" type="RemoteTransform2D" parent="Bullet2"]
+remote_path = NodePath("../CPUParticles2D")
+update_rotation = false
+
+[node name="Bullet3" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon", "particles")]
+position = Vector2(45.96, 46.8052)
+rotation = 2.35619
+collision_layer = 0
+script = ExtResource("1_k5ttt")
+speed = 0.25
+icon = NodePath("Icon")
+particles = NodePath("CPUParticles2D")
+time = 5
+launch = true
+appear_time = 2.0
+player_bullet = false
+collision_disabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet3"]
+position = Vector2(0, -2.38419e-07)
+scale = Vector2(2.49013, 3.22116)
+shape = SubResource("RectangleShape2D_d4y6g")
+disabled = true
+
+[node name="Icon" type="Sprite2D" parent="Bullet3"]
+rotation = -3.14159
+scale = Vector2(0.0321636, -0.0301412)
+texture = ExtResource("2_xca2h")
+
+[node name="Line2D" type="Line2D" parent="Bullet3"]
+visible = false
+position = Vector2(-1.90735e-06, 3.05176e-05)
+points = PackedVector2Array(5.73701e-07, -0.000177902, 0, -191.664)
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Bullet3"]
+remote_path = NodePath("../Icon")
+update_rotation = false
+update_scale = false
+
+[node name="Area2D" type="Area2D" parent="Bullet3"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet3/Area2D"]
+position = Vector2(0.150848, -0.07444)
+shape = SubResource("CircleShape2D_nt3l3")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Bullet3"]
+amount = 30
+lifetime = 0.1
+emission_shape = 1
+emission_sphere_radius = 12.64
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 15.0
+initial_velocity_max = 25.0
+orbit_velocity_min = 0.1
+orbit_velocity_max = 0.4
+angle_min = -305.5
+scale_amount_min = 3.0
+scale_amount_max = 5.0
+color_ramp = SubResource("Gradient_exili")
+
+[node name="RemoteTransform2D2" type="RemoteTransform2D" parent="Bullet3"]
+remote_path = NodePath("../CPUParticles2D")
+update_rotation = false
+
+[node name="Bullet4" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon", "particles")]
+position = Vector2(45.96, -45.1148)
+rotation = 0.785398
+collision_layer = 0
+script = ExtResource("1_k5ttt")
+speed = 0.25
+icon = NodePath("Icon")
+particles = NodePath("CPUParticles2D")
+time = 5
+launch = true
+appear_time = 2.0
+player_bullet = false
+collision_disabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet4"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(-1.11759e-07, 5.96046e-08)
+scale = Vector2(2.49013, 3.22116)
+shape = SubResource("RectangleShape2D_d4y6g")
+disabled = true
+
+[node name="Icon" type="Sprite2D" parent="Bullet4"]
+rotation = -3.14159
+scale = Vector2(0.0321634, -0.0313716)
+texture = ExtResource("2_xca2h")
+
+[node name="Line2D" type="Line2D" parent="Bullet4"]
+visible = false
+modulate = Color(0, 0, 0, 1)
+position = Vector2(-1.90735e-06, 3.05176e-05)
+points = PackedVector2Array(5.73701e-07, -0.000177902, 0, -191.664)
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Bullet4"]
+modulate = Color(0, 0, 0, 1)
+remote_path = NodePath("../Icon")
+update_rotation = false
+update_scale = false
+
+[node name="Area2D" type="Area2D" parent="Bullet4"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet4/Area2D"]
+position = Vector2(0.150848, -0.07444)
+shape = SubResource("CircleShape2D_nt3l3")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Bullet4"]
+amount = 30
+lifetime = 0.1
+emission_shape = 1
+emission_sphere_radius = 12.64
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 15.0
+initial_velocity_max = 25.0
+orbit_velocity_min = 0.1
+orbit_velocity_max = 0.4
+angle_min = -305.5
+scale_amount_min = 3.0
+scale_amount_max = 5.0
+color_ramp = SubResource("Gradient_exili")
+
+[node name="RemoteTransform2D2" type="RemoteTransform2D" parent="Bullet4"]
+remote_path = NodePath("../CPUParticles2D")
+update_rotation = false
+
+[node name="Bullet5" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon", "particles")]
+position = Vector2(65, 0.845212)
+rotation = 1.5708
+collision_layer = 0
+script = ExtResource("1_k5ttt")
+speed = 0.25
+icon = NodePath("Icon")
+particles = NodePath("CPUParticles2D")
+time = 5
+launch = true
+appear_time = 2.0
+player_bullet = false
+collision_disabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet5"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(0, -2.38419e-07)
+scale = Vector2(2.49013, 3.22116)
+shape = SubResource("RectangleShape2D_d4y6g")
+
+[node name="Icon" type="Sprite2D" parent="Bullet5"]
+rotation = -3.14159
+scale = Vector2(0.0321635, -0.0301412)
+texture = ExtResource("2_xca2h")
+
+[node name="Line2D" type="Line2D" parent="Bullet5"]
+visible = false
+position = Vector2(-1.90735e-06, 3.05176e-05)
+points = PackedVector2Array(5.73701e-07, -0.000177902, 0, -191.664)
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Bullet5"]
+remote_path = NodePath("../Icon")
+update_rotation = false
+update_scale = false
+
+[node name="Area2D" type="Area2D" parent="Bullet5"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet5/Area2D"]
+position = Vector2(0.150848, -0.07444)
+shape = SubResource("CircleShape2D_nt3l3")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Bullet5"]
+amount = 30
+lifetime = 0.1
+emission_shape = 1
+emission_sphere_radius = 12.64
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 15.0
+initial_velocity_max = 25.0
+orbit_velocity_min = 0.1
+orbit_velocity_max = 0.4
+angle_min = -305.5
+scale_amount_min = 3.0
+scale_amount_max = 5.0
+color_ramp = SubResource("Gradient_exili")
+
+[node name="RemoteTransform2D2" type="RemoteTransform2D" parent="Bullet5"]
+remote_path = NodePath("../CPUParticles2D")
+update_rotation = false
+
+[node name="Bullet6" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon", "particles")]
+position = Vector2(-65, 0.845212)
+rotation = -1.5708
+collision_layer = 0
+script = ExtResource("1_k5ttt")
+speed = 0.25
+icon = NodePath("Icon")
+particles = NodePath("CPUParticles2D")
+time = 5
+launch = true
+appear_time = 2.0
+player_bullet = false
+collision_disabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet6"]
+position = Vector2(-1.11759e-07, 5.96046e-08)
+scale = Vector2(2.49013, 3.22116)
+shape = SubResource("RectangleShape2D_d4y6g")
+
+[node name="Icon" type="Sprite2D" parent="Bullet6"]
+rotation = -3.14159
+scale = Vector2(0.0321634, -0.0313716)
+texture = ExtResource("2_xca2h")
+
+[node name="Line2D" type="Line2D" parent="Bullet6"]
+visible = false
+position = Vector2(-1.90735e-06, 3.05176e-05)
+points = PackedVector2Array(5.73701e-07, -0.000177902, 0, -191.664)
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Bullet6"]
+remote_path = NodePath("../Icon")
+update_rotation = false
+update_scale = false
+
+[node name="Area2D" type="Area2D" parent="Bullet6"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet6/Area2D"]
+position = Vector2(0.150848, -0.07444)
+shape = SubResource("CircleShape2D_nt3l3")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Bullet6"]
+amount = 30
+lifetime = 0.1
+emission_shape = 1
+emission_sphere_radius = 12.64
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 15.0
+initial_velocity_max = 25.0
+orbit_velocity_min = 0.1
+orbit_velocity_max = 0.4
+angle_min = -305.5
+scale_amount_min = 3.0
+scale_amount_max = 5.0
+color_ramp = SubResource("Gradient_exili")
+
+[node name="RemoteTransform2D2" type="RemoteTransform2D" parent="Bullet6"]
+remote_path = NodePath("../CPUParticles2D")
+update_rotation = false
+
+[node name="Bullet7" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon", "particles")]
+position = Vector2(-45.96, 46.8052)
+rotation = -2.35619
+collision_layer = 0
+script = ExtResource("1_k5ttt")
+speed = 0.25
+icon = NodePath("Icon")
+particles = NodePath("CPUParticles2D")
+time = 5
+launch = true
+appear_time = 2.0
+player_bullet = false
+collision_disabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet7"]
+position = Vector2(-1.11759e-07, 5.96046e-08)
+scale = Vector2(2.49013, 3.22116)
+shape = SubResource("RectangleShape2D_d4y6g")
+
+[node name="Icon" type="Sprite2D" parent="Bullet7"]
+rotation = -3.14159
+scale = Vector2(0.0321634, -0.0313716)
+texture = ExtResource("2_xca2h")
+
+[node name="Line2D" type="Line2D" parent="Bullet7"]
+visible = false
+position = Vector2(-1.90735e-06, 3.05176e-05)
+points = PackedVector2Array(5.73701e-07, -0.000177902, 0, -191.664)
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Bullet7"]
+remote_path = NodePath("../Icon")
+update_rotation = false
+update_scale = false
+
+[node name="Area2D" type="Area2D" parent="Bullet7"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet7/Area2D"]
+position = Vector2(0.150848, -0.07444)
+shape = SubResource("CircleShape2D_nt3l3")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Bullet7"]
+amount = 30
+lifetime = 0.1
+emission_shape = 1
+emission_sphere_radius = 12.64
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 15.0
+initial_velocity_max = 25.0
+orbit_velocity_min = 0.1
+orbit_velocity_max = 0.4
+angle_min = -305.5
+scale_amount_min = 3.0
+scale_amount_max = 5.0
+color_ramp = SubResource("Gradient_exili")
+
+[node name="RemoteTransform2D2" type="RemoteTransform2D" parent="Bullet7"]
+remote_path = NodePath("../CPUParticles2D")
+update_rotation = false
+
+[node name="Bullet8" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon", "particles")]
+position = Vector2(-46, -44.8065)
+rotation = -0.785398
+collision_layer = 0
+script = ExtResource("1_k5ttt")
+speed = 0.25
+icon = NodePath("Icon")
+particles = NodePath("CPUParticles2D")
+time = 5
+launch = true
+appear_time = 2.0
+player_bullet = false
+collision_disabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet8"]
+position = Vector2(0, -2.38419e-07)
+scale = Vector2(2.49013, 3.22116)
+shape = SubResource("RectangleShape2D_d4y6g")
+disabled = true
+
+[node name="Icon" type="Sprite2D" parent="Bullet8"]
+rotation = -3.14159
+scale = Vector2(0.0321635, -0.0301412)
+texture = ExtResource("2_xca2h")
+
+[node name="Line2D" type="Line2D" parent="Bullet8"]
+visible = false
+position = Vector2(-1.90735e-06, 3.05176e-05)
+points = PackedVector2Array(5.73701e-07, -0.000177902, 0, -191.664)
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Bullet8"]
+remote_path = NodePath("../Icon")
+update_rotation = false
+update_scale = false
+
+[node name="Area2D" type="Area2D" parent="Bullet8"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet8/Area2D"]
+position = Vector2(0.150848, -0.07444)
+shape = SubResource("CircleShape2D_nt3l3")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Bullet8"]
+amount = 30
+lifetime = 0.1
+emission_shape = 1
+emission_sphere_radius = 12.64
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 15.0
+initial_velocity_max = 25.0
+orbit_velocity_min = 0.1
+orbit_velocity_max = 0.4
+angle_min = -305.5
+scale_amount_min = 3.0
+scale_amount_max = 5.0
+color_ramp = SubResource("Gradient_exili")
+
+[node name="RemoteTransform2D2" type="RemoteTransform2D" parent="Bullet8"]
+remote_path = NodePath("../CPUParticles2D")
+update_rotation = false
+
+[connection signal="body_entered" from="Bullet/Area2D" to="Bullet" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Bullet2/Area2D" to="Bullet2" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Bullet3/Area2D" to="Bullet3" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Bullet4/Area2D" to="Bullet4" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Bullet5/Area2D" to="Bullet5" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Bullet6/Area2D" to="Bullet6" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Bullet7/Area2D" to="Bullet7" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Bullet8/Area2D" to="Bullet8" method="_on_area_2d_body_entered"]

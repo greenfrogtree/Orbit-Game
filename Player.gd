@@ -37,7 +37,7 @@ var collided = false
 var collision_normal = Vector2(0,0)
 var collision_timer = 0
 var collision_type = 0
-@export var health = 100
+@export var health = 1000
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -125,7 +125,7 @@ func _physics_process(delta):
 	for i in get_slide_collision_count():
 		var collision = get_slide_collision(i)
 		if collision.get_collider() != null && collision.get_collider().is_in_group("planet"):
-			damage(5)
+			damage(50)
 			collision_timer = 0.1
 			impact_timer = 0.2
 			collision_normal = collision.get_normal()*100

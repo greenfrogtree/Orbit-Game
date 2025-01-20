@@ -5,6 +5,7 @@ var direction: Vector2
 @export var original_speed: float = 1
 @export var damage = 12.5
 @export var icon: Sprite2D
+@export var particles: CPUParticles2D
 @export var time = 3
 @export var launch = false
 @export var launched = false
@@ -37,7 +38,9 @@ func _ready():
 	if icon:
 		tree_exited.connect(icon.queue_free)
 		Global.add_to_group.emit(icon, "pp")
-	
+	if particles:
+		tree_exited.connect(particles.queue_free)
+		Global.add_to_group.emit(particles, "pp")
 func _physics_process(delta):
 
 	if target  != null and homing:
