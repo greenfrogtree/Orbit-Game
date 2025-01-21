@@ -1,0 +1,42 @@
+[gd_scene load_steps=4 format=3 uid="uid://dksytducvfe43"]
+
+[ext_resource type="Script" path="res://sandstorm.gd" id="1_jw1wd"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5d6pv"]
+radius = 29.2215
+
+[sub_resource type="Gradient" id="Gradient_nskaa"]
+colors = PackedColorArray(0.745098, 0.466667, 0.168627, 1, 0.909804, 0.756863, 0.439216, 1)
+
+[node name="Sandstorm" type="Node2D"]
+rotation = 0.00608452
+script = ExtResource("1_jw1wd")
+
+[node name="Area2D2" type="Area2D" parent="."]
+position = Vector2(53.6379, 104.676)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2"]
+position = Vector2(54, -31)
+shape = SubResource("CircleShape2D_5d6pv")
+
+[node name="RemoteTransform2D2" type="RemoteTransform2D" parent="Area2D2/CollisionShape2D"]
+position = Vector2(-0.160526, -1.03611)
+remote_path = NodePath("../../CPUParticles2D")
+update_rotation = false
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Area2D2" groups=["pp"]]
+position = Vector2(53.8395, -32.0361)
+rotation = 0.0460465
+emitting = false
+amount = 200
+lifetime = 4.0
+spread = 106.27
+gravity = Vector2(0, 0)
+initial_velocity_min = 12.0
+initial_velocity_max = 15.0
+orbit_velocity_min = 0.1
+orbit_velocity_max = 0.15
+angle_min = -305.5
+scale_amount_min = 3.0
+scale_amount_max = 5.0
+color_ramp = SubResource("Gradient_nskaa")

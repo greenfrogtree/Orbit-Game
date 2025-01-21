@@ -1,0 +1,281 @@
+[gd_scene load_steps=24 format=3 uid="uid://cv1jnh0c4p6dh"]
+
+[ext_resource type="Script" path="res://Camera2D.gd" id="1_w66lt"]
+[ext_resource type="Script" path="res://PlanetOrrakis.gd" id="2_i0vdw"]
+[ext_resource type="Texture2D" uid="uid://dchpmjm8unbjl" path="res://TestSquare.aseprite" id="3_gr3oi"]
+[ext_resource type="Script" path="res://TestPlanet.gd" id="4_mvsx6"]
+[ext_resource type="Script" path="res://ProgressBar2.gd" id="5_og7wo"]
+[ext_resource type="Texture2D" uid="uid://b0gkyfa6oxoca" path="res://icon.svg" id="6_27rm7"]
+[ext_resource type="Shader" path="res://StarBlobs.gdshader" id="7_404m7"]
+[ext_resource type="Shader" path="res://Star.gdshader" id="7_j6xp8"]
+[ext_resource type="Script" path="res://PPLayer.gd" id="8_kpwr3"]
+[ext_resource type="Shader" path="res://StarFlares.gdshader" id="9_5jyjt"]
+[ext_resource type="PackedScene" uid="uid://d4k0epfwpj2p" path="res://Player.tscn" id="9_u1hbi"]
+[ext_resource type="Texture2D" uid="uid://ceckcsu61wuwu" path="res://Space Background.png" id="10_mxx86"]
+[ext_resource type="Texture2D" uid="uid://fxxu4hhixycs" path="res://Space Background (1).png" id="11_3i6dj"]
+[ext_resource type="Texture2D" uid="uid://cv0f6ys11ce2n" path="res://Space Background (3).png" id="12_gljky"]
+[ext_resource type="Texture2D" uid="uid://cklk3v63ieawy" path="res://Space Background (4).png" id="13_qxv0p"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_46cc1"]
+radius = 63.0317
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vdgqd"]
+radius = 64.0703
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5144d"]
+shader = ExtResource("7_404m7")
+shader_parameter/pixels = 150.0
+shader_parameter/colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+shader_parameter/time_speed = 0.05
+shader_parameter/time = 0.0
+shader_parameter/rotation = 0.0
+shader_parameter/seed = 1.045
+shader_parameter/circle_amount = 5.315
+shader_parameter/circle_size = 1.0
+shader_parameter/size = 50.0
+shader_parameter/OCTAVES = 3
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_duwui"]
+shader = ExtResource("7_j6xp8")
+shader_parameter/pixels = 150.0
+shader_parameter/time_speed = 0.05
+shader_parameter/time = null
+shader_parameter/rotation = 0.0
+shader_parameter/colors = PackedColorArray(0.854902, 0.52549, 0.243137, 1, 0.811765, 0.341176, 0.235294, 1, 0.647059, 0.188235, 0.188235, 1, 0.458824, 0.141176, 0.219608, 1)
+shader_parameter/n_colors = 4
+shader_parameter/should_dither = true
+shader_parameter/seed = null
+shader_parameter/size = 50.0
+shader_parameter/OCTAVES = null
+shader_parameter/TILES = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_024a5"]
+shader = ExtResource("7_j6xp8")
+shader_parameter/pixels = 150.0
+shader_parameter/time_speed = 0.05
+shader_parameter/time = null
+shader_parameter/rotation = 0.0
+shader_parameter/colors = PackedColorArray(0.917647, 0.65098, 0.34902, 1, 0.843137, 0.494118, 0.203922, 1, 0.827451, 0.396078, 0.207843, 1, 0.584314, 0.258824, 0.180392, 1, 0, 0, 0, 1)
+shader_parameter/n_colors = 4
+shader_parameter/should_dither = true
+shader_parameter/seed = 2.064
+shader_parameter/size = 2.0
+shader_parameter/OCTAVES = 8
+shader_parameter/TILES = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fibdx"]
+shader = ExtResource("9_5jyjt")
+shader_parameter/pixels = 150.0
+shader_parameter/colors = null
+shader_parameter/time_speed = 0.05
+shader_parameter/time = null
+shader_parameter/rotation = 0.0
+shader_parameter/should_dither = true
+shader_parameter/storm_width = 0.3
+shader_parameter/storm_dither_width = 0.07
+shader_parameter/scale = 1.0
+shader_parameter/seed = null
+shader_parameter/circle_amount = 5.0
+shader_parameter/circle_scale = 1.0
+shader_parameter/size = 50.0
+shader_parameter/OCTAVES = null
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_u2rct"]
+radius = 29.2215
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_kla0c"]
+viewport_path = NodePath("PPLayer/SubViewport")
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="." node_paths=PackedStringArray("Character")]
+position = Vector2(240, 135)
+position_smoothing_enabled = true
+script = ExtResource("1_w66lt")
+Character = NodePath("../Player")
+
+[node name="Planet1" type="StaticBody2D" parent="." node_paths=PackedStringArray("player", "sandstorm_particles") groups=["planet"]]
+position = Vector2(240, 135)
+collision_layer = 3
+script = ExtResource("2_i0vdw")
+player = NodePath("../Player")
+sandstorm_particles = NodePath("")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Planet1" groups=["planet"]]
+shape = SubResource("CircleShape2D_46cc1")
+
+[node name="Area2D" type="Area2D" parent="Planet1" groups=["planet"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Planet1/Area2D"]
+shape = SubResource("CircleShape2D_vdgqd")
+
+[node name="TestPlanet" type="Sprite2D" parent="Planet1" groups=["pp"]]
+visible = false
+position = Vector2(1, -4)
+scale = Vector2(1.77096, 1.77096)
+texture = ExtResource("3_gr3oi")
+script = ExtResource("4_mvsx6")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Planet1"]
+layer = 3
+
+[node name="ProgressBar" type="ProgressBar" parent="Planet1/CanvasLayer"]
+offset_left = 130.0
+offset_top = 231.0
+offset_right = 351.0
+offset_bottom = 247.0
+show_percentage = false
+
+[node name="ProgressBar2" type="ProgressBar" parent="Planet1/CanvasLayer" node_paths=PackedStringArray("player")]
+offset_left = 443.0
+offset_top = 193.0
+offset_right = 575.0
+offset_bottom = 206.0
+rotation = -1.57079
+show_percentage = false
+script = ExtResource("5_og7wo")
+player = NodePath("../../../Player")
+
+[node name="Rotation" type="Node2D" parent="Planet1"]
+scale = Vector2(1, 0.995188)
+
+[node name="MissileLaunchPoint" type="Node2D" parent="Planet1/Rotation"]
+position = Vector2(1, -74)
+
+[node name="Icon" type="Sprite2D" parent="Planet1/Rotation/MissileLaunchPoint"]
+visible = false
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("6_27rm7")
+
+[node name="Blobs" type="ColorRect" parent="Planet1"]
+material = SubResource("ShaderMaterial_5144d")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -62.5
+offset_top = -62.5
+offset_right = 62.5
+offset_bottom = 62.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Star2" type="ColorRect" parent="Planet1"]
+material = SubResource("ShaderMaterial_duwui")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 86.0
+offset_top = -57.0
+offset_right = 211.0
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Star" type="ColorRect" parent="Planet1"]
+material = SubResource("ShaderMaterial_024a5")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -62.0
+offset_top = -63.0
+offset_right = 63.0
+offset_bottom = 62.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Flares" type="ColorRect" parent="Planet1"]
+material = SubResource("ShaderMaterial_fibdx")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -62.5
+offset_top = -62.5
+offset_right = 62.5
+offset_bottom = 62.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Radiation" type="RayCast2D" parent="Planet1"]
+visible = false
+enabled = false
+target_position = Vector2(0, -100)
+collision_mask = 6
+collide_with_areas = true
+
+[node name="Line2D" type="Line2D" parent="Planet1/Radiation"]
+points = PackedVector2Array(0, 0, 0, -100)
+
+[node name="RayCast2D" type="RayCast2D" parent="Planet1/Radiation"]
+position = Vector2(-1, -139)
+enabled = false
+target_position = Vector2(0, -1000)
+
+[node name="Line2D" type="Line2D" parent="Planet1/Radiation/RayCast2D"]
+position = Vector2(0, -14.4167)
+scale = Vector2(1, 2.44167)
+points = PackedVector2Array(0, 0, 0, -100)
+
+[node name="Area2D2" type="Area2D" parent="Planet1"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Planet1/Area2D2"]
+position = Vector2(54, -31)
+shape = SubResource("CircleShape2D_u2rct")
+
+[node name="RemoteTransform2D2" type="RemoteTransform2D" parent="Planet1/Area2D2/CollisionShape2D"]
+position = Vector2(-0.160526, -1.03611)
+update_rotation = false
+
+[node name="PPLayer" type="CanvasLayer" parent="." node_paths=PackedStringArray("MainCam", "PPCam")]
+script = ExtResource("8_kpwr3")
+MainCam = NodePath("../Camera2D")
+PPCam = NodePath("SubViewport/PPCamera")
+
+[node name="SubViewport" type="SubViewport" parent="PPLayer"]
+transparent_bg = true
+canvas_item_default_texture_filter = 0
+size = Vector2i(480, 270)
+
+[node name="PPCamera" type="Camera2D" parent="PPLayer/SubViewport"]
+position = Vector2(240, 135)
+
+[node name="TextureRect" type="TextureRect" parent="PPLayer"]
+texture_filter = 1
+offset_right = 40.0
+offset_bottom = 40.0
+texture = SubResource("ViewportTexture_kla0c")
+
+[node name="Player" parent="." instance=ExtResource("9_u1hbi")]
+position = Vector2(96, 125)
+rotation = -0.000286555
+scale = Vector2(1.00537, 1.02949)
+
+[node name="SpaceBackground" type="Sprite2D" parent="."]
+z_index = -3
+position = Vector2(248, 209)
+texture = ExtResource("10_mxx86")
+
+[node name="SpaceBackground(1)" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(271, 145)
+texture = ExtResource("11_3i6dj")
+
+[node name="SpaceBackground(3)" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(241, 133)
+texture = ExtResource("12_gljky")
+
+[node name="SpaceBackground(4)2" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(235, 780)
+texture = ExtResource("13_qxv0p")
+
+[connection signal="body_entered" from="Planet1/Area2D2" to="Planet1" method="_on_area_2d_2_body_entered"]
+[connection signal="body_exited" from="Planet1/Area2D2" to="Planet1" method="_on_area_2d_2_body_exited"]

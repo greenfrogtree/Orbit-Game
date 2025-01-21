@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://di7ce1wqgi6sg"]
+[gd_scene load_steps=23 format=3 uid="uid://di7ce1wqgi6sg"]
 
 [ext_resource type="Script" path="res://Camera2D.gd" id="1_e04su"]
 [ext_resource type="Script" path="res://PlanetX.gd" id="2_38aqu"]
@@ -7,7 +7,6 @@
 [ext_resource type="Script" path="res://TestPlanet.gd" id="4_tx65u"]
 [ext_resource type="Texture2D" uid="uid://b0gkyfa6oxoca" path="res://icon.svg" id="5_5kdkq"]
 [ext_resource type="Script" path="res://ProgressBar2.gd" id="5_7n8qb"]
-[ext_resource type="Script" path="res://WeakPoint.gd" id="6_uubgy"]
 [ext_resource type="Shader" path="res://Ice.gdshader" id="7_5d27m"]
 [ext_resource type="Shader" path="res://Cloud.gdshader" id="8_4idq4"]
 [ext_resource type="Script" path="res://PPLayer.gd" id="9_pnoas"]
@@ -23,9 +22,6 @@ radius = 63.0317
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vdgqd"]
 radius = 64.0703
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_nkyp5"]
-size = Vector2(11, 20)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1l8kg"]
 shader = ExtResource("7_5d27m")
@@ -137,20 +133,6 @@ position = Vector2(1, -74)
 [node name="Icon" type="Sprite2D" parent="Planet1/Rotation/MissileLaunchPoint"]
 visible = false
 scale = Vector2(0.2, 0.2)
-texture = ExtResource("5_5kdkq")
-
-[node name="WeakPoint" type="StaticBody2D" parent="Planet1" node_paths=PackedStringArray("planet") groups=["planet"]]
-collision_layer = 3
-script = ExtResource("6_uubgy")
-planet = NodePath("..")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Planet1/WeakPoint"]
-position = Vector2(-59.5, -1)
-shape = SubResource("RectangleShape2D_nkyp5")
-
-[node name="Icon" type="Sprite2D" parent="Planet1/WeakPoint"]
-position = Vector2(-59, -1)
-scale = Vector2(0.0895676, 0.160788)
 texture = ExtResource("5_5kdkq")
 
 [node name="Land" type="ColorRect" parent="Planet1"]

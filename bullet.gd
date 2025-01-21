@@ -16,6 +16,7 @@ var direction: Vector2
 @export var collision_disabled = false
 @export var override_scale = false
 @export var realscale: Vector2
+@export var persistent = false
 var appear_stopwatch = 0
 var damaged = false
 var original_scale: Vector2
@@ -80,7 +81,7 @@ func _physics_process(delta):
 					thing.damage(damage)
 					#print("damaged" + str(i))
 					damaged = true
-					die()
+					if !persistent: die()
 				if thing.is_in_group("bullet"):
 					thing.kill()
 		if !player_bullet:
@@ -88,7 +89,7 @@ func _physics_process(delta):
 				if thing.is_in_group("player"):
 					thing.damage(damage)
 					damaged = true
-					die()
+					if !persistent: die()
 	velocity = direction *speed
 	if launch and !launched:
 		velocity = Vector2(0,0)
@@ -104,7 +105,7 @@ func _on_area_2d_body_entered(thing):
 			if thing.is_in_group("planet"):
 				thing.damage(damage)
 				damaged = true
-				die()
+				if !persistent: die()
 			if thing.is_in_group("bullet"):
 				thing.die()
 	if !player_bullet:
@@ -116,10 +117,10 @@ func _on_area_2d_body_entered(thing):
 				thing.damage(damage)
 				#print("side")
 				damaged = true
-				die()
+				if !persistent: die()
 			if thing.is_in_group("station"):
 				damaged = true
-				die()
+				if !persistent: die()
 
 func _on_homing_area_body_entered(body):
 	if body.is_in_group("player"):
@@ -135,7 +136,7 @@ func _on_area_2d_area_entered(thing):
 			if thing.is_in_group("planet"):
 				thing.damage(damage)
 				damaged = true
-				die()
+				if !persistent: die()
 			if thing.is_in_group("bullet"):
 				thing.die()
 	if !player_bullet:

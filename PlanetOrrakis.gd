@@ -12,8 +12,10 @@ extends StaticBody2D
 @onready var ufo = preload("res://ufo.tscn")
 @export var radiation_gap = 30
 @onready var stations = [$SpaceStation, $SpaceStation2, $SpaceStation3, $SpaceStation4]
+@export var sandstorm_damage = 30
+@export var sandstorm_particles: CPUParticles2D
 var rng = RandomNumberGenerator.new()
-
+var in_sandstorm= false
 var elapsed_time= 0
 var missiletimer = 1
 @export var radiation_rotation = 0
@@ -26,6 +28,9 @@ var radiation_active= false
 var radiation_speed = 1
 @onready var mlaunch = $Rotation/MissileLaunchPoint
 var angle = 0
+var storm_growing = false
+var storm_shrinking = false
+var stormbig = false
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	pass # Replace with function body.
@@ -36,6 +41,8 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	if in_sandstorm:
+		player.damage(sandstorm_damage)
 	radiation_timer -= delta
 	if radiation_active:
 		if radiation_timer <=0:
@@ -47,26 +54,43 @@ func _process(delta):
 	pass
 	attack_timer -= delta
 	if attack_timer <= 0:
-		var random = rng.randi_range(0,1)
+		var random = rng.randi_range(0,4)
 		#print("reroll:" +str(random))
 		if random == 0:
 			attack= "ufo"
 			attack_timer = 2
 		elif random == 1:
 			attack = "ring"
-			attack_timer = 5
+			attack_timer = 2
 		elif random == 2:
-			attack ="lazer"
+			attack ="ring_combo"
+			attack_timer = 5
+		elif random == 3:
+			attack = "ufo_combo"
+			attack_timer = 6
+		elif random == 4:
+			if !stormbig:
+				attack = "sandstorm"
+				attack_timer = 2
 
 	elapsed_time += delta
-	$Land.material.set_shader_parameter("time", elapsed_time *$Land.material.get_shader_parameter("time_speed")*10)
+	$Star.material.set_shader_parameter("time", elapsed_time *$Star.material.get_shader_parameter("time_speed")*10)
 	missiletimer -= delta
 	if missiletimer <= 0 and attack == "ufo":
 		ufo_attack()
 		missiletimer = 2
 	elif missiletimer <= 0 and attack == "ring":
 		ring_shot()
-		missiletimer = 4
+		missiletimer = 2
+	elif missiletimer <= 0 and attack == "ring_combo":
+		ring_combo()
+		missiletimer = 5
+	elif missiletimer <= 0 and attack == "ufo_combo":
+		ufo_combo()
+		missiletimer = 6
+	elif missiletimer <= 0 and attack == "sandstorm" and !stormbig:
+		sandstorm()
+		missiletimer = 2
 
 	$CanvasLayer/ProgressBar.value = health
 	var direction = player.global_position-CENTER
@@ -150,5 +174,41 @@ func ring_shot():
 	spawnedmissiles.global_position = CENTER
 	#spawnedmissiles.global_rotation = angle+PI/2 * offset
 	get_tree().get_root().add_child(spawnedmissiles)
+func ring_combo():
+	ring_shot()
+	await get_tree().create_timer(1.5).timeout
+	ring_shot()
+	await get_tree().create_timer(1.5).timeout
+	ring_shot()
+func ufo_combo():
+	for i in range(5):
+		ufo_attack()
+		await get_tree().create_timer(1).timeout
+func sandstorm():
+	pass
+	var spawnedmissiles = ringshot.instantiate()
+	spawnedmissiles.global_position = CENTER
+	#spawnedmissiles.global_rotation = angle+PI/2 * offset
+	get_tree().get_root().add_child(spawnedmissiles)
+	await get_tree().create_timer(0.2).timeout
+	spawnedmissiles = ringshot.instantiate()
+	spawnedmissiles.global_position = CENTER
+	spawnedmissiles.rotation = PI/16
+	#spawnedmissiles.global_rotation = angle+PI/2 * offset
+	get_tree().get_root().add_child(spawnedmissiles)
+	await get_tree().create_timer(0.2).timeout
+	spawnedmissiles = ringshot.instantiate()
+	spawnedmissiles.global_position = CENTER
+	spawnedmissiles.rotation = PI/8
+	#spawnedmissiles.global_rotation = angle+PI/2 * offset
+	get_tree().get_root().add_child(spawnedmissiles)
 
+func _on_area_2d_2_body_entered(body):
+	pass # Replace with function body.
+	if body.is_in_group("player"):
+		in_sandstorm = true
 
+func _on_area_2d_2_body_exited(body):
+	pass # Replace with function body.
+	if body.is_in_group("player"):
+		in_sandstorm = false

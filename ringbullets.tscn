@@ -8,16 +8,16 @@
 size = Vector2(1.52379, 1.07814)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_yj3ec"]
-radius = 15.0
+radius = 12.0
 
 [sub_resource type="Gradient" id="Gradient_exili"]
-colors = PackedColorArray(0.686115, 0.537867, 0.181147, 1, 0.963355, 0.934148, 0.586246, 1)
+colors = PackedColorArray(0.745098, 0.466667, 0.168627, 1, 0.909804, 0.756863, 0.439216, 1)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_u5yv0"]
-radius = 15.0
+radius = 12.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_nt3l3"]
-radius = 15.0
+radius = 12.0
 
 [node name="Node2D" type="Node2D"]
 position = Vector2(189, 125)
@@ -32,11 +32,12 @@ script = ExtResource("1_k5ttt")
 speed = 0.25
 icon = NodePath("Icon")
 particles = NodePath("CPUParticles2D")
-time = 5
+time = 10
 launch = true
 appear_time = 2.0
 player_bullet = false
 collision_disabled = true
+persistent = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet"]
 position = Vector2(0, -2.38419e-07)
@@ -68,7 +69,7 @@ shape = SubResource("CircleShape2D_yj3ec")
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="Bullet"]
 amount = 30
-lifetime = 0.13
+lifetime = 0.15
 emission_shape = 1
 emission_sphere_radius = 12.64
 spread = 180.0
@@ -93,11 +94,12 @@ script = ExtResource("1_k5ttt")
 speed = 0.25
 icon = NodePath("Icon")
 particles = NodePath("CPUParticles2D")
-time = 5
+time = 10
 launch = true
 appear_time = 2.0
 player_bullet = false
 collision_disabled = true
+persistent = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet2"]
 position = Vector2(-1.11759e-07, 5.96046e-08)
@@ -154,11 +156,12 @@ script = ExtResource("1_k5ttt")
 speed = 0.25
 icon = NodePath("Icon")
 particles = NodePath("CPUParticles2D")
-time = 5
+time = 10
 launch = true
 appear_time = 2.0
 player_bullet = false
 collision_disabled = true
+persistent = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet3"]
 position = Vector2(0, -2.38419e-07)
@@ -215,11 +218,12 @@ script = ExtResource("1_k5ttt")
 speed = 0.25
 icon = NodePath("Icon")
 particles = NodePath("CPUParticles2D")
-time = 5
+time = 10
 launch = true
 appear_time = 2.0
 player_bullet = false
 collision_disabled = true
+persistent = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet4"]
 modulate = Color(0, 0, 0, 1)
@@ -279,11 +283,12 @@ script = ExtResource("1_k5ttt")
 speed = 0.25
 icon = NodePath("Icon")
 particles = NodePath("CPUParticles2D")
-time = 5
+time = 10
 launch = true
 appear_time = 2.0
 player_bullet = false
 collision_disabled = true
+persistent = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet5"]
 modulate = Color(0, 0, 0, 1)
@@ -340,11 +345,12 @@ script = ExtResource("1_k5ttt")
 speed = 0.25
 icon = NodePath("Icon")
 particles = NodePath("CPUParticles2D")
-time = 5
+time = 10
 launch = true
 appear_time = 2.0
 player_bullet = false
 collision_disabled = true
+persistent = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet6"]
 position = Vector2(-1.11759e-07, 5.96046e-08)
@@ -400,11 +406,12 @@ script = ExtResource("1_k5ttt")
 speed = 0.25
 icon = NodePath("Icon")
 particles = NodePath("CPUParticles2D")
-time = 5
+time = 10
 launch = true
 appear_time = 2.0
 player_bullet = false
 collision_disabled = true
+persistent = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet7"]
 position = Vector2(-1.11759e-07, 5.96046e-08)
@@ -460,11 +467,12 @@ script = ExtResource("1_k5ttt")
 speed = 0.25
 icon = NodePath("Icon")
 particles = NodePath("CPUParticles2D")
-time = 5
+time = 10
 launch = true
 appear_time = 2.0
 player_bullet = false
 collision_disabled = true
+persistent = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet8"]
 position = Vector2(0, -2.38419e-07)

@@ -1,11 +1,11 @@
-[gd_scene load_steps=19 format=3 uid="uid://cgpodsqdo6xgk"]
+[gd_scene load_steps=20 format=3 uid="uid://cgpodsqdo6xgk"]
 
 [ext_resource type="Script" path="res://Camera2D.gd" id="1_k4nnh"]
 [ext_resource type="Script" path="res://PlanetOrrakis.gd" id="2_o2pld"]
 [ext_resource type="Texture2D" uid="uid://dchpmjm8unbjl" path="res://TestSquare.aseprite" id="3_62el8"]
 [ext_resource type="Script" path="res://TestPlanet.gd" id="4_yg2ln"]
 [ext_resource type="Texture2D" uid="uid://b0gkyfa6oxoca" path="res://icon.svg" id="5_i1u5w"]
-[ext_resource type="Script" path="res://WeakPoint.gd" id="6_45cww"]
+[ext_resource type="Script" path="res://ProgressBar2.gd" id="5_n32x8"]
 [ext_resource type="Shader" path="res://Sand.gdshader" id="7_b8hcd"]
 [ext_resource type="Script" path="res://PPLayer.gd" id="11_sib35"]
 [ext_resource type="PackedScene" uid="uid://d4k0epfwpj2p" path="res://Player.tscn" id="12_avw16"]
@@ -19,9 +19,6 @@ radius = 63.0317
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vdgqd"]
 radius = 64.0703
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_nkyp5"]
-size = Vector2(11, 20)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lv1o8"]
 shader = ExtResource("7_b8hcd")
@@ -40,6 +37,12 @@ shader_parameter/seed = 1.0
 shader_parameter/time = 0.0
 shader_parameter/should_dither = true
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_u2rct"]
+radius = 29.2215
+
+[sub_resource type="Gradient" id="Gradient_wsmo8"]
+colors = PackedColorArray(0.745098, 0.466667, 0.168627, 1, 0.909804, 0.756863, 0.439216, 1)
+
 [sub_resource type="ViewportTexture" id="ViewportTexture_kla0c"]
 viewport_path = NodePath("PPLayer/SubViewport")
 
@@ -51,12 +54,12 @@ position_smoothing_enabled = true
 script = ExtResource("1_k4nnh")
 Character = NodePath("../Player")
 
-[node name="Planet1" type="StaticBody2D" parent="." node_paths=PackedStringArray("player") groups=["planet"]]
+[node name="Planet1" type="StaticBody2D" parent="." node_paths=PackedStringArray("player", "sandstorm_particles") groups=["planet"]]
 position = Vector2(240, 135)
 collision_layer = 3
 script = ExtResource("2_o2pld")
-radius = 65
 player = NodePath("../Player")
+sandstorm_particles = NodePath("Area2D2/CPUParticles2D")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Planet1" groups=["planet"]]
 shape = SubResource("CircleShape2D_46cc1")
@@ -83,6 +86,16 @@ offset_right = 351.0
 offset_bottom = 247.0
 show_percentage = false
 
+[node name="ProgressBar2" type="ProgressBar" parent="Planet1/CanvasLayer" node_paths=PackedStringArray("player")]
+offset_left = 443.0
+offset_top = 193.0
+offset_right = 575.0
+offset_bottom = 206.0
+rotation = -1.57079
+show_percentage = false
+script = ExtResource("5_n32x8")
+player = NodePath("../../../Player")
+
 [node name="Rotation" type="Node2D" parent="Planet1"]
 scale = Vector2(1, 0.995188)
 
@@ -92,20 +105,6 @@ position = Vector2(1, -74)
 [node name="Icon" type="Sprite2D" parent="Planet1/Rotation/MissileLaunchPoint"]
 visible = false
 scale = Vector2(0.2, 0.2)
-texture = ExtResource("5_i1u5w")
-
-[node name="WeakPoint" type="StaticBody2D" parent="Planet1" node_paths=PackedStringArray("planet") groups=["planet"]]
-collision_layer = 3
-script = ExtResource("6_45cww")
-planet = NodePath("..")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Planet1/WeakPoint"]
-position = Vector2(-59.5, -1)
-shape = SubResource("RectangleShape2D_nkyp5")
-
-[node name="Icon" type="Sprite2D" parent="Planet1/WeakPoint"]
-position = Vector2(-59, -1)
-scale = Vector2(0.0895676, 0.160788)
 texture = ExtResource("5_i1u5w")
 
 [node name="Land" type="ColorRect" parent="Planet1"]
@@ -142,6 +141,33 @@ position = Vector2(0, -14.4167)
 scale = Vector2(1, 2.44167)
 points = PackedVector2Array(0, 0, 0, -100)
 
+[node name="Area2D2" type="Area2D" parent="Planet1"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Planet1/Area2D2"]
+position = Vector2(54, -31)
+shape = SubResource("CircleShape2D_u2rct")
+
+[node name="RemoteTransform2D2" type="RemoteTransform2D" parent="Planet1/Area2D2/CollisionShape2D"]
+position = Vector2(-0.160526, -1.03611)
+remote_path = NodePath("../../CPUParticles2D")
+update_rotation = false
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Planet1/Area2D2" groups=["pp"]]
+position = Vector2(53.8395, -32.0361)
+rotation = 0.0460465
+amount = 300
+lifetime = 4.0
+spread = 110.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 12.0
+initial_velocity_max = 15.0
+orbit_velocity_min = 0.1
+orbit_velocity_max = 0.15
+angle_min = -305.5
+scale_amount_min = 3.0
+scale_amount_max = 5.0
+color_ramp = SubResource("Gradient_wsmo8")
+
 [node name="PPLayer" type="CanvasLayer" parent="." node_paths=PackedStringArray("MainCam", "PPCam")]
 script = ExtResource("11_sib35")
 MainCam = NodePath("../Camera2D")
@@ -164,7 +190,7 @@ texture = SubResource("ViewportTexture_kla0c")
 [node name="Player" parent="." instance=ExtResource("12_avw16")]
 position = Vector2(96, 125)
 rotation = -0.000286555
-scale = Vector2(0.995749, 1.0295)
+scale = Vector2(1.00537, 1.02949)
 
 [node name="SpaceBackground" type="Sprite2D" parent="."]
 z_index = -3
@@ -185,3 +211,6 @@ texture = ExtResource("15_rfc5f")
 z_index = -1
 position = Vector2(235, 780)
 texture = ExtResource("16_jsgfk")
+
+[connection signal="body_entered" from="Planet1/Area2D2" to="Planet1" method="_on_area_2d_2_body_entered"]
+[connection signal="body_exited" from="Planet1/Area2D2" to="Planet1" method="_on_area_2d_2_body_exited"]
