@@ -74,7 +74,7 @@ func _process(delta):
 				attack_timer = 2
 
 	elapsed_time += delta
-	$Star.material.set_shader_parameter("time", elapsed_time *$Star.material.get_shader_parameter("time_speed")*10)
+	$Land.material.set_shader_parameter("time", elapsed_time *$Land.material.get_shader_parameter("time_speed")*10)
 	missiletimer -= delta
 	if missiletimer <= 0 and attack == "ufo":
 		ufo_attack()

@@ -87,6 +87,8 @@ func _physics_process(delta):
 	#print(str(radius))
 	if target_radius_true and radius < target_radius:
 		velocity += speed * -1* relposition
+	if !target_radius_true:
+		velocity -= speed*relposition/4
 	if launch and !launched:
 		velocity = Vector2(0,0)
 	move_and_slide()

@@ -9,7 +9,7 @@ func _ready():
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
+func _process(delta): 
 	pass
 	#if Character.position.x >= 240:
 		#position.y += delta * Character.radius*0.3*max(0.8, abs(position.y-135)/200)

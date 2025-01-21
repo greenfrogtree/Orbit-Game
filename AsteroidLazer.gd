@@ -31,6 +31,7 @@ func start():
 		particles.emitting = true
 		particles2.emitting = true
 	await blink(3)
+	enabled = true
 	print("blinking done")
 	if lazer != null:
 		lazer.visible = true

@@ -21,6 +21,7 @@ particles2 = NodePath("Node2D/RayCast2D/Lazer/CPUParticles2D2")
 position = Vector2(0, -252)
 
 [node name="RayCast2D" type="RayCast2D" parent="Node2D" node_paths=PackedStringArray("lazer", "particles", "particles2")]
+enabled = false
 target_position = Vector2(0, -153)
 collision_mask = 6
 script = ExtResource("2_cv117")

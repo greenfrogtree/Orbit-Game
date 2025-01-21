@@ -191,6 +191,7 @@ position = Vector2(0.150848, -0.07444)
 shape = SubResource("CircleShape2D_nt3l3")
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="Bullet3"]
+scale = Vector2(1, 1)
 amount = 30
 lifetime = 0.1
 emission_shape = 1
@@ -440,6 +441,7 @@ position = Vector2(0.150848, -0.07444)
 shape = SubResource("CircleShape2D_nt3l3")
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="Bullet7"]
+scale = Vector2(1, 1)
 amount = 30
 lifetime = 0.1
 emission_shape = 1
