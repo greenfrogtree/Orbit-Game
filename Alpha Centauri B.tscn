@@ -1,9 +1,7 @@
-[gd_scene load_steps=22 format=3 uid="uid://cv1jnh0c4p6dh"]
+[gd_scene load_steps=20 format=3 uid="uid://cv1jnh0c4p6dh"]
 
 [ext_resource type="Script" path="res://Camera2D.gd" id="1_w66lt"]
 [ext_resource type="Script" path="res://AlphaCentauri.gd" id="2_tlpip"]
-[ext_resource type="Texture2D" uid="uid://dchpmjm8unbjl" path="res://TestSquare.aseprite" id="3_gr3oi"]
-[ext_resource type="Script" path="res://TestPlanet.gd" id="4_mvsx6"]
 [ext_resource type="Script" path="res://ProgressBar2.gd" id="5_og7wo"]
 [ext_resource type="Texture2D" uid="uid://b0gkyfa6oxoca" path="res://icon.svg" id="6_27rm7"]
 [ext_resource type="Shader" path="res://StarBlobs.gdshader" id="7_404m7"]
@@ -90,13 +88,6 @@ shape = SubResource("CircleShape2D_46cc1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Planet1/Area2D"]
 shape = SubResource("CircleShape2D_vdgqd")
-
-[node name="TestPlanet" type="Sprite2D" parent="Planet1" groups=["pp"]]
-visible = false
-position = Vector2(1, -4)
-scale = Vector2(1.77096, 1.77096)
-texture = ExtResource("3_gr3oi")
-script = ExtResource("4_mvsx6")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Planet1"]
 layer = 3

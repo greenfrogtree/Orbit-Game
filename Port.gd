@@ -57,6 +57,8 @@ func _ready():
 		3:
 			$"SawArea/Saw Point".scale = Vector2(0.15,0.15)
 			$"SawArea/Saw Point".position = Vector2(0,-25)
+			if 	$"SawArea/Saw Point".scale.length() >0.1:
+					$"SawArea/Saw Point".scale = Vector2(0.2,0.2)
 			pass
 		4:
 			pass

@@ -1,0 +1,82 @@
+extends Node2D
+@onready var ports = [$SubViewport2/RichTextLabel, $SubViewport2/RichTextLabel2, $SubViewport2/RichTextLabel3, $SubViewport2/RichTextLabel4, $SubViewport2/RichTextLabel5]
+var selections = [0,0,0,0,0]
+var cur_port = 0
+var name_dict = ["[center]Empty", "[center]Laser", "[center]Shrapnel Gun", "[center]Giant Saw", "[center]Precision Striker", "[center]Missile", "[center]Blasters", "[center]Reconstructor", "[center]Lava Lamp", "[center]Shields"]
+var text_dict = ["Empty, not much else", "Laser: Low damage, high range, high accuracy", "Shrapnel Gun: Produces a large spread or bullets, good damage up close, weaker at range","Giant Saw: High damage close to target, none at range", "", "", "Blasters: Good damage anywhere, but overheat after a bit", "Reconstructor: Regenerates health slowly", "Lava Lamp: Boosts adjacent weapons", "Shields: Blocks hits"]
+#Empty: 0
+#Laser Cell: 1
+#Shrapnel Turret: 2
+#Giant Saw :3
+#Precision Striker: 4
+#Missile Launcher: 5
+#Super Blasters: 6
+#Reconstructor: 7
+#Lava Lamp: 8
+#Shields: 9
+#Time Machine: 10
+@export var storage = [0,2,2,0,0,0,0,0,0,2]
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	pass # Replace with function body.
+	selections = Global.ports
+	for i in range(5):
+		storage[selections[i]] -= 1
+	for i in range(5):
+		ports[i].text = name_dict[Global.ports[i]]
+	$RichTextLabel.text = text_dict[selections[0]]
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta):
+	pass
+	$SubViewport/Graphics.rotation += PI/4*delta
+	if Input.is_action_just_released("closer"):
+		ports[cur_port].selected = false
+		ports[cur_port].triangle()
+		cur_port += 1
+		if cur_port == 5:
+			cur_port = 0
+		ports[cur_port].selected = true
+		$RichTextLabel.text = text_dict[selections[cur_port]]
+		ports[cur_port].triangle()
+	if Input.is_action_just_released("further"):
+		ports[cur_port].triangle()
+		ports[cur_port].selected = false
+		cur_port -= 1
+		if cur_port == -1:
+			cur_port = 4
+		ports[cur_port].selected = true
+		ports[cur_port].triangle()
+		$RichTextLabel.text = text_dict[selections[cur_port]]
+	if Input.is_action_just_released("cw"):
+		storage[selections[cur_port]]+=1
+		selections[cur_port] +=1
+		if selections[cur_port] >= 10:
+			selections[cur_port] = 0
+		while storage[selections[cur_port]] <= 0:
+			selections[cur_port] +=1
+			if selections[cur_port] >= 10:
+				selections[cur_port] = 0
+		Global.ports[cur_port] = selections[cur_port]
+		#ports[cur_port].refresh()
+		storage[selections[cur_port]]-=1
+		ports[cur_port].text = name_dict[selections[cur_port]]
+		$RichTextLabel.text = text_dict[selections[cur_port]]
+		$SubViewport/Graphics.refresh()
+	if Input.is_action_just_released("ccw"):
+		storage[selections[cur_port]]+=1
+		selections[cur_port] -=1
+		if selections[cur_port] <= -1:
+			selections[cur_port] = 9
+		while storage[selections[cur_port]] <= 0:
+			selections[cur_port] -=1
+			if selections[cur_port] <= -1:
+				selections[cur_port] = 9
+		Global.ports[cur_port] = selections[cur_port]
+		storage[selections[cur_port]]-=1
+		ports[cur_port].text = name_dict[selections[cur_port]]
+		$RichTextLabel.text = text_dict[selections[cur_port]]
+		$SubViewport/Graphics.refresh()
+func global_refresh():
+	$SubViewport/Graphics.refresh()
+

@@ -1,0 +1,424 @@
+[gd_scene load_steps=18 format=3 uid="uid://cfllqeuani86y"]
+
+[ext_resource type="Script" path="res://Moon.gd" id="1_dt53m"]
+[ext_resource type="Script" path="res://SelectionScreen.gd" id="1_gy563"]
+[ext_resource type="Shader" path="res://Moon.gdshader" id="2_f3ssa"]
+[ext_resource type="Script" path="res://MoonSprite.gd" id="3_sll65"]
+[ext_resource type="Shader" path="res://Craters.gdshader" id="4_1uegd"]
+[ext_resource type="Texture2D" uid="uid://cqik85pgkq3l2" path="res://laser.png" id="5_702ta"]
+[ext_resource type="Texture2D" uid="uid://bvc6kxhr54hik" path="res://Spike.png" id="6_5hrx1"]
+[ext_resource type="Texture2D" uid="uid://bg86dtxae6bna" path="res://Slot.png" id="7_jeshi"]
+[ext_resource type="Texture2D" uid="uid://cklk3v63ieawy" path="res://Space Background (4).png" id="9_fgw6e"]
+[ext_resource type="FontFile" uid="uid://dfdd7k00xdt2f" path="res://ThaleahFat.ttf" id="10_bjbja"]
+[ext_resource type="Script" path="res://Selection.gd" id="11_q4jea"]
+[ext_resource type="Texture2D" uid="uid://52kpm3i17w31" path="res://Triangle.png" id="12_htwm5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hypui"]
+shader = ExtResource("2_f3ssa")
+shader_parameter/pixels = 49.555
+shader_parameter/rotation = 0.425
+shader_parameter/light_origin = Vector2(0.3, 0.3)
+shader_parameter/time_speed = 0.2
+shader_parameter/dither_size = 0.441
+shader_parameter/light_border_1 = 0.4
+shader_parameter/light_border_2 = 0.6
+shader_parameter/colors = PackedColorArray(0.639216, 0.654902, 0.760784, 1, 0.298039, 0.407843, 0.521569, 1, 0.227451, 0.247059, 0.32549, 1)
+shader_parameter/size = 3.0
+shader_parameter/OCTAVES = 7
+shader_parameter/seed = 2.443
+shader_parameter/time = 0.0
+shader_parameter/should_dither = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nrvyj"]
+shader = ExtResource("4_1uegd")
+shader_parameter/pixels = 100.0
+shader_parameter/rotation = 0.0
+shader_parameter/light_origin = Vector2(0.39, 0.39)
+shader_parameter/time_speed = null
+shader_parameter/light_border = 0.4
+shader_parameter/colors = PackedColorArray(0.298039, 0.407843, 0.521569, 1, 0.141176, 0.156863, 0.211765, 1)
+shader_parameter/size = 2.0
+shader_parameter/seed = 1.68
+shader_parameter/time = 0.0
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_quq71"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fa7w8"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_awslo"]
+viewport_path = NodePath("SubViewport2")
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_gy563")
+
+[node name="SubViewport" type="SubViewport" parent="."]
+transparent_bg = true
+canvas_item_default_texture_filter = 0
+size = Vector2i(256, 256)
+size_2d_override_stretch = true
+
+[node name="Graphics" type="Node2D" parent="SubViewport"]
+z_index = 1
+position = Vector2(128, 128)
+scale = Vector2(0.2, 0.2)
+script = ExtResource("1_dt53m")
+
+[node name="Moon" type="ColorRect" parent="SubViewport/Graphics"]
+material = SubResource("ShaderMaterial_hypui")
+custom_minimum_size = Vector2(258, 256)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -128.0
+offset_right = 128.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_sll65")
+
+[node name="Moon2" type="ColorRect" parent="SubViewport/Graphics"]
+material = SubResource("ShaderMaterial_nrvyj")
+custom_minimum_size = Vector2(258, 256)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -129.0
+offset_top = -128.0
+offset_right = 129.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_sll65")
+
+[node name="Lazer1" type="Sprite2D" parent="SubViewport/Graphics"]
+z_index = -1
+rotation = 0.837758
+scale = Vector2(3, 3)
+texture = ExtResource("5_702ta")
+
+[node name="Shrapnel1" type="Sprite2D" parent="SubViewport/Graphics"]
+visible = false
+modulate = Color(1, 0, 1, 1)
+z_index = -1
+scale = Vector2(4.6875, 4.6875)
+texture = ExtResource("6_5hrx1")
+
+[node name="Saw1" type="Sprite2D" parent="SubViewport/Graphics"]
+visible = false
+modulate = Color(1, 1, 0, 1)
+z_index = -1
+scale = Vector2(4.6875, 4.6875)
+texture = ExtResource("6_5hrx1")
+
+[node name="Precision1" type="Sprite2D" parent="SubViewport/Graphics"]
+visible = false
+modulate = Color(0, 0, 1, 1)
+z_index = -1
+scale = Vector2(4.6875, 4.6875)
+texture = ExtResource("6_5hrx1")
+
+[node name="Launcher1" type="Sprite2D" parent="SubViewport/Graphics"]
+visible = false
+z_index = -1
+scale = Vector2(4.6875, 4.6875)
+texture = ExtResource("6_5hrx1")
+
+[node name="Blaster1" type="Sprite2D" parent="SubViewport/Graphics"]
+visible = false
+z_index = -1
+
+[node name="Recon1" type="Sprite2D" parent="SubViewport/Graphics"]
+visible = false
+z_index = -1
+
+[node name="Lava1" type="Sprite2D" parent="SubViewport/Graphics"]
+visible = false
+z_index = -1
+
+[node name="Shield1" type="Sprite2D" parent="SubViewport/Graphics"]
+visible = false
+z_index = -1
+
+[node name="Time1" type="Sprite2D" parent="SubViewport/Graphics"]
+visible = false
+z_index = -1
+
+[node name="Lazer2" type="Sprite2D" parent="SubViewport/Graphics"]
+z_index = -1
+rotation = 1.25664
+scale = Vector2(3, 3)
+texture = ExtResource("5_702ta")
+
+[node name="Shrapnel2" type="Sprite2D" parent="SubViewport/Graphics"]
+visible = false
+z_index = -1
+
+[node name="Saw2" type="Sprite2D" parent="SubViewport/Graphics"]
+visible = false
+z_index = -1
+
+[node name="Precision2" type="Sprite2D" parent="SubViewport/Graphics"]
+visible = false
+z_index = -1
+
+[node name="Launcher2" type="Sprite2D" parent="SubViewport/Graphics"]
+visible = false
+z_index = -1
+
+[node name="Blaster2" type="Sprite2D" parent="SubViewport/Graphics"]
+visible = false
+z_index = -1
+
+[node name="Recon2" type="Sprite2D" parent="SubViewport/Graphics"]
+visible = false
+z_index = -1
+
+[node name="Shield2" type="Sprite2D" parent="SubViewport/Graphics"]
+visible = false
+z_index = -1
+
+[node name="Slot" type="Sprite2D" parent="SubViewport/Graphics"]
+z_index = -1
+scale = Vector2(0.46875, 1.5625)
+texture = ExtResource("7_jeshi")
+
+[node name="Slot2" type="Sprite2D" parent="SubViewport/Graphics"]
+z_index = -1
+rotation = 1.25664
+scale = Vector2(0.46875, 1.5625)
+texture = ExtResource("7_jeshi")
+
+[node name="Slot3" type="Sprite2D" parent="SubViewport/Graphics"]
+z_index = -1
+rotation = 2.51327
+scale = Vector2(0.46875, 1.5625)
+texture = ExtResource("7_jeshi")
+
+[node name="Slot4" type="Sprite2D" parent="SubViewport/Graphics"]
+z_index = -1
+rotation = -2.51328
+scale = Vector2(0.46875, 1.5625)
+texture = ExtResource("7_jeshi")
+
+[node name="Slot5" type="Sprite2D" parent="SubViewport/Graphics"]
+z_index = -1
+rotation = -1.25664
+scale = Vector2(0.46875, 1.5625)
+texture = ExtResource("7_jeshi")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_left = 242.0
+offset_top = -39.0
+offset_right = 722.0
+offset_bottom = 231.0
+texture = SubResource("ViewportTexture_quq71")
+stretch_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="SpaceBackground(4)" type="Sprite2D" parent="."]
+modulate = Color(0.192157, 0.192157, 0.192157, 1)
+z_index = -1
+position = Vector2(-43, 155)
+texture = ExtResource("9_fgw6e")
+
+[node name="SubViewport2" type="SubViewport" parent="."]
+transparent_bg = true
+canvas_item_default_texture_filter = 0
+size = Vector2i(256, 256)
+size_2d_override_stretch = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="SubViewport2"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -128.0
+offset_right = 64.0
+offset_bottom = -105.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+pivot_offset = Vector2(64, 0)
+theme_override_fonts/normal_font = ExtResource("10_bjbja")
+bbcode_enabled = true
+text = "[center]Shrapnel gun"
+script = ExtResource("11_q4jea")
+selected = true
+
+[node name="Triangle" type="Sprite2D" parent="SubViewport2/RichTextLabel"]
+position = Vector2(10, 7.5)
+scale = Vector2(0.07, 0.034)
+texture = ExtResource("12_htwm5")
+
+[node name="Triangle2" type="Sprite2D" parent="SubViewport2/RichTextLabel/Triangle"]
+position = Vector2(1500, 0)
+rotation = -3.14159
+texture = ExtResource("12_htwm5")
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="SubViewport2"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -98.0
+offset_right = 64.0
+offset_bottom = -75.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+pivot_offset = Vector2(64, 0)
+theme_override_fonts/normal_font = ExtResource("10_bjbja")
+bbcode_enabled = true
+text = "[center]Lazer"
+fit_content = true
+script = ExtResource("11_q4jea")
+
+[node name="Triangle" type="Sprite2D" parent="SubViewport2/RichTextLabel2"]
+visible = false
+position = Vector2(10, 7.5)
+scale = Vector2(0.07, 0.034)
+texture = ExtResource("12_htwm5")
+
+[node name="Triangle2" type="Sprite2D" parent="SubViewport2/RichTextLabel2/Triangle"]
+position = Vector2(1500, 0)
+rotation = -3.14159
+texture = ExtResource("12_htwm5")
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="SubViewport2"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -68.0
+offset_right = 64.0
+offset_bottom = -45.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+pivot_offset = Vector2(64, 0)
+theme_override_fonts/normal_font = ExtResource("10_bjbja")
+bbcode_enabled = true
+text = "[center]Shrapnel gun"
+fit_content = true
+script = ExtResource("11_q4jea")
+
+[node name="Triangle" type="Sprite2D" parent="SubViewport2/RichTextLabel3"]
+visible = false
+position = Vector2(10, 7.5)
+scale = Vector2(0.07, 0.034)
+texture = ExtResource("12_htwm5")
+
+[node name="Triangle2" type="Sprite2D" parent="SubViewport2/RichTextLabel3/Triangle"]
+position = Vector2(1500, 0)
+rotation = -3.14159
+texture = ExtResource("12_htwm5")
+
+[node name="RichTextLabel4" type="RichTextLabel" parent="SubViewport2"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -38.0
+offset_right = 64.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+pivot_offset = Vector2(64, 0)
+theme_override_fonts/normal_font = ExtResource("10_bjbja")
+bbcode_enabled = true
+text = "[center]Lazer"
+fit_content = true
+script = ExtResource("11_q4jea")
+
+[node name="Triangle" type="Sprite2D" parent="SubViewport2/RichTextLabel4"]
+visible = false
+position = Vector2(10, 7.5)
+scale = Vector2(0.07, 0.034)
+texture = ExtResource("12_htwm5")
+
+[node name="Triangle2" type="Sprite2D" parent="SubViewport2/RichTextLabel4/Triangle"]
+position = Vector2(1500, 0)
+rotation = -3.14159
+texture = ExtResource("12_htwm5")
+
+[node name="RichTextLabel5" type="RichTextLabel" parent="SubViewport2"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -8.0
+offset_right = 64.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+pivot_offset = Vector2(64, 0)
+theme_override_fonts/normal_font = ExtResource("10_bjbja")
+bbcode_enabled = true
+text = "[center]Lazer"
+fit_content = true
+script = ExtResource("11_q4jea")
+
+[node name="Triangle" type="Sprite2D" parent="SubViewport2/RichTextLabel5"]
+visible = false
+position = Vector2(10, 7.5)
+scale = Vector2(0.07, 0.034)
+texture = ExtResource("12_htwm5")
+
+[node name="Triangle2" type="Sprite2D" parent="SubViewport2/RichTextLabel5/Triangle"]
+position = Vector2(1500, 0)
+rotation = -3.14159
+texture = ExtResource("12_htwm5")
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_fa7w8")
+offset_left = 25.0
+offset_top = 99.0
+offset_right = 505.0
+offset_bottom = 369.0
+texture = SubResource("ViewportTexture_awslo")
+stretch_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 260.0
+offset_top = 165.0
+offset_right = 464.0
+offset_bottom = 258.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(64, 0)
+theme_override_fonts/normal_font = ExtResource("10_bjbja")
+theme_override_font_sizes/normal_font_size = 13
+bbcode_enabled = true
+text = "Shrapnel Gun: Shoots wide cone of bullets"
+script = ExtResource("11_q4jea")
+selected = true
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0

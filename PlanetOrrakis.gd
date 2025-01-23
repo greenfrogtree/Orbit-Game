@@ -13,6 +13,7 @@ extends StaticBody2D
 @export var radiation_gap = 30
 @onready var stations = [$SpaceStation, $SpaceStation2, $SpaceStation3, $SpaceStation4]
 @export var sandstorm_damage = 30
+@export var sand_bullet_damage = 30
 @export var sandstorm_particles: CPUParticles2D
 var rng = RandomNumberGenerator.new()
 var in_sandstorm= false
@@ -172,6 +173,7 @@ func spread_pattern():
 func ring_shot():
 	var spawnedmissiles = ringshot.instantiate()
 	spawnedmissiles.global_position = CENTER
+	spawnedmissiles.damage = sand_bullet_damage
 	#spawnedmissiles.global_rotation = angle+PI/2 * offset
 	get_tree().get_root().add_child(spawnedmissiles)
 func ring_combo():

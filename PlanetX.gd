@@ -10,6 +10,7 @@ extends StaticBody2D
 @onready var spreadshot = preload("res://AsteroidSpray.tscn")
 @export var radiation_gap = 30
 @export var radiation_damage = 30
+@export var bullet_damage = 30
 @onready var stations = [$SpaceStation, $SpaceStation2, $SpaceStation3, $SpaceStation4]
 var rng = RandomNumberGenerator.new()
 var elapsed_time= 0
@@ -134,6 +135,7 @@ func spread_shot(offset):
 	var spawnedmissiles = spreadshot.instantiate()
 	spawnedmissiles.global_position = mlaunch.global_position
 	spawnedmissiles.global_rotation = offset
+	spawnedmissiles.damage = bullet_damage
 	get_tree().get_root().add_child(spawnedmissiles)
 func spread_pattern():
 	var offset = player.rotation_direction *rng.randf_range(1,1.2)

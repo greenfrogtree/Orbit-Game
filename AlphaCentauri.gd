@@ -15,6 +15,8 @@ extends StaticBody2D
 @onready var ufo = preload("res://ufo.tscn")
 @export var radiation_gap = 30
 @export var radiation_damage = 30
+@export var fireball_damage = 60
+@export var bullet_damage = 30
 @onready var stations = [$SpaceStation, $SpaceStation2, $SpaceStation3, $SpaceStation4]
 @export var sandstorm_damage = 30
 @export var sandstorm_particles: CPUParticles2D
@@ -144,6 +146,7 @@ func orbiting_attack(speed,target_radius):
 	var spawnedmissiles = orbit.instantiate()
 	spawnedmissiles.global_position = mlaunch.global_position
 	spawnedmissiles.global_rotation = angle+PI/4 * offset
+	spawnedmissiles.damage = bullet_damage
 	spawnedmissiles.speed = speed
 	spawnedmissiles.target_radius = target_radius
 	get_tree().get_root().add_child(spawnedmissiles)
@@ -221,6 +224,7 @@ func flare_attack():
 			mlaunch.get_parent().rotation = original_angle+ offset
 			var spawnedmissiles = flare_bullet.instantiate()
 			spawnedmissiles.global_position = mlaunch.global_position
+			spawnedmissiles.damage = bullet_damage
 			spawnedmissiles.global_rotation = original_angle+ offset
 			get_tree().get_root().add_child(spawnedmissiles)
 			await get_tree().create_timer(0.2).timeout
@@ -257,6 +261,7 @@ func spiral_attack(speed):
 	spawnedmissiles.global_position = mlaunch.global_position
 	spawnedmissiles.global_rotation = angle+PI/2 * offset
 	spawnedmissiles.speed = speed
+	spawnedmissiles.damage = bullet_damage
 	get_tree().get_root().add_child(spawnedmissiles)
 func spiral_combo(num):
 	var rand = rng. randf_range(1.5,2)
@@ -273,6 +278,7 @@ func fireballshot():
 	var spawnedmissiles = fireball.instantiate()
 	spawnedmissiles.global_position = mlaunch.global_position
 	spawnedmissiles.global_rotation = angle+PI/2 * offset
+	spawnedmissiles.damage = fireball_damage
 	get_tree().get_root().add_child(spawnedmissiles)	
 	await get_tree().create_timer(1).timeout
 	spawnedmissiles.launched = true

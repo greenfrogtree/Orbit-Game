@@ -7,6 +7,9 @@ extends StaticBody2D
 @onready var homing = preload("res://homingbullet.tscn")
 @onready var spread = preload("res://spreadbullet.tscn")
 @onready var orbit = preload("res://orbitingbullet.tscn")
+@export var missile_damage = 30
+@export var homing_damage = 30
+@export var orbit_damage = 30
 var rng = RandomNumberGenerator.new()
 var elapsed_time= 0
 var missiletimer = 1
@@ -76,6 +79,7 @@ func missile_attack():
 	var spawnedmissiles = missiles.instantiate()
 	spawnedmissiles.global_position = mlaunch.global_position
 	spawnedmissiles.global_rotation = angle+PI/2 * offset
+	spawnedmissiles.damage = missile_damage
 	get_tree().get_root().add_child(spawnedmissiles)
 func homing_attack():
 	var offset = rng.randf_range(0.25,1.0)*player.rotation_direction
@@ -83,6 +87,7 @@ func homing_attack():
 	var spawnedmissiles = homing.instantiate()
 	spawnedmissiles.global_position = mlaunch.global_position
 	spawnedmissiles.global_rotation = angle+PI/2 * offset
+	spawnedmissiles.damage = homing_damage
 	get_tree().get_root().add_child(spawnedmissiles)
 func orbiting_attack(speed,target_radius):
 	var offset = player.rotation_direction
@@ -91,7 +96,8 @@ func orbiting_attack(speed,target_radius):
 	spawnedmissiles.global_position = mlaunch.global_position
 	spawnedmissiles.global_rotation = angle+PI/2 * offset
 	spawnedmissiles.speed = speed
-	spawnedmissiles.target_radius = target_radius
+	spawnedmissiles.target_radius = player.radius
+	spawnedmissiles.damage = orbit_damage
 	get_tree().get_root().add_child(spawnedmissiles)
 	#var thing = object.instantiate()
 	#thing.global_position = $BulletExitPoint.global_position
