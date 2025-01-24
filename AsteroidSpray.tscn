@@ -12,7 +12,7 @@ size = Vector2(4.12666, 3.68449)
 [node name="Node2D" type="Node2D"]
 scale = Vector2(2.9, 2.9)
 
-[node name="Bullet" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon")]
+[node name="Bullet" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon") groups=["enemybullet"]]
 position = Vector2(-15, 0)
 rotation = -0.785398
 collision_layer = 0
@@ -52,7 +52,7 @@ update_scale = false
 position = Vector2(0.150848, -0.07444)
 shape = SubResource("RectangleShape2D_orteu")
 
-[node name="Bullet2" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon")]
+[node name="Bullet2" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon") groups=["enemybullet"]]
 position = Vector2(15, 0)
 rotation = 0.785398
 collision_layer = 0
@@ -92,7 +92,7 @@ update_scale = false
 position = Vector2(0.150848, -0.07444)
 shape = SubResource("RectangleShape2D_orteu")
 
-[node name="Bullet3" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon")]
+[node name="Bullet3" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon") groups=["enemybullet"]]
 position = Vector2(-10, 0)
 rotation = -0.523599
 collision_layer = 0
@@ -132,7 +132,7 @@ update_scale = false
 position = Vector2(0.150848, -0.07444)
 shape = SubResource("RectangleShape2D_orteu")
 
-[node name="Bullet4" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon")]
+[node name="Bullet4" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon") groups=["enemybullet"]]
 position = Vector2(10, 0)
 rotation = 0.523599
 collision_layer = 0
@@ -175,7 +175,7 @@ update_scale = false
 position = Vector2(0.150848, -0.07444)
 shape = SubResource("RectangleShape2D_orteu")
 
-[node name="Bullet5" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon")]
+[node name="Bullet5" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon") groups=["enemybullet"]]
 position = Vector2(-5, 0)
 rotation = -0.261799
 collision_layer = 0
@@ -215,7 +215,7 @@ update_scale = false
 position = Vector2(0.150848, -0.07444)
 shape = SubResource("RectangleShape2D_orteu")
 
-[node name="Bullet6" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon")]
+[node name="Bullet6" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon") groups=["enemybullet"]]
 position = Vector2(5, 0)
 rotation = 0.261799
 collision_layer = 0
@@ -254,7 +254,7 @@ update_scale = false
 position = Vector2(0.150848, -0.07444)
 shape = SubResource("RectangleShape2D_orteu")
 
-[node name="Bullet7" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon")]
+[node name="Bullet7" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon") groups=["enemybullet"]]
 collision_layer = 0
 script = ExtResource("1_rnyba")
 speed = 0.075

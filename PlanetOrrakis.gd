@@ -42,6 +42,8 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	if health <= 0:
+		win()
 	if in_sandstorm:
 		player.damage(sandstorm_damage)
 	radiation_timer -= delta

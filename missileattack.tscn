@@ -47,7 +47,7 @@ remote_path = NodePath("../Icon")
 update_rotation = false
 update_scale = false
 
-[node name="Area2D" type="Area2D" parent="Bullet"]
+[node name="Area2D" type="Area2D" parent="Bullet" groups=["enemybullet"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet/Area2D"]
 position = Vector2(0.0917969, -4.76837e-07)
@@ -86,7 +86,7 @@ remote_path = NodePath("../icon")
 update_rotation = false
 update_scale = false
 
-[node name="Area2D" type="Area2D" parent="Bullet2"]
+[node name="Area2D" type="Area2D" parent="Bullet2" groups=["enemybullet"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet2/Area2D"]
 position = Vector2(0.0398979, 0)
@@ -125,7 +125,7 @@ remote_path = NodePath("../Icon")
 update_rotation = false
 update_scale = false
 
-[node name="Area2D" type="Area2D" parent="Bullet3"]
+[node name="Area2D" type="Area2D" parent="Bullet3" groups=["enemybullet"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet3/Area2D"]
 position = Vector2(0.0398979, 0)
@@ -164,7 +164,7 @@ remote_path = NodePath("../Icon")
 update_rotation = false
 update_scale = false
 
-[node name="Area2D" type="Area2D" parent="Bullet4"]
+[node name="Area2D" type="Area2D" parent="Bullet4" groups=["enemybullet"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet4/Area2D"]
 position = Vector2(0.0398979, 0)

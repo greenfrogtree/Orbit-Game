@@ -39,3 +39,7 @@ func refresh():
 					sprites1[ports[i]].rotation_degrees = i* 72
 					#print(str(sprites1[ports[i]].rotation))
 					
+
+
+func _on_area_2d_area_entered(area):
+	pass # Replace with function body.

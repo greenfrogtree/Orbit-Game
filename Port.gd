@@ -11,16 +11,20 @@ extends Node2D
 @export var saw_damage = 30
 @export var saw_tick = 0.1
 @export var saw_sprite: Sprite2D
+
 @export var regen_health = 2
 @export var regen_tick = 2
+@export var shield_recharge = 2
+@export var shield_icon: Sprite2D
+@export var shield_factor = 1
 var boosted = false
+var precision_bullet = preload("res://bullet.tscn")
 var regen_timer = regen_tick
 var spreadtimer = spreadtime
 var precisiontimer = precisiontime
 var missiletimer = missiletime
 var supertimer = supertime
 var spreadbullet = preload("res://spreadbullet.tscn")
-var precision_bullet = preload("res://bullet.tscn")
 var missile = preload("res://Missile.tscn")
 var superbullet = preload ("res://superbullet.tscn")
 var damage_tick = 0
@@ -178,8 +182,12 @@ func _process(delta):
 				
 		9:
 			pass
-			
-				
+			if shield_factor <= 1:
+				shield_factor += delta
+				if shield_factor >1:
+					shield_factor = 1
+			shield_icon.scale.x= 2.5*shield_factor
+			print(str(shield_factor))	
 				
 				
 func refresh():
@@ -212,8 +220,11 @@ func _on_saw_area_body_exited(body):
 
 func _on_area_2d_body_entered(body):
 	if value == 9:
-		if body.is_in_group("enemybullet"):
-			body.kill()
+		print("shield!")
+		if body.is_in_group("enemybullet")or body.get_parent().is_in_group("enemybullet"):
+			if !body.is_in_group("homing") and shield_factor >=1:
+				body.get_parent().die()
+				shield_factor = 0
 
 
 func _on_saw_area_area_entered(area):
@@ -229,3 +240,13 @@ func _on_saw_area_area_exited(area):
 		saw_area -=1
 		saw_list.erase(area)	
 	pass # Replace with function body.
+
+
+func _on_area_2d_area_entered(area):
+	pass # Replace with function body.
+	if value == 9:
+		print("shield!")
+		if area.is_in_group("enemybullet")or area.get_parent().is_in_group("enemybullet"):
+			if !area.is_in_group("homing") and shield_factor >=1:
+				area.get_parent().die()
+				shield_factor = 0

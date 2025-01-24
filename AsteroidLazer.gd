@@ -19,7 +19,8 @@ func _process(delta):
 		if damage_timer <= 0:
 			get_collider().damage(damage)
 			damage_timer = damagetick
-	
+	if is_colliding() and get_collider().is_in_group("shield") and get_collider().get_parent().value == 9:
+		end()
 	#if on:
 		#$CPUParticles2D.position = points[0]
 		#$CPUParticles2D2.position = points[1]
@@ -30,6 +31,7 @@ func start():
 	if lazer != null:
 		particles.emitting = true
 		particles2.emitting = true
+	on = true
 	await blink(3)
 	enabled = true
 	print("blinking done")
@@ -37,16 +39,22 @@ func start():
 		lazer.visible = true
 	#$CPUParticles2D.position = points[0]
 	#$CPUParticles2D2.position = points[1]
-	on = true
 	
 func end():
-	lazer.visible = false
-	particles.emitting = false
-	particles2.emitting = false
+	enabled = false
+	if lazer != null:
+		lazer.visible = false
+	if particles != null:
+		particles.emitting = false
+		particles2.emitting = false
 	on =false
 func blink(num):
 	for i in range(num):
+		if !on:
+			break
 		lazer.visible = true
 		await get_tree().create_timer(0.1).timeout
 		lazer.visible = false
 		await get_tree().create_timer(0.1).timeout
+
+		

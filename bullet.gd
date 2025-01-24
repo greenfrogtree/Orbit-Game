@@ -49,7 +49,8 @@ func _physics_process(delta):
 		speed = original_speed * max(1.5,direction.length()/75)
 		if direction.x <= 0:
 			target_rotation = atan(direction.y/direction.x)+PI/2 +PI
-			icon.rotation = target_rotation
+			if icon != null:
+				icon.rotation = target_rotation
 		else:
 			target_rotation= atan(direction.y/direction.x)+PI/2
 			icon.rotation = target_rotation

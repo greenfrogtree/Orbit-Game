@@ -35,6 +35,8 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	if health <= 0:
+		win()
 	radiation_timer -= delta
 	if radiation_active:
 		if radiation_timer <=0:

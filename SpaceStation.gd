@@ -104,6 +104,5 @@ func lazers():
 		i.start()
 func lazers_end():
 	for i in lazerlist:
-		i.enabled = false
 		i.end()
 

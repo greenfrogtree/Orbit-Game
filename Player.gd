@@ -42,10 +42,10 @@ var collision_type = 0
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	pass # Replace with function body.
-	position = CENTER - Vector2(radius,0)
+	position = CENTER - Vector2(radius+50,0) 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta):
-	print(str(changing_factor))
+	#print(str(changing_factor))
 	pass	
 	dash_cooldown -= delta
 	switch_cooldown -= delta
@@ -73,7 +73,7 @@ func _physics_process(delta):
 				changing_factor = 1
 				changing_direction = false	 
 	if Input.is_action_pressed("dash") and cur_dash <thrusters_limit and dash_cooldown <= 0 and abs(changing_factor) == 1:
-		print("dash")
+		#print("dash")
 		cur_dash += delta
 		dash_held += delta
 		if velocity_factor < max_dash:

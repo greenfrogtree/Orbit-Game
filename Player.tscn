@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://d4k0epfwpj2p"]
+[gd_scene load_steps=21 format=3 uid="uid://d4k0epfwpj2p"]
 
 [ext_resource type="Script" path="res://Player.gd" id="1_wtwne"]
 [ext_resource type="Script" path="res://Port.gd" id="2_sgt2u"]
@@ -11,6 +11,7 @@
 [ext_resource type="Script" path="res://MoonSprite.gd" id="6_bsvkp"]
 [ext_resource type="Script" path="res://Ports.gd" id="7_agh7f"]
 [ext_resource type="Script" path="res://Lazer.gd" id="8_b3p70"]
+[ext_resource type="Texture2D" uid="uid://bv7hacu7aanbq" path="res://shield.png" id="8_xqdb8"]
 [ext_resource type="Texture2D" uid="uid://b0gkyfa6oxoca" path="res://icon.svg" id="9_bq2qd"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qulei"]
@@ -55,7 +56,7 @@ radius = 15.0
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_yjh25"]
 a = Vector2(16, 10)
-b = Vector2(-10, 10)
+b = Vector2(-11, 10)
 
 [node name="Player" type="CharacterBody2D" groups=["player"]]
 position = Vector2(99, 147)
@@ -165,8 +166,9 @@ visible = false
 z_index = -1
 
 [node name="Shield1" type="Sprite2D" parent="SubViewport/Graphics"]
-visible = false
-z_index = -1
+scale = Vector2(2.5, 2.3)
+texture = ExtResource("8_xqdb8")
+offset = Vector2(0, -135)
 
 [node name="Time1" type="Sprite2D" parent="SubViewport/Graphics"]
 visible = false
@@ -202,8 +204,10 @@ visible = false
 z_index = -1
 
 [node name="Shield2" type="Sprite2D" parent="SubViewport/Graphics"]
-visible = false
 z_index = -1
+scale = Vector2(2.5, 2.3)
+texture = ExtResource("8_xqdb8")
+offset = Vector2(0, -135)
 
 [node name="Slot" type="Sprite2D" parent="SubViewport/Graphics"]
 z_index = -1
@@ -239,10 +243,13 @@ visible = false
 offset_right = 40.0
 offset_bottom = 23.0
 
-[node name="Ports" type="Node2D" parent="."]
+[node name="Ports" type="Node2D" parent="." node_paths=PackedStringArray("shield1", "shield2")]
 script = ExtResource("7_agh7f")
+shield1 = NodePath("../SubViewport/Graphics/Shield1")
+shield2 = NodePath("../SubViewport/Graphics/Shield2")
 
 [node name="Port0" type="Node2D" parent="Ports" node_paths=PackedStringArray("laser", "saw_sprite")]
+visible = false
 script = ExtResource("2_sgt2u")
 laser_damage = 5
 laser = NodePath("RayCast2D/Lazer")
@@ -332,7 +339,8 @@ texture = ExtResource("9_bq2qd")
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Ports/Port0/SawArea/Saw Point"]
 remote_path = NodePath("../SawSprite")
 
-[node name="Area2D" type="Area2D" parent="Ports/Port0"]
+[node name="Area2D" type="Area2D" parent="Ports/Port0" groups=["shield"]]
+collision_layer = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ports/Port0/Area2D"]
 position = Vector2(-2, -43)
@@ -429,7 +437,8 @@ texture = ExtResource("9_bq2qd")
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Ports/Port1/SawArea/Saw Point"]
 remote_path = NodePath("../SawSprite")
 
-[node name="Area2D" type="Area2D" parent="Ports/Port1"]
+[node name="Area2D" type="Area2D" parent="Ports/Port1" groups=["shield"]]
+collision_layer = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ports/Port1/Area2D"]
 position = Vector2(-2, -43)
@@ -527,7 +536,8 @@ texture = ExtResource("9_bq2qd")
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Ports/Port2/SawArea/Saw Point"]
 remote_path = NodePath("../SawSprite")
 
-[node name="Area2D" type="Area2D" parent="Ports/Port2"]
+[node name="Area2D" type="Area2D" parent="Ports/Port2" groups=["shield"]]
+collision_layer = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ports/Port2/Area2D"]
 position = Vector2(-2, -43)
@@ -625,7 +635,8 @@ texture = ExtResource("9_bq2qd")
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Ports/Port3/SawArea/Saw Point"]
 remote_path = NodePath("../SawSprite")
 
-[node name="Area2D" type="Area2D" parent="Ports/Port3"]
+[node name="Area2D" type="Area2D" parent="Ports/Port3" groups=["shield"]]
+collision_layer = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ports/Port3/Area2D"]
 position = Vector2(-2, -43)
@@ -724,7 +735,8 @@ texture = ExtResource("9_bq2qd")
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Ports/Port4/SawArea/Saw Point"]
 remote_path = NodePath("../SawSprite")
 
-[node name="Area2D" type="Area2D" parent="Ports/Port4"]
+[node name="Area2D" type="Area2D" parent="Ports/Port4" groups=["shield"]]
+collision_layer = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ports/Port4/Area2D"]
 position = Vector2(-2, -43)
@@ -734,24 +746,29 @@ shape = SubResource("SegmentShape2D_yjh25")
 [connection signal="area_exited" from="Ports/Port0/SawArea" to="Ports/Port0" method="_on_saw_area_area_exited"]
 [connection signal="body_entered" from="Ports/Port0/SawArea" to="Ports/Port0" method="_on_saw_area_body_entered"]
 [connection signal="body_exited" from="Ports/Port0/SawArea" to="Ports/Port0" method="_on_saw_area_body_exited"]
+[connection signal="area_entered" from="Ports/Port0/Area2D" to="Ports/Port0" method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Ports/Port0/Area2D" to="Ports/Port0" method="_on_area_2d_body_entered"]
 [connection signal="area_entered" from="Ports/Port1/SawArea" to="Ports/Port1" method="_on_saw_area_area_entered"]
 [connection signal="area_exited" from="Ports/Port1/SawArea" to="Ports/Port1" method="_on_saw_area_area_exited"]
 [connection signal="body_entered" from="Ports/Port1/SawArea" to="Ports/Port1" method="_on_saw_area_body_entered"]
 [connection signal="body_exited" from="Ports/Port1/SawArea" to="Ports/Port1" method="_on_saw_area_body_exited"]
+[connection signal="area_entered" from="Ports/Port1/Area2D" to="Ports/Port1" method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Ports/Port1/Area2D" to="Ports/Port1" method="_on_area_2d_body_entered"]
 [connection signal="area_entered" from="Ports/Port2/SawArea" to="Ports/Port2" method="_on_saw_area_area_entered"]
 [connection signal="area_exited" from="Ports/Port2/SawArea" to="Ports/Port2" method="_on_saw_area_area_exited"]
 [connection signal="body_entered" from="Ports/Port2/SawArea" to="Ports/Port2" method="_on_saw_area_body_entered"]
 [connection signal="body_exited" from="Ports/Port2/SawArea" to="Ports/Port2" method="_on_saw_area_body_exited"]
+[connection signal="area_entered" from="Ports/Port2/Area2D" to="Ports/Port2" method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Ports/Port2/Area2D" to="Ports/Port2" method="_on_area_2d_body_entered"]
 [connection signal="area_entered" from="Ports/Port3/SawArea" to="Ports/Port3" method="_on_saw_area_area_entered"]
 [connection signal="area_exited" from="Ports/Port3/SawArea" to="Ports/Port3" method="_on_saw_area_area_exited"]
 [connection signal="body_entered" from="Ports/Port3/SawArea" to="Ports/Port3" method="_on_saw_area_body_entered"]
 [connection signal="body_exited" from="Ports/Port3/SawArea" to="Ports/Port3" method="_on_saw_area_body_exited"]
+[connection signal="area_entered" from="Ports/Port3/Area2D" to="Ports/Port3" method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Ports/Port3/Area2D" to="Ports/Port3" method="_on_area_2d_body_entered"]
 [connection signal="area_entered" from="Ports/Port4/SawArea" to="Ports/Port4" method="_on_saw_area_area_entered"]
 [connection signal="area_exited" from="Ports/Port4/SawArea" to="Ports/Port4" method="_on_saw_area_area_exited"]
 [connection signal="body_entered" from="Ports/Port4/SawArea" to="Ports/Port4" method="_on_saw_area_body_entered"]
 [connection signal="body_exited" from="Ports/Port4/SawArea" to="Ports/Port4" method="_on_saw_area_body_exited"]
+[connection signal="area_entered" from="Ports/Port4/Area2D" to="Ports/Port4" method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Ports/Port4/Area2D" to="Ports/Port4" method="_on_area_2d_body_entered"]
