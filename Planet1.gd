@@ -30,6 +30,8 @@ func _ready():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	pass
+	if health <= 0:
+		win()
 	attack_timer -= delta
 	if attack_timer <= 0:
 		var random = rng.randi_range(0,2)
@@ -106,7 +108,10 @@ func orbiting_attack(speed,target_radius):
 	#.add_child(thing)
 	
 
-
+func win():
+	Global.round += 1
+	get_tree().change_scene_to_file("res://SelectionScreen.tscn")
+	
 func _on_button_button_down():
 	get_tree().change_scene_to_file("res://Planet_X.tscn")
 	pass # Replace with function body.

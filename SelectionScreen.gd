@@ -16,6 +16,7 @@ var text_dict = ["Empty, not much else", "Laser: Low damage, high range, high ac
 #Shields: 9
 #Time Machine: 10
 @export var storage = [0,2,2,0,0,0,0,0,0,2]
+var spaceheld = 0
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	pass # Replace with function body.
@@ -29,6 +30,12 @@ func _ready():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	pass
+	if Input.is_key_pressed(KEY_ENTER):
+		spaceheld += delta
+	else:
+		spaceheld = 0
+	if spaceheld >= 1:
+		get_tree().change_scene_to_file(Global.bosses[Global.round])
 	$SubViewport/Graphics.rotation += PI/4*delta
 	if Input.is_action_just_released("closer"):
 		ports[cur_port].selected = false

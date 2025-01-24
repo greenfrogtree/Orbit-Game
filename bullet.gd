@@ -54,12 +54,13 @@ func _physics_process(delta):
 			target_rotation= atan(direction.y/direction.x)+PI/2
 			icon.rotation = target_rotation
 	
-	if Input.is_key_pressed(KEY_0):
-		speed = 0.0
-	if Input.is_key_pressed(KEY_1):
-		speed = 1.0
+	#if Input.is_key_pressed(KEY_0):
+		#speed = 0.0
+	#if Input.is_key_pressed(KEY_1):
+		#speed = 1.0
 	if appear_stopwatch < appear_time:
-		icon.scale = original_scale*appear_stopwatch/appear_time
+		if icon != null:
+			icon.scale = original_scale*appear_stopwatch/appear_time
 		scale = Vector2(1,1)*appear_stopwatch/appear_time
 		appear_stopwatch += delta
 	if appear_time == 0 and !scaled:

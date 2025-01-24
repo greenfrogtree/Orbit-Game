@@ -173,7 +173,8 @@ func spread_pattern():
 func ring_shot():
 	var spawnedmissiles = ringshot.instantiate()
 	spawnedmissiles.global_position = CENTER
-	spawnedmissiles.damage = sand_bullet_damage
+	for i in spawnedmissiles.get_children():
+		i.damage = sand_bullet_damage
 	#spawnedmissiles.global_rotation = angle+PI/2 * offset
 	get_tree().get_root().add_child(spawnedmissiles)
 func ring_combo():
@@ -205,6 +206,9 @@ func sandstorm():
 	#spawnedmissiles.global_rotation = angle+PI/2 * offset
 	get_tree().get_root().add_child(spawnedmissiles)
 
+func win():
+	Global.round += 1
+	get_tree().change_scene_to_file("res://SelectionScreen.tscn")
 func _on_area_2d_2_body_entered(body):
 	pass # Replace with function body.
 	if body.is_in_group("player"):

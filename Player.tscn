@@ -259,7 +259,7 @@ remote_path = NodePath("../Lazer")
 [node name="Lazer" type="Line2D" parent="Ports/Port0/RayCast2D" groups=["pp"]]
 z_index = 1
 position = Vector2(0, -12)
-points = PackedVector2Array(0, -11, 0, -44)
+points = PackedVector2Array(0, -11, 0, -11)
 width = 4.0
 default_color = Color(0.411765, 1, 1, 1)
 script = ExtResource("8_b3p70")
@@ -357,7 +357,7 @@ remote_path = NodePath("../Lazer")
 [node name="Lazer" type="Line2D" parent="Ports/Port1/RayCast2D" groups=["pp"]]
 z_index = 1
 position = Vector2(-1.52588e-05, -12)
-points = PackedVector2Array(0, -11, 0, -44)
+points = PackedVector2Array(0, -11, 0, -11)
 width = 4.0
 default_color = Color(0.411765, 1, 1, 1)
 script = ExtResource("8_b3p70")
@@ -455,7 +455,7 @@ remote_path = NodePath("../Lazer")
 [node name="Lazer" type="Line2D" parent="Ports/Port2/RayCast2D" groups=["pp"]]
 z_index = 1
 position = Vector2(0, -12)
-points = PackedVector2Array(0, -11, 0, -44)
+points = PackedVector2Array(0, -11, 0, -11)
 width = 4.0
 default_color = Color(0.411765, 1, 1, 1)
 script = ExtResource("8_b3p70")
@@ -553,7 +553,7 @@ remote_path = NodePath("../Lazer")
 [node name="Lazer" type="Line2D" parent="Ports/Port3/RayCast2D" groups=["pp"]]
 z_index = 1
 position = Vector2(0, -12)
-points = PackedVector2Array(0, -11, 0, -44)
+points = PackedVector2Array(0, -11, 0, -11)
 width = 4.0
 default_color = Color(0.411765, 1, 1, 1)
 script = ExtResource("8_b3p70")
@@ -652,7 +652,7 @@ remote_path = NodePath("../Lazer")
 z_index = 1
 position = Vector2(7.62939e-06, -12)
 scale = Vector2(1, 1)
-points = PackedVector2Array(0, -11, 0, -44)
+points = PackedVector2Array(0, -11, 0, -11)
 width = 4.0
 default_color = Color(0.411765, 1, 1, 1)
 script = ExtResource("8_b3p70")

@@ -45,7 +45,8 @@ func _ready():
 	position = CENTER - Vector2(radius,0)
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta):
-	pass
+	print(str(changing_factor))
+	pass	
 	dash_cooldown -= delta
 	switch_cooldown -= delta
 	if Input.is_action_just_released("Switch") and switch_cooldown <= 0 and impact_timer <=0:
@@ -71,7 +72,8 @@ func _physics_process(delta):
 				print("alreadycw")
 				changing_factor = 1
 				changing_direction = false	 
-	if Input.is_action_pressed("dash") and cur_dash <thrusters_limit and dash_cooldown <= 0:
+	if Input.is_action_pressed("dash") and cur_dash <thrusters_limit and dash_cooldown <= 0 and abs(changing_factor) == 1:
+		print("dash")
 		cur_dash += delta
 		dash_held += delta
 		if velocity_factor < max_dash:

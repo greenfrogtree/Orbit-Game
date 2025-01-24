@@ -135,7 +135,8 @@ func spread_shot(offset):
 	var spawnedmissiles = spreadshot.instantiate()
 	spawnedmissiles.global_position = mlaunch.global_position
 	spawnedmissiles.global_rotation = offset
-	spawnedmissiles.damage = bullet_damage
+	for i in spawnedmissiles.get_children():
+		i.damage = bullet_damage
 	get_tree().get_root().add_child(spawnedmissiles)
 func spread_pattern():
 	var offset = player.rotation_direction *rng.randf_range(1,1.2)
@@ -152,5 +153,8 @@ func lazer_attack():
 	await get_tree().create_timer(5).timeout
 	for i in stations:
 		i.lazers_end()
+func win():
+	Global.round += 1
+	get_tree().change_scene_to_file("res://SelectionScreen.tscn")
 
 
