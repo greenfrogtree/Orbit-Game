@@ -16,11 +16,16 @@ var text_dict = ["Empty, not much else", "Laser: Low damage, high range, high ac
 #Shields: 9
 #Time Machine: 10
 @export var storage = [0,2,2,0,0,0,0,0,0,2]
+@export var testing = false
+var storage_dict = [[0,2,2,0,0,0,0,0,0,2], [0,2,2,2,0,0,0,2,0,2]]
 var spaceheld = 0
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	pass # Replace with function body.
 	selections = Global.ports
+	storage = storage_dict[Global.round-1]
+	if testing:
+		storage = [2,2,2,2,2,2,2,2,2,2]
 	for i in range(5):
 		storage[selections[i]] -= 1
 	for i in range(5):

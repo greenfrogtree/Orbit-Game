@@ -12,6 +12,7 @@ extends StaticBody2D
 @export var orbit_damage = 30
 var rng = RandomNumberGenerator.new()
 var elapsed_time= 0
+var stopped = false
 var missiletimer = 1
 var attack = "missiles"
 var attack_timer = 5
@@ -30,6 +31,8 @@ func _ready():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	pass
+	if stopped:
+		return
 	if health <= 0:
 		win()
 	attack_timer -= delta
@@ -109,6 +112,8 @@ func orbiting_attack(speed,target_radius):
 	
 
 func win():
+	stopped = true
+	await get_tree().create_timer(0.5).timeout
 	Global.round += 1
 	get_tree().change_scene_to_file("res://SelectionScreen.tscn")
 	

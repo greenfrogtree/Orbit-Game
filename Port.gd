@@ -11,11 +11,12 @@ extends Node2D
 @export var saw_damage = 30
 @export var saw_tick = 0.1
 @export var saw_sprite: Sprite2D
-
+@export var shrapnel_particles: CPUParticles2D
 @export var regen_health = 2
 @export var regen_tick = 2
 @export var shield_recharge = 2
 @export var shield_icon: Sprite2D
+@export var shrapnel_icon: Sprite2D
 @export var shield_factor = 1
 var boosted = false
 var precision_bullet = preload("res://bullet.tscn")
@@ -106,6 +107,7 @@ func _process(delta):
 				if spreadtimer <= 0:
 					#fire
 					spawn(spreadbullet)
+					shrapnel_icon.get_child(0).emitting = true
 					#print("spawn")
 					spreadtimer = spreadtime/lamp_boost
 					pass
@@ -118,7 +120,7 @@ func _process(delta):
 				
 				$"SawArea/Saw Point".scale = lerp($"SawArea/Saw Point".scale, Vector2(0.2,0.2), 0.5)
 				$"SawArea/Saw Point".position.y = lerpf($"SawArea/Saw Point".position.y, -28, 0.5)
-				$"SawArea/Saw Point".rotation += 15*delta
+				$"SawArea/Saw Point".rotation += 10*delta
 					
 				saw_timer -= delta
 				if saw_timer <= 0:

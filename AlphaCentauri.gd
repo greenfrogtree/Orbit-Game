@@ -24,6 +24,7 @@ var rng = RandomNumberGenerator.new()
 var in_sandstorm= false
 var elapsed_time= 0
 var missiletimer = 1
+var stopped = false
 @export var radiation_rotation = 0
 var attack = "missiles"
 var attack_timer = 1
@@ -47,6 +48,8 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	if stopped:
+		return
 	if $Radiation.is_colliding() and $Radiation.get_collider().is_in_group("player"):
 		$Radiation.get_collider().damage(radiation_damage)
 	if $Radiation2.is_colliding() and $Radiation2.get_collider().is_in_group("player"):

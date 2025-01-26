@@ -10,6 +10,11 @@ func _ready():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	pass
+	if $Saw1/Saw!=null:
+		$Saw1/Saw.rotation += delta *PI/4
+	
+	
+	
 func refresh():
 	ports = Global.ports
 	#print(str(ports))

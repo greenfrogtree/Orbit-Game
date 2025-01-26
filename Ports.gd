@@ -3,19 +3,35 @@ extends Node2D
 @onready var ports = [$Port0,$Port1,$Port2,$Port3, $Port4, $Port5]
 @export var shield1: Sprite2D
 @export var shield2: Sprite2D
+@export var shrapnel1: Sprite2D
+@export var shrapnel2: Sprite2D
+var shield_assigned = false
+var shrapnel_assigned = false
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	pass # Replace with function bo
 	if Global.ports.count(9) >= 2:
 		for i in range(5):
-			if Global.ports[i] == 9 and ports[i].shield_icon == null:
+			if Global.ports[i] == 9 and !shield_assigned:
 				ports[i].shield_icon = shield1
-			elif Global.ports[i] == 9 and ports[i].shield_icon != null:
+				shield_assigned = true
+			elif Global.ports[i] == 9 and shield_assigned:
 				ports[i].shield_icon = shield2
 	else:
 		for i in range(5):
 			if Global.ports[i] == 9 and ports[i].shield_icon == null:
 				ports[i].shield_icon = shield1	
+	if Global.ports.count(2) >= 2:
+		for i in range(5):
+			if Global.ports[i] == 2 and !shrapnel_assigned:
+				ports[i].shrapnel_icon = shrapnel1
+				shrapnel_assigned = true
+			elif Global.ports[i] == 2 and shrapnel_assigned:
+				ports[i].shrapnel_icon = shrapnel2
+	else:
+		for i in range(5):
+			if Global.ports[i] == 2 and ports[i].shrapnel_icon == null:
+				ports[i].shrapnel_icon = shrapnel1
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	pass

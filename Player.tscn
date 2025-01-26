@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://d4k0epfwpj2p"]
+[gd_scene load_steps=24 format=3 uid="uid://d4k0epfwpj2p"]
 
 [ext_resource type="Script" path="res://Player.gd" id="1_wtwne"]
 [ext_resource type="Script" path="res://Port.gd" id="2_sgt2u"]
@@ -10,9 +10,11 @@
 [ext_resource type="Texture2D" uid="uid://bg86dtxae6bna" path="res://Slot.png" id="5_mawqu"]
 [ext_resource type="Script" path="res://MoonSprite.gd" id="6_bsvkp"]
 [ext_resource type="Script" path="res://Ports.gd" id="7_agh7f"]
+[ext_resource type="Texture2D" uid="uid://c2iu5qwnvmgrw" path="res://Shrapnel.png" id="7_whvtr"]
+[ext_resource type="Texture2D" uid="uid://bkcf2qg7w4rh8" path="res://SawBase.png" id="8_06s0g"]
 [ext_resource type="Script" path="res://Lazer.gd" id="8_b3p70"]
 [ext_resource type="Texture2D" uid="uid://bv7hacu7aanbq" path="res://shield.png" id="8_xqdb8"]
-[ext_resource type="Texture2D" uid="uid://b0gkyfa6oxoca" path="res://icon.svg" id="9_bq2qd"]
+[ext_resource type="Texture2D" uid="uid://ta83a6k5hk54" path="res://Saw.png" id="15_srtes"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qulei"]
 radius = 8.06226
@@ -47,6 +49,9 @@ shader_parameter/colors = PackedColorArray(0.298039, 0.407843, 0.521569, 1, 0.14
 shader_parameter/size = 2.0
 shader_parameter/seed = 1.68
 shader_parameter/time = 0.0
+
+[sub_resource type="Gradient" id="Gradient_0ib2p"]
+colors = PackedColorArray(0.780392, 0.811765, 0.8, 1, 0.356788, 0.468029, 0.539971, 1)
 
 [sub_resource type="Gradient" id="Gradient_3rg3a"]
 colors = PackedColorArray(0.545459, 0.894976, 0.99567, 1, 1, 1, 1, 1)
@@ -128,17 +133,42 @@ texture = ExtResource("4_jhfox")
 
 [node name="Shrapnel1" type="Sprite2D" parent="SubViewport/Graphics"]
 visible = false
-modulate = Color(1, 0, 1, 1)
 z_index = -1
-scale = Vector2(4.6875, 4.6875)
-texture = ExtResource("4_fbiao")
+scale = Vector2(3, 3)
+texture = ExtResource("7_whvtr")
+offset = Vector2(0, 25)
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="SubViewport/Graphics/Shrapnel1"]
+z_index = 2
+position = Vector2(0, -100)
+scale = Vector2(10, 10)
+emitting = false
+amount = 10
+lifetime = 0.2
+one_shot = true
+direction = Vector2(0, -1)
+gravity = Vector2(0, 0)
+initial_velocity_min = 27.97
+initial_velocity_max = 56.74
+angle_min = -191.3
+angle_max = 161.1
+scale_amount_min = 3.0
+scale_amount_max = 5.0
+color_ramp = SubResource("Gradient_0ib2p")
 
 [node name="Saw1" type="Sprite2D" parent="SubViewport/Graphics"]
 visible = false
-modulate = Color(1, 1, 0, 1)
 z_index = -1
-scale = Vector2(4.6875, 4.6875)
-texture = ExtResource("4_fbiao")
+scale = Vector2(2, 2)
+texture = ExtResource("8_06s0g")
+offset = Vector2(0, -125)
+
+[node name="Saw2" type="Sprite2D" parent="SubViewport/Graphics"]
+visible = false
+z_index = -1
+scale = Vector2(2, 2)
+texture = ExtResource("8_06s0g")
+offset = Vector2(0, -125)
 
 [node name="Precision1" type="Sprite2D" parent="SubViewport/Graphics"]
 visible = false
@@ -166,6 +196,7 @@ visible = false
 z_index = -1
 
 [node name="Shield1" type="Sprite2D" parent="SubViewport/Graphics"]
+visible = false
 scale = Vector2(2.5, 2.3)
 texture = ExtResource("8_xqdb8")
 offset = Vector2(0, -135)
@@ -175,15 +206,12 @@ visible = false
 z_index = -1
 
 [node name="Lazer2" type="Sprite2D" parent="SubViewport/Graphics"]
+visible = false
 z_index = -1
 scale = Vector2(3, 3)
 texture = ExtResource("4_jhfox")
 
 [node name="Shrapnel2" type="Sprite2D" parent="SubViewport/Graphics"]
-visible = false
-z_index = -1
-
-[node name="Saw2" type="Sprite2D" parent="SubViewport/Graphics"]
 visible = false
 z_index = -1
 
@@ -243,13 +271,13 @@ visible = false
 offset_right = 40.0
 offset_bottom = 23.0
 
-[node name="Ports" type="Node2D" parent="." node_paths=PackedStringArray("shield1", "shield2")]
+[node name="Ports" type="Node2D" parent="." node_paths=PackedStringArray("shield1", "shield2", "shrapnel1")]
 script = ExtResource("7_agh7f")
 shield1 = NodePath("../SubViewport/Graphics/Shield1")
 shield2 = NodePath("../SubViewport/Graphics/Shield2")
+shrapnel1 = NodePath("../SubViewport/Graphics/Shrapnel1")
 
 [node name="Port0" type="Node2D" parent="Ports" node_paths=PackedStringArray("laser", "saw_sprite")]
-visible = false
 script = ExtResource("2_sgt2u")
 laser_damage = 5
 laser = NodePath("RayCast2D/Lazer")
@@ -328,13 +356,12 @@ position = Vector2(0, -28)
 shape = SubResource("CircleShape2D_vxgr3")
 
 [node name="Saw Point" type="Node2D" parent="Ports/Port0/SawArea"]
-visible = false
 position = Vector2(0, -28)
 scale = Vector2(1e-05, 1e-05)
 
 [node name="SawSprite" type="Sprite2D" parent="Ports/Port0/SawArea/Saw Point" groups=["pp"]]
 z_index = -1
-texture = ExtResource("9_bq2qd")
+texture = ExtResource("15_srtes")
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Ports/Port0/SawArea/Saw Point"]
 remote_path = NodePath("../SawSprite")
@@ -345,6 +372,19 @@ collision_layer = 3
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ports/Port0/Area2D"]
 position = Vector2(-2, -43)
 shape = SubResource("SegmentShape2D_yjh25")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Ports/Port0"]
+position = Vector2(0, -14)
+emitting = false
+amount = 10
+lifetime = 0.3
+one_shot = true
+direction = Vector2(0, -1)
+gravity = Vector2(0, 0)
+initial_velocity_min = 27.97
+initial_velocity_max = 56.74
+scale_amount_max = 2.8
+color_ramp = SubResource("Gradient_0ib2p")
 
 [node name="Port1" type="Node2D" parent="Ports" node_paths=PackedStringArray("laser", "saw_sprite")]
 rotation = 1.25664
@@ -430,12 +470,12 @@ shape = SubResource("CircleShape2D_vxgr3")
 position = Vector2(0, -28)
 scale = Vector2(1e-05, 1e-05)
 
-[node name="SawSprite" type="Sprite2D" parent="Ports/Port1/SawArea/Saw Point" groups=["pp"]]
-z_index = -1
-texture = ExtResource("9_bq2qd")
-
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Ports/Port1/SawArea/Saw Point"]
 remote_path = NodePath("../SawSprite")
+
+[node name="SawSprite" type="Sprite2D" parent="Ports/Port1/SawArea/Saw Point" groups=["pp"]]
+z_index = -1
+texture = ExtResource("15_srtes")
 
 [node name="Area2D" type="Area2D" parent="Ports/Port1" groups=["shield"]]
 collision_layer = 3
@@ -450,7 +490,7 @@ script = ExtResource("2_sgt2u")
 value = 1
 num = 2
 laser_damage = 5
-laser = NodePath("../Port3/RayCast2D/Lazer")
+laser = NodePath("RayCast2D/Lazer")
 saw_sprite = NodePath("../Port0/SawArea/Saw Point/SawSprite")
 
 [node name="RayCast2D" type="RayCast2D" parent="Ports/Port2"]
@@ -531,7 +571,7 @@ scale = Vector2(1e-05, 1e-05)
 
 [node name="SawSprite" type="Sprite2D" parent="Ports/Port2/SawArea/Saw Point" groups=["pp"]]
 z_index = -1
-texture = ExtResource("9_bq2qd")
+texture = ExtResource("15_srtes")
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Ports/Port2/SawArea/Saw Point"]
 remote_path = NodePath("../SawSprite")
@@ -549,7 +589,7 @@ script = ExtResource("2_sgt2u")
 value = 1
 num = 3
 laser_damage = 5
-laser = NodePath("../Port0/RayCast2D/Lazer")
+laser = NodePath("RayCast2D/Lazer")
 saw_sprite = NodePath("../Port0/SawArea/Saw Point/SawSprite")
 
 [node name="RayCast2D" type="RayCast2D" parent="Ports/Port3"]
@@ -630,7 +670,7 @@ scale = Vector2(1e-05, 1e-05)
 
 [node name="SawSprite" type="Sprite2D" parent="Ports/Port3/SawArea/Saw Point" groups=["pp"]]
 z_index = -1
-texture = ExtResource("9_bq2qd")
+texture = ExtResource("15_srtes")
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Ports/Port3/SawArea/Saw Point"]
 remote_path = NodePath("../SawSprite")
@@ -730,7 +770,7 @@ scale = Vector2(1e-05, 1e-05)
 
 [node name="SawSprite" type="Sprite2D" parent="Ports/Port4/SawArea/Saw Point" groups=["pp"]]
 z_index = -1
-texture = ExtResource("9_bq2qd")
+texture = ExtResource("15_srtes")
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Ports/Port4/SawArea/Saw Point"]
 remote_path = NodePath("../SawSprite")

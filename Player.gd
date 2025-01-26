@@ -43,6 +43,8 @@ var collision_type = 0
 func _ready():
 	pass # Replace with function body.
 	position = CENTER - Vector2(radius+50,0) 
+	if Global.round == 1:
+		position = CENTER - Vector2(radius,0)
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta):
 	#print(str(changing_factor))

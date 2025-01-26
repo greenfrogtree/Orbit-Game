@@ -25,6 +25,7 @@ var radiation_active= false
 var radiation_speed = 1
 @onready var mlaunch = $Rotation/MissileLaunchPoint
 var angle = 0
+var stopped = false
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	pass # Replace with function body.
@@ -35,6 +36,8 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	if stopped:
+		return
 	if health <= 0:
 		win()
 	radiation_timer -= delta
@@ -156,6 +159,8 @@ func lazer_attack():
 	for i in stations:
 		i.lazers_end()
 func win():
+	stopped = true
+	await get_tree().create_timer(0.5).timeout
 	Global.round += 1
 	get_tree().change_scene_to_file("res://SelectionScreen.tscn")
 

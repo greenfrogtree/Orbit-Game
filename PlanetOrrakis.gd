@@ -27,6 +27,7 @@ var orbit_speed = 1
 var radiation_timer = 0
 var radiation_active= false
 var radiation_speed = 1
+var stopped = false
 @onready var mlaunch = $Rotation/MissileLaunchPoint
 var angle = 0
 var storm_growing = false
@@ -35,13 +36,15 @@ var stormbig = false
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	pass # Replace with function body.
+	
 	$CanvasLayer/ProgressBar.max_value = health
 	$CanvasLayer/ProgressBar.value = health
 	
 	mlaunch.get_parent().global_position = CENTER
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	if stopped:
+		return
 	if health <= 0:
 		win()
 	if in_sandstorm:
@@ -209,6 +212,8 @@ func sandstorm():
 	get_tree().get_root().add_child(spawnedmissiles)
 
 func win():
+	stopped = true
+	await get_tree().create_timer(0.5).timeout
 	Global.round += 1
 	get_tree().change_scene_to_file("res://SelectionScreen.tscn")
 func _on_area_2d_2_body_entered(body):
