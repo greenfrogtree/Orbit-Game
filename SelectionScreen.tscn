@@ -457,7 +457,7 @@ theme_override_fonts/normal_font = ExtResource("10_bjbja")
 theme_override_font_sizes/normal_font_size = 13
 bbcode_enabled = true
 text = "Use WASD or arrow Keys to Change Weapons
-You can have up to 2 of each weapon
-Hold space to go to next boss"
+[ENTER] to go to next boss
+"
 script = ExtResource("11_q4jea")
 selected = true

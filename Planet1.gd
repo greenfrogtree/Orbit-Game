@@ -1,5 +1,5 @@
 extends StaticBody2D
-@export var health = 1000
+@export var health = 1200
 @export var radius = 75
 @export var player: CharacterBody2D
 @export var CENTER = Vector2(240,135)

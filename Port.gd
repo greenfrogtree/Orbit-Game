@@ -8,7 +8,7 @@ extends Node2D
 @export var missiletime = 0.5
 @export var supertime = 0.25
 @export var spreadtime = 2
-@export var saw_damage = 30
+@export var saw_damage = 5
 @export var saw_tick = 0.1
 @export var saw_sprite: Sprite2D
 @export var shrapnel_particles: CPUParticles2D
@@ -107,7 +107,8 @@ func _process(delta):
 				if spreadtimer <= 0:
 					#fire
 					spawn(spreadbullet)
-					shrapnel_icon.get_child(0).emitting = true
+					if shrapnel_icon.get_child(0)!= null:
+						shrapnel_icon.get_child(0).emitting = true
 					#print("spawn")
 					spreadtimer = spreadtime/lamp_boost
 					pass

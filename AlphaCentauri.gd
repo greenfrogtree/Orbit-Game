@@ -67,7 +67,7 @@ func _process(delta):
 	pass
 	attack_timer -= delta
 	if attack_timer <= 0:
-		var random = rng.randi_range(3,3)
+		var random = rng.randi_range(0,3)
 		#print("reroll:" +str(random))
 		if random == 0:
 			attack= "solarflare"

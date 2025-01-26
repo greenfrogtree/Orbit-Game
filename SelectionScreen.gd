@@ -35,12 +35,7 @@ func _ready():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	pass
-	if Input.is_key_pressed(KEY_ENTER
-	):
-		spaceheld += delta
-	else:
-		spaceheld = 0
-	if spaceheld >= 1:
+	if Input.is_key_pressed(KEY_ENTER):
 		get_tree().change_scene_to_file(Global.bosses[Global.round])
 	$SubViewport/Graphics.rotation += PI/4*delta
 	if Input.is_action_just_released("closer"):

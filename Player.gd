@@ -37,7 +37,7 @@ var collided = false
 var collision_normal = Vector2(0,0)
 var collision_timer = 0
 var collision_type = 0
-@export var health = 1000
+@export var health = 250
 
 # Called when the node enters the scene tree for the first time.
 func _ready():

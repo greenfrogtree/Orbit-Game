@@ -19,6 +19,7 @@ position = Vector2(-5, 0)
 rotation = -0.523599
 collision_layer = 0
 script = ExtResource("1_7or5g")
+damage = 10.0
 icon = NodePath("Icon")
 collision_disabled = true
 
@@ -54,6 +55,7 @@ position = Vector2(5, 0)
 rotation = 0.523599
 collision_layer = 0
 script = ExtResource("1_7or5g")
+damage = 10.0
 icon = NodePath("Icon")
 collision_disabled = true
 
@@ -89,6 +91,7 @@ position = Vector2(-3.333, 0)
 rotation = -0.349066
 collision_layer = 0
 script = ExtResource("1_7or5g")
+damage = 10.0
 icon = NodePath("Icon")
 collision_disabled = true
 
@@ -124,6 +127,7 @@ position = Vector2(3.333, 0)
 rotation = 0.349066
 collision_layer = 0
 script = ExtResource("1_7or5g")
+damage = 10.0
 icon = NodePath("Icon")
 collision_disabled = true
 
@@ -161,6 +165,7 @@ position = Vector2(-1.666, 0)
 rotation = -0.174533
 collision_layer = 0
 script = ExtResource("1_7or5g")
+damage = 10.0
 icon = NodePath("Icon")
 collision_disabled = true
 
@@ -196,6 +201,7 @@ position = Vector2(1.60789, -2.02067e-08)
 rotation = 0.174533
 collision_layer = 0
 script = ExtResource("1_7or5g")
+damage = 10.0
 icon = NodePath("Icon")
 collision_disabled = true
 
@@ -229,6 +235,7 @@ texture = ExtResource("3_a0uey")
 visible = false
 collision_layer = 0
 script = ExtResource("1_7or5g")
+damage = 10.0
 icon = NodePath("Icon")
 collision_disabled = true
 
