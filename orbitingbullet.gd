@@ -83,12 +83,12 @@ func _physics_process(delta):
 	radius = relposition.length()
 	tangent.y = -relposition.x
 	tangent.x= relposition.y 
-	velocity = tangent * (speed*100/radius)
+	velocity = r_direction*tangent * (speed*100/radius)
 	#print(str(radius))
 	if target_radius_true and radius < target_radius:
 		velocity += speed * -1* relposition
 	if !target_radius_true:
-		velocity -= speed*relposition/4
+		velocity -= speed*relposition/10
 	if launch and !launched:
 		velocity = Vector2(0,0)
 	move_and_slide()

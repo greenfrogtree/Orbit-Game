@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://cfllqeuani86y"]
+[gd_scene load_steps=26 format=3 uid="uid://cfllqeuani86y"]
 
 [ext_resource type="Script" path="res://Moon.gd" id="1_dt53m"]
 [ext_resource type="Script" path="res://SelectionScreen.gd" id="1_gy563"]
@@ -14,8 +14,11 @@
 [ext_resource type="Texture2D" uid="uid://bv7hacu7aanbq" path="res://shield.png" id="9_tiio0"]
 [ext_resource type="FontFile" uid="uid://dfdd7k00xdt2f" path="res://ThaleahFat.ttf" id="10_bjbja"]
 [ext_resource type="Texture2D" uid="uid://c2iu5qwnvmgrw" path="res://Shrapnel.png" id="10_s1v5f"]
+[ext_resource type="Texture2D" uid="uid://cd6powhenvbc3" path="res://Blasters.png" id="11_ji5q1"]
 [ext_resource type="Script" path="res://Selection.gd" id="11_q4jea"]
 [ext_resource type="Texture2D" uid="uid://52kpm3i17w31" path="res://Triangle.png" id="12_htwm5"]
+[ext_resource type="Texture2D" uid="uid://dfxhpke5v0lxe" path="res://Recon.png" id="12_nflwd"]
+[ext_resource type="Texture2D" uid="uid://cmak8nk7d1eny" path="res://Lava Lamp.png" id="12_x6wx3"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hypui"]
 shader = ExtResource("2_f3ssa")
@@ -44,6 +47,10 @@ shader_parameter/colors = PackedColorArray(0.298039, 0.407843, 0.521569, 1, 0.14
 shader_parameter/size = 2.0
 shader_parameter/seed = 1.68
 shader_parameter/time = 0.0
+
+[sub_resource type="Gradient" id="Gradient_qur3y"]
+offsets = PackedFloat32Array(0.657382, 1)
+colors = PackedColorArray(0.647059, 0.188235, 0.188235, 1, 0.854902, 0.52549, 0.243137, 1)
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_quq71"]
 viewport_path = NodePath("SubViewport")
@@ -102,18 +109,21 @@ grow_vertical = 2
 script = ExtResource("3_sll65")
 
 [node name="Lazer1" type="Sprite2D" parent="SubViewport/Graphics"]
+visible = false
 z_index = -1
 rotation = 0.837758
 scale = Vector2(3, 3)
 texture = ExtResource("5_702ta")
 
 [node name="Shrapnel1" type="Sprite2D" parent="SubViewport/Graphics"]
+visible = false
 z_index = -1
 scale = Vector2(3, 3)
 texture = ExtResource("10_s1v5f")
 offset = Vector2(0, 25)
 
 [node name="Saw1" type="Sprite2D" parent="SubViewport/Graphics"]
+visible = false
 z_index = -1
 scale = Vector2(2, 2)
 texture = ExtResource("8_xb06u")
@@ -124,6 +134,7 @@ position = Vector2(0, -195)
 texture = ExtResource("9_igjlg")
 
 [node name="Saw2" type="Sprite2D" parent="SubViewport/Graphics"]
+visible = false
 z_index = -1
 scale = Vector2(2, 2)
 texture = ExtResource("8_xb06u")
@@ -149,20 +160,21 @@ texture = ExtResource("6_5hrx1")
 [node name="Blaster1" type="Sprite2D" parent="SubViewport/Graphics"]
 visible = false
 z_index = -1
+texture = ExtResource("11_ji5q1")
+offset = Vector2(0, -140)
 
 [node name="Recon1" type="Sprite2D" parent="SubViewport/Graphics"]
-visible = false
 z_index = -1
-
-[node name="Lava1" type="Sprite2D" parent="SubViewport/Graphics"]
-visible = false
-z_index = -1
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("12_nflwd")
+offset = Vector2(0, -140)
 
 [node name="Time1" type="Sprite2D" parent="SubViewport/Graphics"]
 visible = false
 z_index = -1
 
 [node name="Lazer2" type="Sprite2D" parent="SubViewport/Graphics"]
+visible = false
 z_index = -1
 rotation = 1.25664
 scale = Vector2(3, 3)
@@ -189,16 +201,69 @@ visible = false
 z_index = -1
 
 [node name="Shield1" type="Sprite2D" parent="SubViewport/Graphics"]
+visible = false
 z_index = -1
 scale = Vector2(2.5, 2.3)
 texture = ExtResource("9_tiio0")
 offset = Vector2(0, -130)
 
 [node name="Shield2" type="Sprite2D" parent="SubViewport/Graphics"]
+visible = false
 z_index = -1
 scale = Vector2(2.5, 2.3)
 texture = ExtResource("9_tiio0")
 offset = Vector2(0, -130)
+
+[node name="Lava1" type="Sprite2D" parent="SubViewport/Graphics"]
+visible = false
+z_index = -1
+texture = ExtResource("12_x6wx3")
+offset = Vector2(0, -300)
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="SubViewport/Graphics/Lava1"]
+position = Vector2(0, -200)
+amount = 20
+lifetime = 0.5
+explosiveness = 0.3
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 100.0
+angle_max = 180.0
+scale_amount_min = 3.0
+scale_amount_max = 5.0
+color_ramp = SubResource("Gradient_qur3y")
+
+[node name="Node2D" type="Node2D" parent="SubViewport/Graphics/Lava1"]
+rotation = 1.25664
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="SubViewport/Graphics/Lava1/Node2D"]
+position = Vector2(0, -200)
+amount = 20
+lifetime = 0.5
+explosiveness = 0.3
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 100.0
+angle_max = 180.0
+scale_amount_min = 3.0
+scale_amount_max = 5.0
+color_ramp = SubResource("Gradient_qur3y")
+
+[node name="Node2D2" type="Node2D" parent="SubViewport/Graphics/Lava1"]
+rotation = -1.25664
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="SubViewport/Graphics/Lava1/Node2D2"]
+position = Vector2(0, -200)
+amount = 20
+lifetime = 0.5
+explosiveness = 0.3
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 100.0
+angle_max = 180.0
+scale_amount_min = 3.0
+scale_amount_max = 5.0
+color_ramp = SubResource("Gradient_qur3y")
 
 [node name="Slot" type="Sprite2D" parent="SubViewport/Graphics"]
 z_index = -1
@@ -271,12 +336,12 @@ script = ExtResource("11_q4jea")
 selected = true
 
 [node name="Triangle" type="Sprite2D" parent="SubViewport2/RichTextLabel"]
-position = Vector2(10, 7.5)
+position = Vector2(7, 7.5)
 scale = Vector2(0.07, 0.034)
 texture = ExtResource("12_htwm5")
 
 [node name="Triangle2" type="Sprite2D" parent="SubViewport2/RichTextLabel/Triangle"]
-position = Vector2(1500, 0)
+position = Vector2(1600, 0)
 rotation = -3.14159
 texture = ExtResource("12_htwm5")
 
@@ -302,12 +367,12 @@ script = ExtResource("11_q4jea")
 
 [node name="Triangle" type="Sprite2D" parent="SubViewport2/RichTextLabel2"]
 visible = false
-position = Vector2(10, 7.5)
+position = Vector2(7, 7.5)
 scale = Vector2(0.07, 0.034)
 texture = ExtResource("12_htwm5")
 
 [node name="Triangle2" type="Sprite2D" parent="SubViewport2/RichTextLabel2/Triangle"]
-position = Vector2(1500, 0)
+position = Vector2(1600, 0)
 rotation = -3.14159
 texture = ExtResource("12_htwm5")
 
@@ -333,12 +398,12 @@ script = ExtResource("11_q4jea")
 
 [node name="Triangle" type="Sprite2D" parent="SubViewport2/RichTextLabel3"]
 visible = false
-position = Vector2(10, 7.5)
+position = Vector2(7, 7.5)
 scale = Vector2(0.07, 0.034)
 texture = ExtResource("12_htwm5")
 
 [node name="Triangle2" type="Sprite2D" parent="SubViewport2/RichTextLabel3/Triangle"]
-position = Vector2(1500, 0)
+position = Vector2(1600, 0)
 rotation = -3.14159
 texture = ExtResource("12_htwm5")
 
@@ -364,12 +429,12 @@ script = ExtResource("11_q4jea")
 
 [node name="Triangle" type="Sprite2D" parent="SubViewport2/RichTextLabel4"]
 visible = false
-position = Vector2(10, 7.5)
+position = Vector2(7, 7.5)
 scale = Vector2(0.07, 0.034)
 texture = ExtResource("12_htwm5")
 
 [node name="Triangle2" type="Sprite2D" parent="SubViewport2/RichTextLabel4/Triangle"]
-position = Vector2(1500, 0)
+position = Vector2(1600, 0)
 rotation = -3.14159
 texture = ExtResource("12_htwm5")
 
@@ -395,21 +460,21 @@ script = ExtResource("11_q4jea")
 
 [node name="Triangle" type="Sprite2D" parent="SubViewport2/RichTextLabel5"]
 visible = false
-position = Vector2(10, 7.5)
+position = Vector2(7, 7.5)
 scale = Vector2(0.07, 0.034)
 texture = ExtResource("12_htwm5")
 
 [node name="Triangle2" type="Sprite2D" parent="SubViewport2/RichTextLabel5/Triangle"]
-position = Vector2(1500, 0)
+position = Vector2(1600, 0)
 rotation = -3.14159
 texture = ExtResource("12_htwm5")
 
 [node name="TextureRect2" type="TextureRect" parent="."]
 material = SubResource("ShaderMaterial_fa7w8")
-offset_left = 25.0
-offset_top = 99.0
-offset_right = 505.0
-offset_bottom = 369.0
+offset_left = 14.0
+offset_top = 111.0
+offset_right = 494.0
+offset_bottom = 381.0
 texture = SubResource("ViewportTexture_awslo")
 stretch_mode = 2
 metadata/_edit_use_anchors_ = true
@@ -420,9 +485,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 260.0
+offset_left = 276.0
 offset_top = 165.0
-offset_right = 464.0
+offset_right = 480.0
 offset_bottom = 258.0
 grow_horizontal = 2
 grow_vertical = 2

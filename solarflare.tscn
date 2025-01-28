@@ -1,8 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://c6og0iwrnbvol"]
+[gd_scene load_steps=7 format=3 uid="uid://c6og0iwrnbvol"]
 
 [ext_resource type="Script" path="res://missileattack.gd" id="1_8u12e"]
 [ext_resource type="Script" path="res://bullet.gd" id="2_s0fi7"]
-[ext_resource type="Texture2D" uid="uid://b0gkyfa6oxoca" path="res://icon.svg" id="3_5lain"]
+[ext_resource type="Texture2D" uid="uid://buhl7aajipgdr" path="res://Bullet5.png" id="3_1tame"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lpp8o"]
 size = Vector2(1.52379, 3.5756)
@@ -10,10 +10,13 @@ size = Vector2(1.52379, 3.5756)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dadef"]
 size = Vector2(17.6671, 20)
 
+[sub_resource type="Gradient" id="Gradient_eo2c5"]
+colors = PackedColorArray(0.811765, 0.341176, 0.235294, 1, 0.854902, 0.52549, 0.243137, 1)
+
 [node name="missileattack" type="Node2D"]
 script = ExtResource("1_8u12e")
 
-[node name="Bullet" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon") groups=["enemybullet"]]
+[node name="Bullet" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon", "particles") groups=["enemybullet"]]
 position = Vector2(-9, 1)
 rotation = -0.261799
 scale = Vector2(1.032, 1)
@@ -22,6 +25,7 @@ speed = 0.3
 original_speed = 0.5
 damage = 50.0
 icon = NodePath("Icon")
+particles = NodePath("CPUParticles2D")
 time = 6
 launch = true
 appear_time = 0.5
@@ -35,8 +39,8 @@ disabled = true
 
 [node name="Icon" type="Sprite2D" parent="Bullet"]
 rotation = -3.14159
-scale = Vector2(0.032, -0.164)
-texture = ExtResource("3_5lain")
+scale = Vector2(0.4, -0.4)
+texture = ExtResource("3_1tame")
 
 [node name="Line2D" type="Line2D" parent="Bullet"]
 visible = false
@@ -54,7 +58,21 @@ update_scale = false
 position = Vector2(0.0917969, -4.76837e-07)
 shape = SubResource("RectangleShape2D_dadef")
 
-[node name="Bullet2" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon") groups=["enemybullet"]]
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Bullet" groups=["pp"]]
+amount = 5
+lifetime = 0.1
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 10.0
+scale_amount_max = 3.0
+color_ramp = SubResource("Gradient_eo2c5")
+
+[node name="RemoteTransform2D2" type="RemoteTransform2D" parent="Bullet"]
+remote_path = NodePath("../CPUParticles2D")
+update_rotation = false
+update_scale = false
+
+[node name="Bullet2" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon", "particles") groups=["enemybullet"]]
 position = Vector2(-3, 0)
 rotation = -0.0872665
 script = ExtResource("2_s0fi7")
@@ -62,6 +80,7 @@ speed = 0.3
 original_speed = 0.5
 damage = 50.0
 icon = NodePath("icon")
+particles = NodePath("CPUParticles2D")
 time = 6
 launch = true
 appear_time = 0.5
@@ -75,8 +94,8 @@ shape = SubResource("RectangleShape2D_lpp8o")
 
 [node name="icon" type="Sprite2D" parent="Bullet2"]
 rotation = -3.14159
-scale = Vector2(0.0321639, -0.164255)
-texture = ExtResource("3_5lain")
+scale = Vector2(0.4, -0.4)
+texture = ExtResource("3_1tame")
 
 [node name="Line2D" type="Line2D" parent="Bullet2"]
 visible = false
@@ -94,7 +113,21 @@ update_scale = false
 position = Vector2(0.0398979, 0)
 shape = SubResource("RectangleShape2D_dadef")
 
-[node name="Bullet3" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon") groups=["enemybullet"]]
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Bullet2" groups=["pp"]]
+amount = 5
+lifetime = 0.1
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 10.0
+scale_amount_max = 3.0
+color_ramp = SubResource("Gradient_eo2c5")
+
+[node name="RemoteTransform2D2" type="RemoteTransform2D" parent="Bullet2"]
+remote_path = NodePath("../CPUParticles2D")
+update_rotation = false
+update_scale = false
+
+[node name="Bullet3" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon", "particles") groups=["enemybullet"]]
 position = Vector2(3, 0)
 rotation = 0.0872665
 script = ExtResource("2_s0fi7")
@@ -102,6 +135,7 @@ speed = 0.3
 original_speed = 0.5
 damage = 50.0
 icon = NodePath("Icon")
+particles = NodePath("CPUParticles2D")
 time = 6
 launch = true
 appear_time = 0.5
@@ -115,8 +149,8 @@ shape = SubResource("RectangleShape2D_lpp8o")
 
 [node name="Icon" type="Sprite2D" parent="Bullet3"]
 rotation = -3.14159
-scale = Vector2(0.0321639, -0.164255)
-texture = ExtResource("3_5lain")
+scale = Vector2(0.4, -0.4)
+texture = ExtResource("3_1tame")
 
 [node name="Line2D" type="Line2D" parent="Bullet3"]
 visible = false
@@ -134,7 +168,21 @@ update_scale = false
 position = Vector2(0.0398979, 0)
 shape = SubResource("RectangleShape2D_dadef")
 
-[node name="Bullet4" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon") groups=["enemybullet"]]
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Bullet3" groups=["pp"]]
+amount = 5
+lifetime = 0.1
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 10.0
+scale_amount_max = 3.0
+color_ramp = SubResource("Gradient_eo2c5")
+
+[node name="RemoteTransform2D2" type="RemoteTransform2D" parent="Bullet3"]
+remote_path = NodePath("../CPUParticles2D")
+update_rotation = false
+update_scale = false
+
+[node name="Bullet4" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon", "particles") groups=["enemybullet"]]
 position = Vector2(9, 1)
 rotation = 0.261799
 script = ExtResource("2_s0fi7")
@@ -142,6 +190,7 @@ speed = 0.3
 original_speed = 0.5
 damage = 50.0
 icon = NodePath("Icon")
+particles = NodePath("CPUParticles2D")
 time = 6
 launch = true
 appear_time = 0.5
@@ -155,8 +204,8 @@ shape = SubResource("RectangleShape2D_lpp8o")
 
 [node name="Icon" type="Sprite2D" parent="Bullet4"]
 rotation = -3.14159
-scale = Vector2(0.032164, -0.164254)
-texture = ExtResource("3_5lain")
+scale = Vector2(0.4, -0.4)
+texture = ExtResource("3_1tame")
 
 [node name="Line2D" type="Line2D" parent="Bullet4"]
 visible = false
@@ -173,6 +222,20 @@ update_scale = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet4/Area2D"]
 position = Vector2(0.0398979, 0)
 shape = SubResource("RectangleShape2D_dadef")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Bullet4" groups=["pp"]]
+amount = 5
+lifetime = 0.1
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 10.0
+scale_amount_max = 3.0
+color_ramp = SubResource("Gradient_eo2c5")
+
+[node name="RemoteTransform2D2" type="RemoteTransform2D" parent="Bullet4"]
+remote_path = NodePath("../CPUParticles2D")
+update_rotation = false
+update_scale = false
 
 [connection signal="body_entered" from="Bullet/Area2D" to="Bullet" method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="Bullet2/Area2D" to="Bullet2" method="_on_area_2d_body_entered"]

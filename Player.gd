@@ -12,6 +12,7 @@ var relposition = Vector2(0,0)
 @export var direction_change_speed = 1
 @export var thrusters_limit = 0.5
 @export var thrusters_cooldown = 0.5
+@export var dash_particles: CPUParticles2D
 var impact_timer = 0
 var switch_cooldown = 0
 var dash_cooldown = 0
@@ -37,10 +38,11 @@ var collided = false
 var collision_normal = Vector2(0,0)
 var collision_timer = 0
 var collision_type = 0
-@export var health = 250
-
+@export var max_health = 250
+var health = 250
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	
 	pass # Replace with function body.
 	position = CENTER - Vector2(radius+50,0) 
 	if Global.round == 1:
@@ -74,7 +76,9 @@ func _physics_process(delta):
 				print("alreadycw")
 				changing_factor = 1
 				changing_direction = false	 
+	dash_particles.emitting = false
 	if Input.is_action_pressed("dash") and cur_dash <thrusters_limit and dash_cooldown <= 0 and abs(changing_factor) == 1:
+		dash_particles.emitting = true
 		#print("dash")
 		cur_dash += delta
 		dash_held += delta

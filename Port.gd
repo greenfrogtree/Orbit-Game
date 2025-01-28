@@ -18,6 +18,9 @@ extends Node2D
 @export var shield_icon: Sprite2D
 @export var shrapnel_icon: Sprite2D
 @export var shield_factor = 1
+@export var blaster_limit = 10
+var max_recon = 125
+var regened_health = 0
 var boosted = false
 var precision_bullet = preload("res://bullet.tscn")
 var regen_timer = regen_tick
@@ -35,7 +38,10 @@ var saw_activated = false
 var saw_list: Array
 var lamp_boost = 1
 var lamps_boosting = []
-#Empty: 0
+var blaster_icon
+var blaster_timer = 0
+var blaster_over = 0
+var restarted = false
 #Laser Cell: 1
 #Shrapnel Turret: 2
 #Giant Saw :3
@@ -167,19 +173,37 @@ func _process(delta):
 			if $RayCast2D.is_colliding() and $RayCast2D.get_collider().is_in_group("planet"):
 				#charging/play animation
 				supertimer -= delta
-				if supertimer <= 0:
+				if supertimer <= 0 and blaster_over <= 0:
 					#fire
 					spawn(superbullet)
 					spawn(superbullet)
 					#print("spawn")
 					supertimer = supertime/lamp_boost
-					pass
-			pass
+				if blaster_over >= 0:
+					blaster_over -=delta
+					blaster_timer -= delta
+				if blaster_timer <= blaster_limit and blaster_over <=0:
+					blaster_timer += delta
+				if blaster_timer >= blaster_limit:
+					blaster_timer = 0
+					blaster_over = blaster_limit
+					restarted = false
+					blaster_icon.get_child(0).emitting  = true
+				if blaster_over <= 0 and !restarted:
+					restarted = true
+					blaster_icon.get_child(0).emitting  = false
+			else:
+				blaster_over -= delta
+				blaster_timer -= delta
+			if blaster_timer <= 0:
+				blaster_timer = 0
+			blaster_icon.modulate = Color(1,1-blaster_timer/blaster_limit*2,1-blaster_timer/blaster_limit*2)
 		7:
 			regen_timer -= delta
-			if regen_timer <= 0: 
+			if regen_timer <= 0 and get_parent().get_parent().health <= get_parent().get_parent().max_health and regened_health <= max_recon : 
 				regen_timer = regen_tick
 				get_parent().get_parent().health += regen_health
+				regened_health += regen_health
 		8:
 			pass
 				

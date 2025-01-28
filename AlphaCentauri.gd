@@ -20,6 +20,8 @@ extends StaticBody2D
 @onready var stations = [$SpaceStation, $SpaceStation2, $SpaceStation3, $SpaceStation4]
 @export var sandstorm_damage = 30
 @export var sandstorm_particles: CPUParticles2D
+@export var fire_particles1: CPUParticles2D
+@export var fire_particles2: CPUParticles2D
 var rng = RandomNumberGenerator.new()
 var in_sandstorm= false
 var elapsed_time= 0
@@ -67,7 +69,7 @@ func _process(delta):
 	pass
 	attack_timer -= delta
 	if attack_timer <= 0:
-		var random = rng.randi_range(0,3)
+		var random = rng.randi_range(0,4)
 		#print("reroll:" +str(random))
 		if random == 0:
 			attack= "solarflare"
@@ -83,8 +85,8 @@ func _process(delta):
 			attack_timer = 6
 		elif random == 4:
 			if !stormbig:
-				attack = "sandstorm"
-				attack_timer = 2
+				attack = "flare_combo"
+				attack_timer = 5
 
 	elapsed_time += delta
 	$Star.material.set_shader_parameter("time", elapsed_time *$Star.material.get_shader_parameter("time_speed")*10)
@@ -103,9 +105,9 @@ func _process(delta):
 	elif missiletimer <= 0 and attack == "fireball":
 		fireballshot()
 		missiletimer = 6
-	elif missiletimer <= 0 and attack == "sandstorm" and !stormbig:
-		sandstorm()
-		missiletimer = 2
+	elif missiletimer <= 0 and attack == "flare_combo":
+		flare_combo()
+		missiletimer = 5
 
 	$CanvasLayer/ProgressBar.value = health
 	var direction = player.global_position-CENTER
@@ -146,11 +148,12 @@ func homing_attack():
 func orbiting_attack(speed,target_radius):
 	var offset = player.rotation_direction
 	mlaunch.get_parent().rotation = angle+PI/4* offset
-	var spawnedmissiles = orbit.instantiate()
+	var spawnedmissiles = spiral.instantiate()
 	spawnedmissiles.global_position = mlaunch.global_position
 	spawnedmissiles.global_rotation = angle+PI/4 * offset
 	spawnedmissiles.damage = bullet_damage
 	spawnedmissiles.speed = speed
+	spawnedmissiles.target_radius_true = true
 	spawnedmissiles.target_radius = target_radius
 	get_tree().get_root().add_child(spawnedmissiles)
 	#var thing = object.instantiate()
@@ -233,6 +236,8 @@ func flare_attack():
 			await get_tree().create_timer(0.2).timeout
 func pinball():
 	$Radiation.visible = true
+	fire_particles1.visible = true
+	fire_particles2.visible = true
 	$Radiation.enabled = true
 	$Radiation2.visible = true
 	$Radiation2.enabled = true
@@ -257,17 +262,20 @@ func pinball():
 	$Radiation.enabled = false
 	$Radiation2.visible = false
 	$Radiation2.enabled = false
+	fire_particles1.visible = false
+	fire_particles2.visible = false
 func spiral_attack(speed):
 	var offset = player.rotation_direction
 	mlaunch.get_parent().rotation = angle+PI/2* offset
 	var spawnedmissiles = spiral.instantiate()
 	spawnedmissiles.global_position = mlaunch.global_position
 	spawnedmissiles.global_rotation = angle+PI/2 * offset
+	spawnedmissiles.r_direction = -player.rotation_direction
 	spawnedmissiles.speed = speed
 	spawnedmissiles.damage = bullet_damage
 	get_tree().get_root().add_child(spawnedmissiles)
 func spiral_combo(num):
-	var rand = rng. randf_range(1.5,2)
+	var rand = rng. randf_range(1.5,3)
 	for i in range(num):
 		spiral_attack(rand)
 		await get_tree().create_timer(0.2).timeout
@@ -285,3 +293,7 @@ func fireballshot():
 	get_tree().get_root().add_child(spawnedmissiles)	
 	await get_tree().create_timer(1).timeout
 	spawnedmissiles.launched = true
+func flare_combo():
+	for i in range(3):
+		flare_attack()
+		await get_tree().create_timer(1.5).timeout

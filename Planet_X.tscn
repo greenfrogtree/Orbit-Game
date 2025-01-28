@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://di7ce1wqgi6sg"]
+[gd_scene load_steps=25 format=3 uid="uid://di7ce1wqgi6sg"]
 
 [ext_resource type="Script" path="res://Camera2D.gd" id="1_e04su"]
 [ext_resource type="Script" path="res://PlanetX.gd" id="2_38aqu"]
@@ -7,9 +7,11 @@
 [ext_resource type="Script" path="res://ProgressBar2.gd" id="5_7n8qb"]
 [ext_resource type="Shader" path="res://Ice.gdshader" id="7_5d27m"]
 [ext_resource type="Shader" path="res://Cloud.gdshader" id="8_4idq4"]
+[ext_resource type="Script" path="res://Radiation.gd" id="9_oj1gw"]
 [ext_resource type="Script" path="res://PPLayer.gd" id="9_pnoas"]
 [ext_resource type="Shader" path="res://Lakes.gdshader" id="9_ssxml"]
 [ext_resource type="PackedScene" uid="uid://d4k0epfwpj2p" path="res://Player.tscn" id="10_30u5c"]
+[ext_resource type="Texture2D" uid="uid://cngbokl4lnhyu" path="res://Radiation.png" id="10_uujgj"]
 [ext_resource type="Texture2D" uid="uid://ceckcsu61wuwu" path="res://Space Background.png" id="11_frv3r"]
 [ext_resource type="Texture2D" uid="uid://fxxu4hhixycs" path="res://Space Background (1).png" id="12_d4osa"]
 [ext_resource type="Texture2D" uid="uid://cv0f6ys11ce2n" path="res://Space Background (3).png" id="13_5mx66"]
@@ -68,6 +70,12 @@ shader_parameter/size = 4.0
 shader_parameter/OCTAVES = 5
 shader_parameter/seed = 2.884
 shader_parameter/time = 0.0
+
+[sub_resource type="Gradient" id="Gradient_5x5eg"]
+colors = PackedColorArray(0.658824, 0.792157, 0.345098, 1, 0.815686, 0.854902, 0.568627, 1)
+
+[sub_resource type="Gradient" id="Gradient_vt0e0"]
+colors = PackedColorArray(0.658824, 0.792157, 0.345098, 1, 0.815686, 0.854902, 0.568627, 1)
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_kla0c"]
 viewport_path = NodePath("PPLayer/SubViewport")
@@ -186,25 +194,83 @@ position = Vector2(-141, 12)
 seed = 4.0
 num = 3
 
-[node name="Radiation" type="RayCast2D" parent="Planet1"]
-visible = false
+[node name="Radiation" type="RayCast2D" parent="Planet1" node_paths=PackedStringArray("line1", "line2", "particles", "particles2", "remote1", "remote2", "remote3")]
 enabled = false
 target_position = Vector2(0, -100)
 collision_mask = 6
 collide_with_areas = true
+script = ExtResource("9_oj1gw")
+line1 = NodePath("Line2D")
+line2 = NodePath("RayCast2D/Line2D")
+particles = NodePath("Line2D/CPUParticles2D")
+particles2 = NodePath("RayCast2D/Line2D/CPUParticles2D")
+remote1 = NodePath("RemoteTransform2D")
+remote2 = NodePath("RayCast2D/RemoteTransform2D2")
+remote3 = NodePath("RemoteTransform2D2")
 
-[node name="Line2D" type="Line2D" parent="Planet1/Radiation"]
-points = PackedVector2Array(0, 0, 0, -100)
+[node name="Line2D" type="Sprite2D" parent="Planet1/Radiation" groups=["pp"]]
+visible = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("10_uujgj")
+offset = Vector2(0, 210)
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Planet1/Radiation/Line2D"]
+z_index = -1
+amount = 50
+lifetime = 0.06
+emission_shape = 3
+emission_rect_extents = Vector2(1, -100)
+direction = Vector2(0, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 15.0
+angular_velocity_max = 0.2
+angle_max = 180.0
+scale_amount_min = 3.0
+scale_amount_max = 8.0
+color_ramp = SubResource("Gradient_5x5eg")
 
 [node name="RayCast2D" type="RayCast2D" parent="Planet1/Radiation"]
 position = Vector2(-1, -139)
 enabled = false
 target_position = Vector2(0, -1000)
 
-[node name="Line2D" type="Line2D" parent="Planet1/Radiation/RayCast2D"]
-position = Vector2(0, -14.4167)
-scale = Vector2(1, 2.44167)
-points = PackedVector2Array(0, 0, 0, -100)
+[node name="RemoteTransform2D2" type="RemoteTransform2D" parent="Planet1/Radiation/RayCast2D"]
+position = Vector2(1, 0)
+remote_path = NodePath("../Line2D")
+update_scale = false
+
+[node name="Line2D" type="Sprite2D" parent="Planet1/Radiation/RayCast2D" groups=["pp"]]
+visible = false
+position = Vector2(1, 0)
+scale = Vector2(0.25, 0.914)
+texture = ExtResource("10_uujgj")
+offset = Vector2(0, -230)
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Planet1/Radiation/RayCast2D/Line2D"]
+position = Vector2(0, -300.569)
+scale = Vector2(4, 1)
+amount = 300
+lifetime = 0.01
+emission_shape = 3
+emission_rect_extents = Vector2(1, -300)
+direction = Vector2(0, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 15.0
+angular_velocity_max = 0.2
+angle_max = 180.0
+scale_amount_min = 3.0
+scale_amount_max = 8.0
+color_ramp = SubResource("Gradient_vt0e0")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Planet1/Radiation"]
+remote_path = NodePath("../Line2D")
+update_scale = false
+
+[node name="RemoteTransform2D2" type="RemoteTransform2D" parent="Planet1/Radiation"]
+scale = Vector2(0.25, 0.25)
+remote_path = NodePath("../Line2D/CPUParticles2D")
 
 [node name="PPLayer" type="CanvasLayer" parent="." node_paths=PackedStringArray("MainCam", "PPCam")]
 script = ExtResource("9_pnoas")

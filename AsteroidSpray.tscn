@@ -1,7 +1,11 @@
-[gd_scene load_steps=5 format=3 uid="uid://b47hrk71euua0"]
+[gd_scene load_steps=9 format=3 uid="uid://b47hrk71euua0"]
 
+[ext_resource type="Script" path="res://AsteroidSpray.gd" id="1_gs7cq"]
 [ext_resource type="Script" path="res://bullet.gd" id="1_rnyba"]
+[ext_resource type="Texture2D" uid="uid://b02kkqofkplam" path="res://Asteroid1.png" id="2_kmpcu"]
 [ext_resource type="Texture2D" uid="uid://b0gkyfa6oxoca" path="res://icon.svg" id="2_pp6b5"]
+[ext_resource type="Texture2D" uid="uid://sdr62xkcu88u" path="res://Asteroid2.png" id="3_cxpci"]
+[ext_resource type="Texture2D" uid="uid://cjpjbdgblrxft" path="res://Asteroid3.png" id="4_er8bn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d4y6g"]
 size = Vector2(1.52379, 1.07814)
@@ -11,6 +15,8 @@ size = Vector2(4.12666, 3.68449)
 
 [node name="Node2D" type="Node2D"]
 scale = Vector2(2.9, 2.9)
+script = ExtResource("1_gs7cq")
+textures = Array[Texture2D]([ExtResource("2_kmpcu"), ExtResource("3_cxpci"), ExtResource("4_er8bn")])
 
 [node name="Bullet" type="CharacterBody2D" parent="." node_paths=PackedStringArray("icon") groups=["enemybullet"]]
 position = Vector2(-15, 0)
@@ -33,8 +39,8 @@ disabled = true
 
 [node name="Icon" type="Sprite2D" parent="Bullet"]
 rotation = -3.14159
-scale = Vector2(0.0321635, -0.0301412)
-texture = ExtResource("2_pp6b5")
+scale = Vector2(0.02, -0.02)
+texture = ExtResource("2_kmpcu")
 
 [node name="Line2D" type="Line2D" parent="Bullet"]
 visible = false
@@ -73,7 +79,7 @@ disabled = true
 
 [node name="Icon" type="Sprite2D" parent="Bullet2"]
 rotation = -3.14159
-scale = Vector2(0.0321634, -0.0313717)
+scale = Vector2(0.02, -0.02)
 texture = ExtResource("2_pp6b5")
 
 [node name="Line2D" type="Line2D" parent="Bullet2"]
@@ -113,7 +119,7 @@ disabled = true
 
 [node name="Icon" type="Sprite2D" parent="Bullet3"]
 rotation = -3.14159
-scale = Vector2(0.0321635, -0.0301412)
+scale = Vector2(0.02, -0.02)
 texture = ExtResource("2_pp6b5")
 
 [node name="Line2D" type="Line2D" parent="Bullet3"]
@@ -154,7 +160,7 @@ disabled = true
 
 [node name="Icon" type="Sprite2D" parent="Bullet4"]
 rotation = -3.14159
-scale = Vector2(0.0321634, -0.0313716)
+scale = Vector2(0.02, -0.02)
 texture = ExtResource("2_pp6b5")
 
 [node name="Line2D" type="Line2D" parent="Bullet4"]
@@ -196,7 +202,7 @@ shape = SubResource("RectangleShape2D_d4y6g")
 
 [node name="Icon" type="Sprite2D" parent="Bullet5"]
 rotation = -3.14159
-scale = Vector2(0.0321634, -0.030141)
+scale = Vector2(0.02, -0.02)
 texture = ExtResource("2_pp6b5")
 
 [node name="Line2D" type="Line2D" parent="Bullet5"]
@@ -235,7 +241,7 @@ shape = SubResource("RectangleShape2D_d4y6g")
 
 [node name="Icon" type="Sprite2D" parent="Bullet6"]
 rotation = -3.14159
-scale = Vector2(0.0321634, -0.0313715)
+scale = Vector2(0.02, -0.02)
 texture = ExtResource("2_pp6b5")
 
 [node name="Line2D" type="Line2D" parent="Bullet6"]
@@ -272,7 +278,7 @@ shape = SubResource("RectangleShape2D_d4y6g")
 
 [node name="Icon" type="Sprite2D" parent="Bullet7"]
 rotation = -3.14159
-scale = Vector2(0.0321633, -0.0313716)
+scale = Vector2(0.02, -0.02)
 texture = ExtResource("2_pp6b5")
 
 [node name="Line2D" type="Line2D" parent="Bullet7"]

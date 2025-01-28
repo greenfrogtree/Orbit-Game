@@ -37,15 +37,15 @@ func _process(delta):
 		win()
 	attack_timer -= delta
 	if attack_timer <= 0:
-		var random = rng.randi_range(0,2)
+		var random = rng.randi_range(0,3)
 		#print("reroll:" +str(random))
 		if random == 0:
 			attack= "missiles"
 			attack_timer = 5
-		elif random == 1:
+		elif random == 1 or random == 3:
 			attack = "orbit"
-			attack_timer = 5
-			orbit_speed = rng.randf_range(0.25,2)
+			attack_timer = 2.5
+			orbit_speed = rng.randf_range(1.5,2.5)
 			orbit_distance= rng.randi_range(80,130)
 		elif random == 2:
 			attack ="homing"
@@ -60,10 +60,10 @@ func _process(delta):
 		missiletimer = 1.5
 	elif missiletimer <= 0 and attack == "homing":
 		homing_attack()
-		missiletimer = 1
+		missiletimer = 1.5
 	elif missiletimer <= 0 and attack == "orbit":
 		orbiting_attack(orbit_speed,orbit_distance)
-		missiletimer = 0.5
+		missiletimer = 2.5
 	$CanvasLayer/ProgressBar.value = health
 	var direction = player.global_position-CENTER
 	if direction.x <= 0:
@@ -96,14 +96,19 @@ func homing_attack():
 	get_tree().get_root().add_child(spawnedmissiles)
 func orbiting_attack(speed,target_radius):
 	var offset = player.rotation_direction
-	mlaunch.get_parent().rotation = angle+PI/2* offset
-	var spawnedmissiles = orbit.instantiate()
-	spawnedmissiles.global_position = mlaunch.global_position
-	spawnedmissiles.global_rotation = angle+PI/2 * offset
-	spawnedmissiles.speed = speed
-	spawnedmissiles.target_radius = player.radius
-	spawnedmissiles.damage = orbit_damage
-	get_tree().get_root().add_child(spawnedmissiles)
+	var locked_radius = player.radius
+	var locked_angle = angle
+	for i in range(8):
+		mlaunch.get_parent().rotation = locked_angle+PI/2* offset
+		var spawnedmissiles = orbit.instantiate()
+		spawnedmissiles.global_position = mlaunch.global_position
+		spawnedmissiles.global_rotation = locked_angle+PI/2 * offset
+		spawnedmissiles.speed = speed
+		spawnedmissiles.target_radius = locked_radius
+		spawnedmissiles.damage = orbit_damage
+		spawnedmissiles.r_direction = player.rotation_direction
+		get_tree().get_root().add_child(spawnedmissiles)
+		await get_tree().create_timer(0.3).timeout
 	#var thing = object.instantiate()
 	#thing.global_position = $BulletExitPoint.global_position
 	#thing.rotation = $BulletExitPoint.global_rotation

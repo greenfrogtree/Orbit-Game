@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://UFO.gd" id="1_i8x76"]
 [ext_resource type="Script" path="res://AsteroidLazer.gd" id="2_cv117"]
 [ext_resource type="Script" path="res://global.gd" id="3_gk8e6"]
-[ext_resource type="Texture2D" uid="uid://b0gkyfa6oxoca" path="res://icon.svg" id="3_w6qce"]
+[ext_resource type="Texture2D" uid="uid://d4nplnaeb41l4" path="res://Ufo.png" id="4_ubtdn"]
 
 [sub_resource type="Gradient" id="Gradient_5eaur"]
 colors = PackedColorArray(0.545459, 0.894976, 0.99567, 1, 1, 1, 1, 1)
@@ -86,8 +86,15 @@ color_ramp = SubResource("Gradient_5eaur")
 
 [node name="Icon" type="Sprite2D" parent="Node2D"]
 position = Vector2(0, -12)
-scale = Vector2(0.161917, 0.161917)
-texture = ExtResource("3_w6qce")
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("4_ubtdn")
+offset = Vector2(0, 10)
+
+[node name="Icon2" type="Sprite2D" parent="Node2D"]
+position = Vector2(0, -12)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("4_ubtdn")
+offset = Vector2(0, 10)
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Node2D"]
 position = Vector2(0, -12)

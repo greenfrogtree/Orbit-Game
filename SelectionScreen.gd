@@ -2,8 +2,16 @@ extends Node2D
 @onready var ports = [$SubViewport2/RichTextLabel, $SubViewport2/RichTextLabel2, $SubViewport2/RichTextLabel3, $SubViewport2/RichTextLabel4, $SubViewport2/RichTextLabel5]
 var selections = [0,0,0,0,0]
 var cur_port = 0
-var name_dict = ["[center]Empty", "[center]Laser", "[center]Shrapnel Gun", "[center]Giant Saw", "[center]Precision Striker", "[center]Missile", "[center]Blasters", "[center]Reconstructor", "[center]Lava Lamp", "[center]Shields"]
-var text_dict = ["Empty, not much else", "Laser: Low damage, high range, high accuracy", "Shrapnel Gun: Produces a large spread or bullets, good damage up close, weaker at range","Giant Saw: High damage close to target, none at range", "", "", "Blasters: Good damage anywhere, but overheat after a bit", "Reconstructor: Regenerates health slowly", "Lava Lamp: Boosts adjacent weapons", "Shields: Blocks hits"]
+var name_dict = ["[center]Empty", "[center]Laser", "[center]Shrapnel Gun", "[center]Giant Saw", "[center]Precision Striker", "[center]Missile", "[center]Blasters", "[center]Reconstructor", "[center]Lava Lamp", "[center]Shield"]
+var text_dict = ["Empty, not much use at the moment, try adding something", 
+				"Laser: Fires a lazer beam when pointed at the planet has low damage but high range and accuracy.\nLimited to 2",
+				 "Shrapnel Gun: Blasts a large spread of bullets, good damage up close, weaker at range. \nLimited to 2",
+				 "Giant Saw: Shreds the planet when in range. High damage close to target, none at range\nLimited to 2",
+				 "", "",
+				 "Blasters: Fires twin bullets rapidly. Very powerful, but heats up with use. If overheated, they take considerable time to reignite. \nLimited to 1",
+				 "Reconstructor: Regenerates health slowly if you are damaged, can heal up to half of your original health \nLimited to 1. ",
+				 "Lava Lamp: Boosts adjacent weapons' attack speeds/damage by a little bit. \nLimited to 1",
+				 "Shield: Blocks hit, after every hit, it takes a couple seconds to regenerate. \nLimited to 2 "]
 #Empty: 0
 #Laser Cell: 1
 #Shrapnel Turret: 2

@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://bmuydedsl2r1n"]
 
 [ext_resource type="Script" path="res://bullet.gd" id="1_cvxeq"]
-[ext_resource type="Texture2D" uid="uid://b0gkyfa6oxoca" path="res://icon.svg" id="2_lo6oe"]
+[ext_resource type="Texture2D" uid="uid://bemx5r7pebj6" path="res://Bullet4.png" id="2_o68ct"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d4y6g"]
 size = Vector2(1.52379, 3.5756)
@@ -15,6 +15,8 @@ radius = 228.37
 [node name="Bullet" type="CharacterBody2D" node_paths=PackedStringArray("icon") groups=["enemybullet"]]
 position = Vector2(75, 50)
 script = ExtResource("1_cvxeq")
+speed = 1.25
+original_speed = 1.25
 damage = 50.0
 icon = NodePath("Icon")
 player_bullet = false
@@ -27,8 +29,9 @@ shape = SubResource("RectangleShape2D_d4y6g")
 disabled = true
 
 [node name="Icon" type="Sprite2D" parent="."]
-scale = Vector2(0.0321637, -0.164254)
-texture = ExtResource("2_lo6oe")
+position = Vector2(0, 5)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_o68ct")
 
 [node name="Line2D" type="Line2D" parent="."]
 visible = false

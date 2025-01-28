@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://cv1jnh0c4p6dh"]
+[gd_scene load_steps=21 format=3 uid="uid://cv1jnh0c4p6dh"]
 
 [ext_resource type="Script" path="res://Camera2D.gd" id="1_w66lt"]
 [ext_resource type="Script" path="res://AlphaCentauri.gd" id="2_tlpip"]
@@ -52,17 +52,20 @@ shader = ExtResource("9_5jyjt")
 shader_parameter/pixels = 300.0
 shader_parameter/colors = PackedColorArray(0.854902, 0.52549, 0.243137, 1, 0.988235, 0.815686, 0.411765, 1)
 shader_parameter/time_speed = 0.05
-shader_parameter/time = null
+shader_parameter/time = 0.6
 shader_parameter/rotation = 0.0
 shader_parameter/should_dither = true
-shader_parameter/storm_width = 0.266
-shader_parameter/storm_dither_width = 0.07
+shader_parameter/storm_width = 0.306
+shader_parameter/storm_dither_width = 0.03
 shader_parameter/scale = 1.0
-shader_parameter/seed = 1.202
+shader_parameter/seed = 3.078
 shader_parameter/circle_amount = 2.0
 shader_parameter/circle_scale = 1.0
-shader_parameter/size = 3.0
-shader_parameter/OCTAVES = 2
+shader_parameter/size = 1.6
+shader_parameter/OCTAVES = 4
+
+[sub_resource type="Gradient" id="Gradient_2thgi"]
+colors = PackedColorArray(0.811765, 0.341176, 0.235294, 1, 0.854902, 0.52549, 0.243137, 1)
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_kla0c"]
 viewport_path = NodePath("PPLayer/SubViewport")
@@ -75,11 +78,13 @@ position_smoothing_enabled = true
 script = ExtResource("1_w66lt")
 Character = NodePath("../Player")
 
-[node name="Planet1" type="StaticBody2D" parent="." node_paths=PackedStringArray("player") groups=["planet"]]
+[node name="Planet1" type="StaticBody2D" parent="." node_paths=PackedStringArray("player", "fire_particles1", "fire_particles2") groups=["planet"]]
 position = Vector2(240, 135)
 collision_layer = 3
 script = ExtResource("2_tlpip")
 player = NodePath("../Player")
+fire_particles1 = NodePath("Radiation/CPUParticles2D")
+fire_particles2 = NodePath("Radiation2/CPUParticles2D")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Planet1" groups=["planet"]]
 shape = SubResource("CircleShape2D_46cc1")
@@ -170,10 +175,23 @@ target_position = Vector2(0, -351)
 collision_mask = 6
 collide_with_areas = true
 
-[node name="Line2D" type="Line2D" parent="Planet1/Radiation"]
-position = Vector2(0, 29.951)
-scale = Vector2(1, 1.46078)
-points = PackedVector2Array(0, -75, 0, -259)
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Planet1/Radiation" groups=["pp"]]
+visible = false
+position = Vector2(0, -217)
+amount = 200
+emission_shape = 3
+emission_rect_extents = Vector2(1, 150)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 10.0
+angle_max = 180.0
+scale_amount_min = 2.0
+scale_amount_max = 10.0
+color_ramp = SubResource("Gradient_2thgi")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Planet1/Radiation"]
+position = Vector2(0, -217)
+remote_path = NodePath("../CPUParticles2D")
 
 [node name="Radiation2" type="RayCast2D" parent="Planet1"]
 visible = false
@@ -182,10 +200,23 @@ target_position = Vector2(0, -351)
 collision_mask = 6
 collide_with_areas = true
 
-[node name="Line2D" type="Line2D" parent="Planet1/Radiation2"]
-position = Vector2(0, 29.951)
-scale = Vector2(1, 1.46078)
-points = PackedVector2Array(0, -75, 0, -259)
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Planet1/Radiation2" groups=["pp"]]
+visible = false
+position = Vector2(0, -217)
+amount = 200
+emission_shape = 3
+emission_rect_extents = Vector2(1, 150)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 10.0
+angle_max = 180.0
+scale_amount_min = 2.0
+scale_amount_max = 10.0
+color_ramp = SubResource("Gradient_2thgi")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Planet1/Radiation2"]
+position = Vector2(0, -217)
+remote_path = NodePath("../CPUParticles2D")
 
 [node name="PPLayer" type="CanvasLayer" parent="." node_paths=PackedStringArray("MainCam", "PPCam")]
 script = ExtResource("8_kpwr3")

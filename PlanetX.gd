@@ -1,6 +1,6 @@
 extends StaticBody2D
 @export var health = 1000
-@export var radius = 75
+@export var radius = 63
 @export var player: CharacterBody2D
 @export var CENTER = Vector2(240,135)
 @onready var missiles = preload("res://missileattack.tscn")
@@ -45,8 +45,8 @@ func _process(delta):
 		if radiation_timer <=0:
 			radiation_active = false
 			$Radiation.enabled = false
-			$Radiation/RayCast2D.enabled = false
 			$Radiation.visible = false
+			$Radiation.off()
 		$Radiation.rotation += TAU/4 *delta * radiation_speed
 		if $Radiation.is_colliding() and $Radiation.get_collider().is_in_group("player"):
 			$Radiation.get_collider().damage(radiation_damage)
@@ -74,7 +74,7 @@ func _process(delta):
 	$Cloud.material.set_shader_parameter("time", elapsed_time *$Cloud.material.get_shader_parameter("time_speed")*2)
 	missiletimer -= delta
 	if missiletimer <= 0 and attack == "radiation":
-		var gap = rng.randi_range(80,200)
+		var gap = rng.randi_range(80,180)
 		radiation_attack(gap)
 		missiletimer = 6
 	elif missiletimer <= 0 and attack == "spread":
@@ -125,12 +125,9 @@ func radiation_attack(gap_distance):
 	$Radiation.rotation = angle + 3*PI/2*player.rotation_direction
 	$Radiation.visible = true
 	$Radiation.enabled = true
-	$Radiation/RayCast2D.enabled = true
-	$Radiation.target_position = Vector2(0, -gap_distance)
-	$Radiation/RayCast2D.position = Vector2(0,-gap_distance - radiation_gap)
-	$Radiation/Line2D.points[1].y = -gap_distance
+	$Radiation.on(gap_distance)
 	radiation_active = true
-	radiation_timer = 6
+	radiation_timer = 5
 	
 	#.add_child(thing)
 func spread_shot(offset):

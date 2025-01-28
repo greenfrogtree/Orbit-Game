@@ -1,12 +1,13 @@
 extends Node2D
 
-@onready var ports = [$Port0,$Port1,$Port2,$Port3, $Port4, $Port5]
+@export var ports: Array[Node2D]
 @export var shield1: Sprite2D
 @export var shield2: Sprite2D
 @export var shrapnel1: Sprite2D
 @export var shrapnel2: Sprite2D
 var shield_assigned = false
 var shrapnel_assigned = false
+@export var blaster: Sprite2D
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	pass # Replace with function bo
@@ -32,6 +33,9 @@ func _ready():
 		for i in range(5):
 			if Global.ports[i] == 2 and ports[i].shrapnel_icon == null:
 				ports[i].shrapnel_icon = shrapnel1
+	for i in range(5):
+		if Global.ports[i] == 6:
+			ports[i].blaster_icon = blaster
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	pass

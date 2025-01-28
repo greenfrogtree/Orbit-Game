@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://bullet.gd" id="1_6xkxq"]
 [ext_resource type="Script" path="res://missileattack.gd" id="1_252g7"]
-[ext_resource type="Texture2D" uid="uid://b0gkyfa6oxoca" path="res://icon.svg" id="2_tgnqd"]
+[ext_resource type="Texture2D" uid="uid://bxr5fr3ni4kcw" path="res://Bullet2.png" id="3_6xeoq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d4y6g"]
 size = Vector2(1.52379, 3.5756)
@@ -34,8 +34,8 @@ disabled = true
 
 [node name="Icon" type="Sprite2D" parent="Bullet"]
 rotation = -3.14159
-scale = Vector2(0.032, -0.164)
-texture = ExtResource("2_tgnqd")
+scale = Vector2(0.35, -0.35)
+texture = ExtResource("3_6xeoq")
 
 [node name="Line2D" type="Line2D" parent="Bullet"]
 visible = false
@@ -73,8 +73,8 @@ shape = SubResource("RectangleShape2D_d4y6g")
 
 [node name="icon" type="Sprite2D" parent="Bullet2"]
 rotation = -3.14159
-scale = Vector2(0.0321639, -0.164255)
-texture = ExtResource("2_tgnqd")
+scale = Vector2(0.35, -0.35)
+texture = ExtResource("3_6xeoq")
 
 [node name="Line2D" type="Line2D" parent="Bullet2"]
 visible = false
@@ -112,8 +112,8 @@ shape = SubResource("RectangleShape2D_d4y6g")
 
 [node name="Icon" type="Sprite2D" parent="Bullet3"]
 rotation = -3.14159
-scale = Vector2(0.0321639, -0.164255)
-texture = ExtResource("2_tgnqd")
+scale = Vector2(0.35, -0.35)
+texture = ExtResource("3_6xeoq")
 
 [node name="Line2D" type="Line2D" parent="Bullet3"]
 visible = false
@@ -151,8 +151,8 @@ shape = SubResource("RectangleShape2D_d4y6g")
 
 [node name="Icon" type="Sprite2D" parent="Bullet4"]
 rotation = -3.14159
-scale = Vector2(0.032164, -0.164254)
-texture = ExtResource("2_tgnqd")
+scale = Vector2(0.35, -0.35)
+texture = ExtResource("3_6xeoq")
 
 [node name="Line2D" type="Line2D" parent="Bullet4"]
 visible = false

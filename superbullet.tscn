@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://dxl3jetkbk2mk"]
 
 [ext_resource type="Script" path="res://bullet.gd" id="1_wmuxp"]
-[ext_resource type="Texture2D" uid="uid://b0gkyfa6oxoca" path="res://icon.svg" id="2_n2pg4"]
+[ext_resource type="Texture2D" uid="uid://d2s6x84o2qd5q" path="res://Bullet.png" id="2_tkj16"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d4y6g"]
 size = Vector2(1.52379, 3.5756)
@@ -15,6 +15,7 @@ size = Vector2(8.05429, 20)
 position = Vector2(-4, 10)
 collision_layer = 0
 script = ExtResource("1_wmuxp")
+damage = 4.0
 icon = NodePath("Icon")
 collision_disabled = true
 
@@ -25,8 +26,8 @@ shape = SubResource("RectangleShape2D_d4y6g")
 
 [node name="Icon" type="Sprite2D" parent="Bullet"]
 rotation = -3.14159
-scale = Vector2(0.0321635, -0.164254)
-texture = ExtResource("2_n2pg4")
+scale = Vector2(0.3, -0.3)
+texture = ExtResource("2_tkj16")
 
 [node name="Line2D" type="Line2D" parent="Bullet"]
 visible = false
@@ -48,6 +49,7 @@ shape = SubResource("RectangleShape2D_52e4x")
 position = Vector2(4, 10)
 collision_layer = 0
 script = ExtResource("1_wmuxp")
+damage = 4.0
 icon = NodePath("Icon")
 collision_disabled = true
 
@@ -55,11 +57,6 @@ collision_disabled = true
 position = Vector2(-0.119686, -5.28593)
 scale = Vector2(2.49013, 3.22116)
 shape = SubResource("RectangleShape2D_d4y6g")
-
-[node name="Icon" type="Sprite2D" parent="Bullet2"]
-rotation = -3.14159
-scale = Vector2(0.0321634, -0.164254)
-texture = ExtResource("2_n2pg4")
 
 [node name="Line2D" type="Line2D" parent="Bullet2"]
 visible = false
@@ -76,6 +73,11 @@ update_scale = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet2/Area2D"]
 position = Vector2(0.0398979, 0)
 shape = SubResource("RectangleShape2D_52e4x")
+
+[node name="Icon" type="Sprite2D" parent="Bullet2"]
+rotation = -3.14159
+scale = Vector2(0.3, -0.3)
+texture = ExtResource("2_tkj16")
 
 [connection signal="body_entered" from="Bullet/Area2D" to="Bullet" method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="Bullet2/Area2D" to="Bullet2" method="_on_area_2d_body_entered"]

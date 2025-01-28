@@ -1,28 +1,44 @@
-[gd_scene load_steps=6 format=3 uid="uid://ceofhbviqgocx"]
+[gd_scene load_steps=7 format=3 uid="uid://ceofhbviqgocx"]
 
 [ext_resource type="Script" path="res://bullet.gd" id="1_4rkow"]
-[ext_resource type="Texture2D" uid="uid://b0gkyfa6oxoca" path="res://icon.svg" id="2_si7ft"]
+[ext_resource type="Texture2D" uid="uid://bwmhea4u1vn5h" path="res://Bullet6.png" id="2_yo0h7"]
+
+[sub_resource type="Gradient" id="Gradient_ia75x"]
+colors = PackedColorArray(0.811765, 0.341176, 0.235294, 1, 0.854902, 0.52549, 0.243137, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d4y6g"]
 size = Vector2(1.52379, 3.5756)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_e6v45"]
-size = Vector2(47, 50)
+[sub_resource type="CircleShape2D" id="CircleShape2D_np8c4"]
+radius = 16.7705
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8tpd8"]
 radius = 228.37
 
-[node name="Bullet" type="CharacterBody2D" node_paths=PackedStringArray("icon")]
+[node name="Bullet" type="CharacterBody2D" node_paths=PackedStringArray("icon", "particles")]
 position = Vector2(75, 50)
 script = ExtResource("1_4rkow")
 original_speed = 1.75
 damage = 50.0
 icon = NodePath("Icon")
+particles = NodePath("CPUParticles2D")
 time = 5
 launch = true
 appear_time = 1.0
 player_bullet = false
 homing = true
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." groups=["pp"]]
+amount = 30
+lifetime = 0.5
+emission_shape = 1
+emission_sphere_radius = 13.5
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 10.0
+scale_amount_min = 3.0
+scale_amount_max = 7.0
+color_ramp = SubResource("Gradient_ia75x")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-0.119686, -5.28593)
@@ -31,8 +47,8 @@ shape = SubResource("RectangleShape2D_d4y6g")
 disabled = true
 
 [node name="Icon" type="Sprite2D" parent="."]
-scale = Vector2(0.382513, -0.385363)
-texture = ExtResource("2_si7ft")
+scale = Vector2(0.544, -0.548053)
+texture = ExtResource("2_yo0h7")
 
 [node name="Line2D" type="Line2D" parent="."]
 visible = false
@@ -48,12 +64,15 @@ update_scale = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 position = Vector2(-0.5, 0)
-shape = SubResource("RectangleShape2D_e6v45")
+shape = SubResource("CircleShape2D_np8c4")
 
 [node name="Homing Area" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Homing Area"]
 shape = SubResource("CircleShape2D_8tpd8")
+
+[node name="RemoteTransform2D2" type="RemoteTransform2D" parent="."]
+remote_path = NodePath("../CPUParticles2D")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="Homing Area" to="." method="_on_homing_area_body_entered"]
