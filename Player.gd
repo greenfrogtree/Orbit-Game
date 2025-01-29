@@ -13,6 +13,8 @@ var relposition = Vector2(0,0)
 @export var thrusters_limit = 0.5
 @export var thrusters_cooldown = 0.5
 @export var dash_particles: CPUParticles2D
+@export var hurt_noise: AudioStreamPlayer2D
+@export var death_noise: AudioStreamPlayer2D
 var impact_timer = 0
 var switch_cooldown = 0
 var dash_cooldown = 0
@@ -196,5 +198,7 @@ func damage(num):
 	if health_timer <= 0:
 		health -= num
 		health_timer = health_tick
+		hurt_noise.play2()
 		#print(health)
-
+func die():
+	death_noise.play()

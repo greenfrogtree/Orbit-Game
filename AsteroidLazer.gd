@@ -5,6 +5,8 @@ var on = false
 @export var particles2: CPUParticles2D
 @export var damagetick = 0.2
 @export var damage = 50
+@export var blink_noise: AudioStreamPlayer2D
+@export var lazer_noise: AudioStreamPlayer2D
 var damage_timer = 0
 # Called when the node enters the scene tree for the first time.
 func _ready():

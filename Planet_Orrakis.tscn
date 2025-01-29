@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://cgpodsqdo6xgk"]
+[gd_scene load_steps=22 format=3 uid="uid://cgpodsqdo6xgk"]
 
 [ext_resource type="Script" path="res://Camera2D.gd" id="1_k4nnh"]
 [ext_resource type="Script" path="res://PlanetOrrakis.gd" id="2_o2pld"]
@@ -7,8 +7,12 @@
 [ext_resource type="Shader" path="res://Sand.gdshader" id="7_b8hcd"]
 [ext_resource type="Script" path="res://PPLayer.gd" id="11_sib35"]
 [ext_resource type="PackedScene" uid="uid://d4k0epfwpj2p" path="res://Player.tscn" id="12_avw16"]
+[ext_resource type="AudioStream" uid="uid://ne2g8xc58n4g" path="res://drive-download-20250129T061639Z-001/HitPlanet.wav" id="12_xkge1"]
 [ext_resource type="Texture2D" uid="uid://ceckcsu61wuwu" path="res://Space Background.png" id="13_ddiyr"]
+[ext_resource type="Script" path="res://pitch.gd" id="13_i336b"]
 [ext_resource type="Texture2D" uid="uid://fxxu4hhixycs" path="res://Space Background (1).png" id="14_1cldi"]
+[ext_resource type="AudioStream" uid="uid://dmpahhc0p0wgp" path="res://drive-download-20250129T061639Z-001/PlanetDeath.wav" id="14_mp2mr"]
+[ext_resource type="AudioStream" uid="uid://fuppg6ofuqct" path="res://drive-download-20250129T061639Z-001/Asteroid.wav" id="15_56sln"]
 [ext_resource type="Texture2D" uid="uid://cv0f6ys11ce2n" path="res://Space Background (3).png" id="15_rfc5f"]
 [ext_resource type="Texture2D" uid="uid://cklk3v63ieawy" path="res://Space Background (4).png" id="16_jsgfk"]
 
@@ -52,12 +56,15 @@ position_smoothing_enabled = true
 script = ExtResource("1_k4nnh")
 Character = NodePath("../Player")
 
-[node name="Planet1" type="StaticBody2D" parent="." node_paths=PackedStringArray("player", "sandstorm_particles") groups=["planet"]]
+[node name="Planet1" type="StaticBody2D" parent="." node_paths=PackedStringArray("player", "sandstorm_particles", "hurt_sound", "death_sound", "attack_sound") groups=["planet"]]
 position = Vector2(240, 135)
 collision_layer = 3
 script = ExtResource("2_o2pld")
 player = NodePath("../Player")
 sandstorm_particles = NodePath("Area2D2/CPUParticles2D")
+hurt_sound = NodePath("../Hurt")
+death_sound = NodePath("../Death")
+attack_sound = NodePath("../Attack")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Planet1" groups=["planet"]]
 shape = SubResource("CircleShape2D_46cc1")
@@ -202,6 +209,25 @@ texture = ExtResource("15_rfc5f")
 z_index = -1
 position = Vector2(235, 780)
 texture = ExtResource("16_jsgfk")
+
+[node name="Hurt" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("12_xkge1")
+volume_db = 10.0
+pitch_scale = 0.8
+script = ExtResource("13_i336b")
+upper_bound = 0.8
+
+[node name="Death" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("14_mp2mr")
+volume_db = 3.0
+script = ExtResource("13_i336b")
+
+[node name="Attack" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("15_56sln")
+volume_db = 3.0
+pitch_scale = 0.8
+script = ExtResource("13_i336b")
+lower_bound = 0.8
 
 [connection signal="body_entered" from="Planet1/Area2D2" to="Planet1" method="_on_area_2d_2_body_entered"]
 [connection signal="body_exited" from="Planet1/Area2D2" to="Planet1" method="_on_area_2d_2_body_exited"]

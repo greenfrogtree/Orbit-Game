@@ -10,6 +10,9 @@ extends StaticBody2D
 @export var missile_damage = 30
 @export var homing_damage = 30
 @export var orbit_damage = 30
+@export var hurt_sound: AudioStreamPlayer2D
+@export var death_sound: AudioStreamPlayer2D
+@export var attack_sound: AudioStreamPlayer2D
 var rng = RandomNumberGenerator.new()
 var elapsed_time= 0
 var stopped = false
@@ -45,7 +48,7 @@ func _process(delta):
 		elif random == 1 or random == 3:
 			attack = "orbit"
 			attack_timer = 2.5
-			orbit_speed = rng.randf_range(1.5,2.5)
+			orbit_speed = rng.randf_range(1.5,2)
 			orbit_distance= rng.randi_range(80,130)
 		elif random == 2:
 			attack ="homing"
@@ -73,6 +76,7 @@ func _process(delta):
 	
 func damage(num):
 	health-= num
+	hurt_sound.play2()
 	#Health bar stuff
 func missile_attack():
 	pass
@@ -86,6 +90,14 @@ func missile_attack():
 	spawnedmissiles.global_rotation = angle+PI/2 * offset
 	spawnedmissiles.damage = missile_damage
 	get_tree().get_root().add_child(spawnedmissiles)
+	await get_tree().create_timer(0.5).timeout
+	attack_sound.play2()
+	await get_tree().create_timer(0.1).timeout
+	attack_sound.play2()
+	await get_tree().create_timer(0.1).timeout
+	attack_sound.play2()
+	await get_tree().create_timer(0.1).timeout
+	attack_sound.play2()
 func homing_attack():
 	var offset = rng.randf_range(0.25,1.0)*player.rotation_direction
 	mlaunch.get_parent().rotation = angle+PI/2* offset
@@ -93,6 +105,7 @@ func homing_attack():
 	spawnedmissiles.global_position = mlaunch.global_position
 	spawnedmissiles.global_rotation = angle+PI/2 * offset
 	spawnedmissiles.damage = homing_damage
+	attack_sound.play2()
 	get_tree().get_root().add_child(spawnedmissiles)
 func orbiting_attack(speed,target_radius):
 	var offset = player.rotation_direction
@@ -107,6 +120,7 @@ func orbiting_attack(speed,target_radius):
 		spawnedmissiles.target_radius = locked_radius
 		spawnedmissiles.damage = orbit_damage
 		spawnedmissiles.r_direction = player.rotation_direction
+		attack_sound.play2()
 		get_tree().get_root().add_child(spawnedmissiles)
 		await get_tree().create_timer(0.3).timeout
 	#var thing = object.instantiate()
@@ -118,10 +132,8 @@ func orbiting_attack(speed,target_radius):
 
 func win():
 	stopped = true
-	await get_tree().create_timer(0.5).timeout
+	death_sound.play()
+	await get_tree().create_timer(2).timeout
 	Global.round += 1
 	get_tree().change_scene_to_file("res://SelectionScreen.tscn")
-	
-func _on_button_button_down():
-	get_tree().change_scene_to_file("res://Planet_X.tscn")
-	pass # Replace with function body.
+

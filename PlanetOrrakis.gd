@@ -15,6 +15,9 @@ extends StaticBody2D
 @export var sandstorm_damage = 30
 @export var sand_bullet_damage = 30
 @export var sandstorm_particles: CPUParticles2D
+@export var hurt_sound: AudioStreamPlayer2D
+@export var death_sound: AudioStreamPlayer2D
+@export var attack_sound: AudioStreamPlayer2D
 var rng = RandomNumberGenerator.new()
 var in_sandstorm= false
 var elapsed_time= 0
@@ -107,6 +110,7 @@ func _process(delta):
 	
 func damage(num):
 	health-= num
+	hurt_sound.play2()
 	#Health bar stuff
 func missile_attack():
 	pass
@@ -182,6 +186,8 @@ func ring_shot():
 		i.damage = sand_bullet_damage
 	#spawnedmissiles.global_rotation = angle+PI/2 * offset
 	get_tree().get_root().add_child(spawnedmissiles)
+	await get_tree().create_timer(2).timeout
+	attack_sound.play2()
 func ring_combo():
 	ring_shot()
 	await get_tree().create_timer(1.5).timeout
@@ -198,22 +204,29 @@ func sandstorm():
 	spawnedmissiles.global_position = CENTER
 	#spawnedmissiles.global_rotation = angle+PI/2 * offset
 	get_tree().get_root().add_child(spawnedmissiles)
+	await get_tree().create_timer(2).timeout
+	attack_sound.play2()
 	await get_tree().create_timer(0.2).timeout
 	spawnedmissiles = ringshot.instantiate()
 	spawnedmissiles.global_position = CENTER
 	spawnedmissiles.rotation = PI/16
 	#spawnedmissiles.global_rotation = angle+PI/2 * offset
 	get_tree().get_root().add_child(spawnedmissiles)
+	await get_tree().create_timer(2).timeout
+	attack_sound.play2()
 	await get_tree().create_timer(0.2).timeout
 	spawnedmissiles = ringshot.instantiate()
 	spawnedmissiles.global_position = CENTER
 	spawnedmissiles.rotation = PI/8
 	#spawnedmissiles.global_rotation = angle+PI/2 * offset
 	get_tree().get_root().add_child(spawnedmissiles)
+	await get_tree().create_timer(2).timeout
+	attack_sound.play2()
 
 func win():
 	stopped = true
-	await get_tree().create_timer(0.5).timeout
+	death_sound.play2()
+	await get_tree().create_timer(2).timeout
 	Global.round += 1
 	get_tree().change_scene_to_file("res://SelectionScreen.tscn")
 func _on_area_2d_2_body_entered(body):

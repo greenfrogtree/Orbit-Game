@@ -25,13 +25,13 @@ var text_dict = ["Empty, not much use at the moment, try adding something",
 #Time Machine: 10
 @export var storage = [0,2,2,0,0,0,0,0,0,2]
 @export var testing = false
-var storage_dict = [[0,2,2,0,0,0,0,0,0,2], [0,2,2,2,0,0,0,2,0,2]]
+var storage_dict = [[0,2,2,0,0,0,0,0,0,2], [0,2,2,2,0,0,0,2,0,2],[0,2,2,2,0,0,0,2,1,2],[0,2,2,2,0,0,1,2,1,2]]
 var spaceheld = 0
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	pass # Replace with function body.
 	selections = Global.ports
-	storage = storage_dict[Global.round-1]
+	storage = storage_dict[Global.round]
 	if testing:
 		storage = [2,2,2,2,2,2,2,2,2,2]
 	for i in range(5):
@@ -39,14 +39,16 @@ func _ready():
 	for i in range(5):
 		ports[i].text = name_dict[Global.ports[i]]
 	$RichTextLabel.text = text_dict[selections[0]]
-
+	print(storage)
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	pass
 	if Input.is_key_pressed(KEY_ENTER):
+		$Noise.play2()
 		get_tree().change_scene_to_file(Global.bosses[Global.round])
 	$SubViewport/Graphics.rotation += PI/4*delta
 	if Input.is_action_just_released("closer"):
+		$Noise.play2()
 		ports[cur_port].selected = false
 		ports[cur_port].triangle()
 		cur_port += 1
@@ -56,6 +58,7 @@ func _process(delta):
 		$RichTextLabel.text = text_dict[selections[cur_port]]
 		ports[cur_port].triangle()
 	if Input.is_action_just_released("further"):
+		$Noise.play2()
 		ports[cur_port].triangle()
 		ports[cur_port].selected = false
 		cur_port -= 1
@@ -65,6 +68,7 @@ func _process(delta):
 		ports[cur_port].triangle()
 		$RichTextLabel.text = text_dict[selections[cur_port]]
 	if Input.is_action_just_released("cw"):
+		$Noise.play2()
 		storage[selections[cur_port]]+=1
 		selections[cur_port] +=1
 		if selections[cur_port] >= 10:
@@ -80,6 +84,7 @@ func _process(delta):
 		$RichTextLabel.text = text_dict[selections[cur_port]]
 		$SubViewport/Graphics.refresh()
 	if Input.is_action_just_released("ccw"):
+		$Noise.play2()
 		storage[selections[cur_port]]+=1
 		selections[cur_port] -=1
 		if selections[cur_port] <= -1:

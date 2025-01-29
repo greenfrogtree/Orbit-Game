@@ -9,7 +9,7 @@ size = Vector2(1.52379, 3.5756)
 [sub_resource type="CircleShape2D" id="CircleShape2D_u8s88"]
 radius = 4.96021
 
-[node name="orbitingbullet" type="CharacterBody2D" node_paths=PackedStringArray("icon")]
+[node name="orbitingbullet" type="CharacterBody2D" node_paths=PackedStringArray("icon") groups=["enemybullet"]]
 position = Vector2(226, 122)
 rotation = 1.65067
 script = ExtResource("1_3p1y3")

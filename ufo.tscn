@@ -1,9 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://bkkuhtrvy8ehx"]
+[gd_scene load_steps=8 format=3 uid="uid://bkkuhtrvy8ehx"]
 
 [ext_resource type="Script" path="res://UFO.gd" id="1_i8x76"]
 [ext_resource type="Script" path="res://AsteroidLazer.gd" id="2_cv117"]
 [ext_resource type="Script" path="res://global.gd" id="3_gk8e6"]
 [ext_resource type="Texture2D" uid="uid://d4nplnaeb41l4" path="res://Ufo.png" id="4_ubtdn"]
+[ext_resource type="AudioStream" uid="uid://dlx0lxn47k84c" path="res://drive-download-20250129T061639Z-001/dash.wav" id="5_7k1st"]
+[ext_resource type="Script" path="res://pitch.gd" id="6_cqyr7"]
 
 [sub_resource type="Gradient" id="Gradient_5eaur"]
 colors = PackedColorArray(0.545459, 0.894976, 0.99567, 1, 1, 1, 1, 1)
@@ -101,3 +103,9 @@ position = Vector2(0, -12)
 remote_path = NodePath("../Icon")
 update_scale = false
 script = ExtResource("3_gk8e6")
+
+[node name="Spawn" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_7k1st")
+volume_db = 10.0
+script = ExtResource("6_cqyr7")
+lower_bound = 0.8

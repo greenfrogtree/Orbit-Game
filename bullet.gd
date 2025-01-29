@@ -24,6 +24,7 @@ var scaled = false
 var target = null
 var target_rotation = 0
 func _ready():
+	
 	if collision_disabled:
 		$CollisionShape2D.disabled = true
 

@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3 uid="uid://6gwhwgxxe3m6"]
+[gd_scene load_steps=30 format=3 uid="uid://6gwhwgxxe3m6"]
 
 [ext_resource type="Script" path="res://Camera2D.gd" id="1_eg8w7"]
 [ext_resource type="Script" path="res://Planet1.gd" id="3_hinmp"]
@@ -15,6 +15,10 @@
 [ext_resource type="Texture2D" uid="uid://fxxu4hhixycs" path="res://Space Background (1).png" id="11_f2dav"]
 [ext_resource type="Texture2D" uid="uid://cv0f6ys11ce2n" path="res://Space Background (3).png" id="12_baqeg"]
 [ext_resource type="Texture2D" uid="uid://cklk3v63ieawy" path="res://Space Background (4).png" id="14_6ycas"]
+[ext_resource type="AudioStream" uid="uid://ne2g8xc58n4g" path="res://drive-download-20250129T061639Z-001/HitPlanet.wav" id="16_buynx"]
+[ext_resource type="Script" path="res://pitch.gd" id="17_dd377"]
+[ext_resource type="AudioStream" uid="uid://dmpahhc0p0wgp" path="res://drive-download-20250129T061639Z-001/PlanetDeath.wav" id="18_3aknl"]
+[ext_resource type="AudioStream" uid="uid://fuppg6ofuqct" path="res://drive-download-20250129T061639Z-001/Asteroid.wav" id="19_tgqkj"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_46cc1"]
 radius = 63.0317
@@ -91,11 +95,14 @@ position_smoothing_enabled = true
 script = ExtResource("1_eg8w7")
 Character = NodePath("../Player")
 
-[node name="Planet1" type="StaticBody2D" parent="." node_paths=PackedStringArray("player") groups=["planet"]]
+[node name="Planet1" type="StaticBody2D" parent="." node_paths=PackedStringArray("player", "hurt_sound", "death_sound", "attack_sound") groups=["planet"]]
 position = Vector2(240, 135)
 collision_layer = 3
 script = ExtResource("3_hinmp")
 player = NodePath("../Player")
+hurt_sound = NodePath("../Hurt")
+death_sound = NodePath("../Death")
+attack_sound = NodePath("../Attack")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Planet1" groups=["planet"]]
 shape = SubResource("CircleShape2D_46cc1")
@@ -237,3 +244,22 @@ texture = ExtResource("12_baqeg")
 z_index = -1
 position = Vector2(235, 780)
 texture = ExtResource("14_6ycas")
+
+[node name="Hurt" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("16_buynx")
+volume_db = 10.0
+pitch_scale = 0.8
+script = ExtResource("17_dd377")
+upper_bound = 0.8
+
+[node name="Death" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("18_3aknl")
+volume_db = 3.0
+script = ExtResource("17_dd377")
+
+[node name="Attack" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("19_tgqkj")
+volume_db = 3.0
+pitch_scale = 0.8
+script = ExtResource("17_dd377")
+lower_bound = 0.8

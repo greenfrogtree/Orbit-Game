@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://d4k0epfwpj2p"]
+[gd_scene load_steps=38 format=3 uid="uid://d4k0epfwpj2p"]
 
 [ext_resource type="Script" path="res://Player.gd" id="1_wtwne"]
 [ext_resource type="Script" path="res://Port.gd" id="2_sgt2u"]
@@ -18,6 +18,15 @@
 [ext_resource type="Texture2D" uid="uid://dfxhpke5v0lxe" path="res://Recon.png" id="11_wfdye"]
 [ext_resource type="Texture2D" uid="uid://cmak8nk7d1eny" path="res://Lava Lamp.png" id="11_ypx5g"]
 [ext_resource type="Texture2D" uid="uid://ta83a6k5hk54" path="res://Saw.png" id="15_srtes"]
+[ext_resource type="AudioStream" uid="uid://dp8rglxx2x585" path="res://drive-download-20250129T061639Z-001/DamgeTaken.wav" id="19_h5xj0"]
+[ext_resource type="AudioStream" uid="uid://csj65gbuk1e8h" path="res://drive-download-20250129T061639Z-001/LaserProjectile.wav" id="20_7md34"]
+[ext_resource type="AudioStream" uid="uid://b8law4oaqmkuw" path="res://drive-download-20250129T061639Z-001/SustainedLaser.wav" id="21_apdu2"]
+[ext_resource type="AudioStream" uid="uid://ca51utfgt07ln" path="res://drive-download-20250129T061639Z-001/PlayerDeath.wav" id="21_ymagv"]
+[ext_resource type="AudioStream" uid="uid://cogxijxycngo3" path="res://drive-download-20250129T061639Z-001/Shrapnel.wav" id="22_fcpw6"]
+[ext_resource type="Script" path="res://pitch.gd" id="23_nepmp"]
+[ext_resource type="AudioStream" uid="uid://e4q3to0efp42" path="res://drive-download-20250129T061639Z-001/Saw.wav" id="25_dis3x"]
+[ext_resource type="AudioStream" uid="uid://dev3rv2e58xkb" path="res://drive-download-20250129T061639Z-001/Blasters.wav" id="25_unrru"]
+[ext_resource type="AudioStream" uid="uid://b2lusrmnmosbo" path="res://drive-download-20250129T061639Z-001/Fireball.wav" id="27_fn74x"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qulei"]
 radius = 8.06226
@@ -74,11 +83,13 @@ b = Vector2(-11, 10)
 offsets = PackedFloat32Array(0, 0.139241, 1)
 colors = PackedColorArray(0.854902, 0.52549, 0.243137, 0, 0.854902, 0.52549, 0.243137, 1, 0.909804, 0.756863, 0.439216, 1)
 
-[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("dash_particles") groups=["player"]]
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("dash_particles", "hurt_noise", "death_noise") groups=["player"]]
 position = Vector2(99, 147)
 collision_layer = 3
 script = ExtResource("1_wtwne")
 dash_particles = NodePath("CPUParticles2D")
+hurt_noise = NodePath("Hurt")
+death_noise = NodePath("Death")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["player"]]
 visible = false
@@ -370,7 +381,7 @@ visible = false
 offset_right = 40.0
 offset_bottom = 23.0
 
-[node name="Ports" type="Node2D" parent="." node_paths=PackedStringArray("ports", "shield1", "shield2", "shrapnel1", "shrapnel2", "blaster")]
+[node name="Ports" type="Node2D" parent="." node_paths=PackedStringArray("ports", "shield1", "shield2", "shrapnel1", "shrapnel2", "blaster", "sounds")]
 script = ExtResource("7_agh7f")
 ports = [NodePath("Port0"), NodePath("Port1"), NodePath("Port2"), NodePath("Port3"), NodePath("Port4")]
 shield1 = NodePath("../SubViewport/Graphics/Shield1")
@@ -378,6 +389,7 @@ shield2 = NodePath("../SubViewport/Graphics/Shield2")
 shrapnel1 = NodePath("../SubViewport/Graphics/Shrapnel1")
 shrapnel2 = NodePath("../SubViewport/Graphics/Shrapnel2")
 blaster = NodePath("../SubViewport/Graphics/Blaster1")
+sounds = [NodePath("../Lazer"), NodePath("../SustainedLazer"), NodePath("../Shrapnel"), NodePath("../Saw"), NodePath("../Blasters"), NodePath("../BlastersDown"), NodePath("../Shields")]
 
 [node name="Port0" type="Node2D" parent="Ports" node_paths=PackedStringArray("laser", "saw_sprite")]
 script = ExtResource("2_sgt2u")
@@ -804,7 +816,6 @@ remote_path = NodePath("../Lazer")
 [node name="Lazer" type="Line2D" parent="Ports/Port4/RayCast2D" groups=["pp"]]
 z_index = 1
 position = Vector2(7.62939e-06, -12)
-scale = Vector2(1, 1)
 points = PackedVector2Array(0, -11, 0, -11)
 width = 4.0
 default_color = Color(0.411765, 1, 1, 1)
@@ -899,6 +910,68 @@ color_ramp = SubResource("Gradient_7j5ch")
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="."]
 remote_path = NodePath("../CPUParticles2D")
+
+[node name="Hurt" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("19_h5xj0")
+volume_db = 3.0
+pitch_scale = 0.6
+script = ExtResource("23_nepmp")
+
+[node name="Death" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("21_ymagv")
+volume_db = 3.0
+pitch_scale = 0.8
+script = ExtResource("23_nepmp")
+
+[node name="Lazer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("20_7md34")
+volume_db = 2.0
+pitch_scale = 0.5
+attenuation = 23.9436
+script = ExtResource("23_nepmp")
+upper_bound = 0.8
+
+[node name="SustainedLazer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("21_apdu2")
+volume_db = 1.0
+script = ExtResource("23_nepmp")
+
+[node name="Shrapnel" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("22_fcpw6")
+volume_db = 0.5
+pitch_scale = 0.6
+script = ExtResource("23_nepmp")
+upper_bound = 0.8
+lower_bound = 0.6
+
+[node name="Saw" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("25_dis3x")
+volume_db = 0.5
+pitch_scale = 0.7
+script = ExtResource("23_nepmp")
+
+[node name="Blasters" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("25_unrru")
+volume_db = 0.5
+pitch_scale = 0.6
+attenuation = 19.0273
+script = ExtResource("23_nepmp")
+upper_bound = 0.8
+lower_bound = 0.6
+
+[node name="BlastersDown" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("27_fn74x")
+volume_db = 1.0
+attenuation = 19.0273
+script = ExtResource("23_nepmp")
+upper_bound = 0.8
+lower_bound = 0.6
+
+[node name="Shields" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("19_h5xj0")
+volume_db = 0.5
+pitch_scale = 0.9
+script = ExtResource("23_nepmp")
 
 [connection signal="area_entered" from="Ports/Port0/SawArea" to="Ports/Port0" method="_on_saw_area_area_entered"]
 [connection signal="area_exited" from="Ports/Port0/SawArea" to="Ports/Port0" method="_on_saw_area_area_exited"]

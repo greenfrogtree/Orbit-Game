@@ -42,6 +42,7 @@ var blaster_icon
 var blaster_timer = 0
 var blaster_over = 0
 var restarted = false
+var laser_sfx = false
 #Laser Cell: 1
 #Shrapnel Turret: 2
 #Giant Saw :3
@@ -98,6 +99,10 @@ func _process(delta):
 		1:
 			damage_tick -= delta
 			if $RayCast2D.is_colliding() and $RayCast2D.get_collider().is_in_group("planet"):
+				if !laser_sfx:
+					laser_sfx = true
+					get_parent().sounds[0].play2()
+					get_parent().sounds[1].playing = true
 				laser.start()
 				laser.points[0]= to_local($Laser_Start.global_position)
 				laser.points[1]= to_local($RayCast2D.get_collision_point())
@@ -105,7 +110,13 @@ func _process(delta):
 					$RayCast2D.get_collider().damage(laser_damage)
 					damage_tick = laser_tick
 					#print("laser_damage")
-			else: laser.end()
+
+			else: 
+				laser.end()
+				if laser_sfx:
+					laser_sfx = false
+					get_parent().sounds[1].playing = false
+			
 		2:
 			if $RayCast2D.is_colliding() and $RayCast2D.get_collider().is_in_group("planet"):
 				#charging/play animation
@@ -113,6 +124,7 @@ func _process(delta):
 				if spreadtimer <= 0:
 					#fire
 					spawn(spreadbullet)
+					get_parent().sounds[2].play2()
 					if shrapnel_icon.get_child(0)!= null:
 						shrapnel_icon.get_child(0).emitting = true
 					#print("spawn")
@@ -124,7 +136,7 @@ func _process(delta):
 			if saw_area > 0:
 				if !saw_activated:
 					saw_activated = true
-				
+					get_parent().sounds[3].playing = true
 				$"SawArea/Saw Point".scale = lerp($"SawArea/Saw Point".scale, Vector2(0.2,0.2), 0.5)
 				$"SawArea/Saw Point".position.y = lerpf($"SawArea/Saw Point".position.y, -28, 0.5)
 				$"SawArea/Saw Point".rotation += 10*delta
@@ -138,9 +150,11 @@ func _process(delta):
 				$"SawArea/Saw Point".rotation += 5*delta
 				if saw_activated:
 					saw_activated = false
+					get_parent().sounds[3].playing = false
 				if 	$"SawArea/Saw Point".scale.length() >0.1:
 					$"SawArea/Saw Point".scale -= Vector2(0.5,0.5)*delta
 					$"SawArea/Saw Point".position.y += 20*delta
+
 				
 					
 					
@@ -177,6 +191,7 @@ func _process(delta):
 					#fire
 					spawn(superbullet)
 					spawn(superbullet)
+					get_parent().sounds[4].play2()
 					#print("spawn")
 					supertimer = supertime/lamp_boost
 				if blaster_over >= 0:
@@ -188,7 +203,8 @@ func _process(delta):
 					blaster_timer = 0
 					blaster_over = blaster_limit
 					restarted = false
-					blaster_icon.get_child(0).emitting  = true
+					blaster_icon.get_child(0).emitting  = true		
+					get_parent().sounds[5].play2()
 				if blaster_over <= 0 and !restarted:
 					restarted = true
 					blaster_icon.get_child(0).emitting  = false
@@ -252,6 +268,7 @@ func _on_area_2d_body_entered(body):
 			if !body.is_in_group("homing") and shield_factor >=1:
 				body.get_parent().die()
 				shield_factor = 0
+				get_parent().sounds[6].play2()
 
 
 func _on_saw_area_area_entered(area):
@@ -277,3 +294,4 @@ func _on_area_2d_area_entered(area):
 			if !area.is_in_group("homing") and shield_factor >=1:
 				area.get_parent().die()
 				shield_factor = 0
+				get_parent().sounds[6].play2()

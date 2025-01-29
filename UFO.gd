@@ -6,11 +6,13 @@ var player
 @export var icon: Sprite2D
 @export var particles2: CPUParticles2D
 @export var activated = false
+@export var appear_noise: AudioStreamPlayer2D
 var disappear_timer = 0
 var radius = 0
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	pass # Replace with function body.
+	$Spawn.play2()
 	if lazer:
 		tree_exited.connect(lazer.queue_free)
 		Global.add_to_group.emit(lazer, "pp")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3 uid="uid://cfllqeuani86y"]
+[gd_scene load_steps=28 format=3 uid="uid://cfllqeuani86y"]
 
 [ext_resource type="Script" path="res://Moon.gd" id="1_dt53m"]
 [ext_resource type="Script" path="res://SelectionScreen.gd" id="1_gy563"]
@@ -19,6 +19,8 @@
 [ext_resource type="Texture2D" uid="uid://52kpm3i17w31" path="res://Triangle.png" id="12_htwm5"]
 [ext_resource type="Texture2D" uid="uid://dfxhpke5v0lxe" path="res://Recon.png" id="12_nflwd"]
 [ext_resource type="Texture2D" uid="uid://cmak8nk7d1eny" path="res://Lava Lamp.png" id="12_x6wx3"]
+[ext_resource type="AudioStream" uid="uid://fuppg6ofuqct" path="res://drive-download-20250129T061639Z-001/Asteroid.wav" id="20_6we0m"]
+[ext_resource type="Script" path="res://pitch.gd" id="21_3q8tx"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hypui"]
 shader = ExtResource("2_f3ssa")
@@ -62,7 +64,6 @@ viewport_path = NodePath("SubViewport2")
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_gy563")
-testing = true
 
 [node name="SubViewport" type="SubViewport" parent="."]
 transparent_bg = true
@@ -122,6 +123,13 @@ scale = Vector2(3, 3)
 texture = ExtResource("10_s1v5f")
 offset = Vector2(0, 25)
 
+[node name="Shrapnel2" type="Sprite2D" parent="SubViewport/Graphics"]
+visible = false
+z_index = -1
+scale = Vector2(3, 3)
+texture = ExtResource("10_s1v5f")
+offset = Vector2(0, 25)
+
 [node name="Saw1" type="Sprite2D" parent="SubViewport/Graphics"]
 visible = false
 z_index = -1
@@ -169,6 +177,12 @@ scale = Vector2(1.5, 1.5)
 texture = ExtResource("12_nflwd")
 offset = Vector2(0, -140)
 
+[node name="Recon2" type="Sprite2D" parent="SubViewport/Graphics"]
+z_index = -1
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("12_nflwd")
+offset = Vector2(0, -140)
+
 [node name="Time1" type="Sprite2D" parent="SubViewport/Graphics"]
 visible = false
 z_index = -1
@@ -180,10 +194,6 @@ rotation = 1.25664
 scale = Vector2(3, 3)
 texture = ExtResource("5_702ta")
 
-[node name="Shrapnel2" type="Sprite2D" parent="SubViewport/Graphics"]
-visible = false
-z_index = -1
-
 [node name="Precision2" type="Sprite2D" parent="SubViewport/Graphics"]
 visible = false
 z_index = -1
@@ -193,10 +203,6 @@ visible = false
 z_index = -1
 
 [node name="Blaster2" type="Sprite2D" parent="SubViewport/Graphics"]
-visible = false
-z_index = -1
-
-[node name="Recon2" type="Sprite2D" parent="SubViewport/Graphics"]
 visible = false
 z_index = -1
 
@@ -526,3 +532,11 @@ text = "Use WASD or arrow Keys to Change Weapons
 "
 script = ExtResource("11_q4jea")
 selected = true
+
+[node name="Noise" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("20_6we0m")
+volume_db = 2.0
+pitch_scale = 3.0
+script = ExtResource("21_3q8tx")
+upper_bound = 3.0
+lower_bound = 2.0
