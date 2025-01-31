@@ -1,9 +1,11 @@
-[gd_scene load_steps=22 format=3 uid="uid://cgpodsqdo6xgk"]
+[gd_scene load_steps=29 format=3 uid="uid://cgpodsqdo6xgk"]
 
 [ext_resource type="Script" path="res://Camera2D.gd" id="1_k4nnh"]
 [ext_resource type="Script" path="res://PlanetOrrakis.gd" id="2_o2pld"]
+[ext_resource type="Texture2D" uid="uid://c0y7vyfd52dmw" path="res://BossBare.aseprite" id="3_ypr61"]
 [ext_resource type="Texture2D" uid="uid://b0gkyfa6oxoca" path="res://icon.svg" id="5_i1u5w"]
 [ext_resource type="Script" path="res://ProgressBar2.gd" id="5_n32x8"]
+[ext_resource type="Texture2D" uid="uid://bojx4k1mexgdd" path="res://BossBarPlayer.aseprite" id="5_yffjr"]
 [ext_resource type="Shader" path="res://Sand.gdshader" id="7_b8hcd"]
 [ext_resource type="Script" path="res://PPLayer.gd" id="11_sib35"]
 [ext_resource type="PackedScene" uid="uid://d4k0epfwpj2p" path="res://Player.tscn" id="12_avw16"]
@@ -15,12 +17,34 @@
 [ext_resource type="AudioStream" uid="uid://fuppg6ofuqct" path="res://drive-download-20250129T061639Z-001/Asteroid.wav" id="15_56sln"]
 [ext_resource type="Texture2D" uid="uid://cv0f6ys11ce2n" path="res://Space Background (3).png" id="15_rfc5f"]
 [ext_resource type="Texture2D" uid="uid://cklk3v63ieawy" path="res://Space Background (4).png" id="16_jsgfk"]
+[ext_resource type="AudioStream" uid="uid://d1atjydukkqvp" path="res://drive-download-20250129T061639Z-001/at_the_end_of_hope_loop_emma_ma_vs_vitalezz_plus_wormhole_travel_224bpm.ogg" id="16_nuq1p"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_46cc1"]
 radius = 63.0317
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vdgqd"]
 radius = 64.0703
+
+[sub_resource type="Theme" id="Theme_sbgi7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fb6oc"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.388235, 0.670588, 0.247059, 0)
+border_color = Color(0.388235, 0.670588, 0.247059, 0)
+corner_detail = 1
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vimg3"]
+bg_color = Color(0.909804, 0.756863, 0.439216, 1)
+corner_detail = 1
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cbub5"]
+bg_color = Color(1, 1, 1, 1)
+corner_detail = 1
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lv1o8"]
 shader = ExtResource("7_b8hcd")
@@ -78,21 +102,38 @@ shape = SubResource("CircleShape2D_vdgqd")
 layer = 3
 
 [node name="ProgressBar" type="ProgressBar" parent="Planet1/CanvasLayer"]
-offset_left = 130.0
-offset_top = 231.0
-offset_right = 351.0
-offset_bottom = 247.0
+texture_filter = 1
+offset_left = 128.0
+offset_top = 251.0
+offset_right = 354.0
+offset_bottom = 260.0
+scale = Vector2(0.997495, 0.984467)
+theme = SubResource("Theme_sbgi7")
+theme_override_styles/background = SubResource("StyleBoxFlat_fb6oc")
+theme_override_styles/fill = SubResource("StyleBoxFlat_vimg3")
 show_percentage = false
 
+[node name="BossBare" type="Sprite2D" parent="Planet1/CanvasLayer"]
+position = Vector2(240, 254)
+texture = ExtResource("3_ypr61")
+
 [node name="ProgressBar2" type="ProgressBar" parent="Planet1/CanvasLayer" node_paths=PackedStringArray("player")]
-offset_left = 443.0
-offset_top = 193.0
-offset_right = 575.0
-offset_bottom = 206.0
-rotation = -1.57079
+texture_filter = 1
+offset_left = 457.0
+offset_top = 178.0
+offset_right = 560.0
+offset_bottom = 185.0
+rotation = -1.5708
+theme = SubResource("Theme_sbgi7")
+theme_override_styles/background = SubResource("StyleBoxFlat_fb6oc")
+theme_override_styles/fill = SubResource("StyleBoxFlat_cbub5")
 show_percentage = false
 script = ExtResource("5_n32x8")
 player = NodePath("../../../Player")
+
+[node name="BossBare2" type="Sprite2D" parent="Planet1/CanvasLayer"]
+position = Vector2(461, 187)
+texture = ExtResource("5_yffjr")
 
 [node name="Rotation" type="Node2D" parent="Planet1"]
 scale = Vector2(1, 0.995188)
@@ -212,7 +253,7 @@ texture = ExtResource("16_jsgfk")
 
 [node name="Hurt" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("12_xkge1")
-volume_db = 10.0
+volume_db = 3.0
 pitch_scale = 0.8
 script = ExtResource("13_i336b")
 upper_bound = 0.8
@@ -226,6 +267,13 @@ script = ExtResource("13_i336b")
 stream = ExtResource("15_56sln")
 volume_db = 3.0
 pitch_scale = 0.8
+script = ExtResource("13_i336b")
+lower_bound = 0.8
+
+[node name="Music" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("16_nuq1p")
+volume_db = -5.0
+autoplay = true
 script = ExtResource("13_i336b")
 lower_bound = 0.8
 

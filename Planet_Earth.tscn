@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://6gwhwgxxe3m6"]
+[gd_scene load_steps=31 format=3 uid="uid://6gwhwgxxe3m6"]
 
 [ext_resource type="Script" path="res://Camera2D.gd" id="1_eg8w7"]
 [ext_resource type="Script" path="res://Planet1.gd" id="3_hinmp"]
@@ -19,6 +19,7 @@
 [ext_resource type="Script" path="res://pitch.gd" id="17_dd377"]
 [ext_resource type="AudioStream" uid="uid://dmpahhc0p0wgp" path="res://drive-download-20250129T061639Z-001/PlanetDeath.wav" id="18_3aknl"]
 [ext_resource type="AudioStream" uid="uid://fuppg6ofuqct" path="res://drive-download-20250129T061639Z-001/Asteroid.wav" id="19_tgqkj"]
+[ext_resource type="AudioStream" uid="uid://bech7x22uo648" path="res://drive-download-20250129T061639Z-001/singularity_action.wav" id="20_a4x0r"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_46cc1"]
 radius = 63.0317
@@ -39,7 +40,7 @@ corner_detail = 1
 anti_aliasing = false
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4c3yd"]
-bg_color = Color(0.388235, 0.670588, 0.247059, 1)
+bg_color = Color(0.741176, 0.894118, 0.65098, 1)
 corner_detail = 1
 anti_aliasing = false
 
@@ -117,10 +118,10 @@ layer = 3
 
 [node name="ProgressBar" type="ProgressBar" parent="Planet1/CanvasLayer"]
 texture_filter = 1
-offset_left = 127.0
-offset_top = 250.0
-offset_right = 353.0
-offset_bottom = 259.0
+offset_left = 128.0
+offset_top = 251.0
+offset_right = 354.0
+offset_bottom = 260.0
 scale = Vector2(0.997495, 0.984467)
 theme = SubResource("Theme_nkuqu")
 theme_override_styles/background = SubResource("StyleBoxFlat_obk1t")
@@ -133,10 +134,10 @@ texture = ExtResource("4_3s3ae")
 
 [node name="ProgressBar2" type="ProgressBar" parent="Planet1/CanvasLayer" node_paths=PackedStringArray("player")]
 texture_filter = 1
-offset_left = 446.0
-offset_top = 164.0
-offset_right = 549.0
-offset_bottom = 171.0
+offset_left = 457.0
+offset_top = 178.0
+offset_right = 560.0
+offset_bottom = 185.0
 rotation = -1.5708
 theme = SubResource("Theme_nkuqu")
 theme_override_styles/background = SubResource("StyleBoxFlat_obk1t")
@@ -146,7 +147,7 @@ script = ExtResource("5_abnnr")
 player = NodePath("../../../Player")
 
 [node name="BossBare2" type="Sprite2D" parent="Planet1/CanvasLayer"]
-position = Vector2(450, 173)
+position = Vector2(461, 187)
 texture = ExtResource("5_x37au")
 
 [node name="Rotation" type="Node2D" parent="Planet1"]
@@ -247,7 +248,7 @@ texture = ExtResource("14_6ycas")
 
 [node name="Hurt" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("16_buynx")
-volume_db = 10.0
+volume_db = 3.0
 pitch_scale = 0.8
 script = ExtResource("17_dd377")
 upper_bound = 0.8
@@ -261,5 +262,12 @@ script = ExtResource("17_dd377")
 stream = ExtResource("19_tgqkj")
 volume_db = 3.0
 pitch_scale = 0.8
+script = ExtResource("17_dd377")
+lower_bound = 0.8
+
+[node name="Music" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("20_a4x0r")
+volume_db = -10.0
+autoplay = true
 script = ExtResource("17_dd377")
 lower_bound = 0.8

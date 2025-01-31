@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3 uid="uid://cfllqeuani86y"]
+[gd_scene load_steps=29 format=3 uid="uid://cfllqeuani86y"]
 
 [ext_resource type="Script" path="res://Moon.gd" id="1_dt53m"]
 [ext_resource type="Script" path="res://SelectionScreen.gd" id="1_gy563"]
@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://cmak8nk7d1eny" path="res://Lava Lamp.png" id="12_x6wx3"]
 [ext_resource type="AudioStream" uid="uid://fuppg6ofuqct" path="res://drive-download-20250129T061639Z-001/Asteroid.wav" id="20_6we0m"]
 [ext_resource type="Script" path="res://pitch.gd" id="21_3q8tx"]
+[ext_resource type="AudioStream" uid="uid://bghw0v4up1yu7" path="res://drive-download-20250129T061639Z-001/b423b42.wav" id="22_3eybq"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hypui"]
 shader = ExtResource("2_f3ssa")
@@ -529,14 +530,23 @@ theme_override_font_sizes/normal_font_size = 13
 bbcode_enabled = true
 text = "Use WASD or arrow Keys to Change Weapons
 [ENTER] to go to next boss
+There are new items unlocked every round
 "
 script = ExtResource("11_q4jea")
 selected = true
 
 [node name="Noise" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("20_6we0m")
-volume_db = 2.0
-pitch_scale = 3.0
+volume_db = 1.0
+pitch_scale = 10.0
+script = ExtResource("21_3q8tx")
+upper_bound = 3.0
+lower_bound = 2.0
+
+[node name="Music" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("22_3eybq")
+volume_db = 1.0
+autoplay = true
 script = ExtResource("21_3q8tx")
 upper_bound = 3.0
 lower_bound = 2.0

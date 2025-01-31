@@ -15,6 +15,7 @@ var relposition = Vector2(0,0)
 @export var dash_particles: CPUParticles2D
 @export var hurt_noise: AudioStreamPlayer2D
 @export var death_noise: AudioStreamPlayer2D
+@export var dash_noise: AudioStreamPlayer2D
 var impact_timer = 0
 var switch_cooldown = 0
 var dash_cooldown = 0
@@ -47,7 +48,7 @@ func _ready():
 	
 	pass # Replace with function body.
 	position = CENTER - Vector2(radius+50,0) 
-	if Global.round == 1:
+	if Global.round == 2:
 		position = CENTER - Vector2(radius,0)
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta):
@@ -56,6 +57,7 @@ func _physics_process(delta):
 	dash_cooldown -= delta
 	switch_cooldown -= delta
 	if Input.is_action_just_released("Switch") and switch_cooldown <= 0 and impact_timer <=0:
+		dash_noise.play2()
 		switch_cooldown = 1
 		changing_direction = true
 		if to_ccw:
@@ -81,6 +83,8 @@ func _physics_process(delta):
 	dash_particles.emitting = false
 	if Input.is_action_pressed("dash") and cur_dash <thrusters_limit and dash_cooldown <= 0 and abs(changing_factor) == 1:
 		dash_particles.emitting = true
+		if !dash_noise.playing:
+			dash_noise.playing = true
 		#print("dash")
 		cur_dash += delta
 		dash_held += delta
@@ -136,6 +140,7 @@ func _physics_process(delta):
 		var collision = get_slide_collision(i)
 		if collision.get_collider() != null && collision.get_collider().is_in_group("planet"):
 			damage(50)
+			print("collision")
 			collision_timer = 0.1
 			impact_timer = 0.2
 			collision_normal = collision.get_normal()*100
@@ -199,6 +204,7 @@ func damage(num):
 		health -= num
 		health_timer = health_tick
 		hurt_noise.play2()
+		print("player_hit")
 		#print(health)
 func die():
 	death_noise.play()

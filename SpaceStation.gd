@@ -61,8 +61,8 @@ func _physics_process(delta):
 	$SubViewport/Graphics/Moon2.material.set_shader_parameter("time", elapsed_time *$SubViewport/Graphics/Moon2.material.get_shader_parameter("time_speed")*12)
 	pass
 	if player and damage_tick <= 0:
-
 		player.damage(damageamount)
+		print("asteroid")
 		damage_tick = 0.1
 	damage_tick -= delta
 	relposition = CENTER - global_position

@@ -15,7 +15,7 @@ size = Vector2(8.05429, 20)
 position = Vector2(-4, 10)
 collision_layer = 0
 script = ExtResource("1_wmuxp")
-damage = 4.0
+damage = 5.0
 icon = NodePath("Icon")
 collision_disabled = true
 
@@ -49,7 +49,7 @@ shape = SubResource("RectangleShape2D_52e4x")
 position = Vector2(4, 10)
 collision_layer = 0
 script = ExtResource("1_wmuxp")
-damage = 4.0
+damage = 5.0
 icon = NodePath("Icon")
 collision_disabled = true
 

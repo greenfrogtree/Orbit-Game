@@ -1,7 +1,9 @@
-[gd_scene load_steps=21 format=3 uid="uid://cv1jnh0c4p6dh"]
+[gd_scene load_steps=33 format=3 uid="uid://cv1jnh0c4p6dh"]
 
 [ext_resource type="Script" path="res://Camera2D.gd" id="1_w66lt"]
 [ext_resource type="Script" path="res://AlphaCentauri.gd" id="2_tlpip"]
+[ext_resource type="Texture2D" uid="uid://c0y7vyfd52dmw" path="res://BossBare.aseprite" id="3_k6u5y"]
+[ext_resource type="Texture2D" uid="uid://bojx4k1mexgdd" path="res://BossBarPlayer.aseprite" id="5_ggngn"]
 [ext_resource type="Script" path="res://ProgressBar2.gd" id="5_og7wo"]
 [ext_resource type="Texture2D" uid="uid://b0gkyfa6oxoca" path="res://icon.svg" id="6_27rm7"]
 [ext_resource type="Shader" path="res://StarBlobs.gdshader" id="7_404m7"]
@@ -13,12 +15,39 @@
 [ext_resource type="Texture2D" uid="uid://fxxu4hhixycs" path="res://Space Background (1).png" id="11_3i6dj"]
 [ext_resource type="Texture2D" uid="uid://cv0f6ys11ce2n" path="res://Space Background (3).png" id="12_gljky"]
 [ext_resource type="Texture2D" uid="uid://cklk3v63ieawy" path="res://Space Background (4).png" id="13_qxv0p"]
+[ext_resource type="AudioStream" uid="uid://ne2g8xc58n4g" path="res://drive-download-20250129T061639Z-001/HitPlanet.wav" id="14_vih0r"]
+[ext_resource type="Script" path="res://pitch.gd" id="15_bu3lt"]
+[ext_resource type="AudioStream" uid="uid://dmpahhc0p0wgp" path="res://drive-download-20250129T061639Z-001/PlanetDeath.wav" id="16_lww88"]
+[ext_resource type="AudioStream" uid="uid://fuppg6ofuqct" path="res://drive-download-20250129T061639Z-001/Asteroid.wav" id="17_4otht"]
+[ext_resource type="AudioStream" uid="uid://coelblg5ds57l" path="res://drive-download-20250129T061639Z-001/FireTorrent.wav" id="18_5pdo7"]
+[ext_resource type="AudioStream" uid="uid://diifqwosjikru" path="res://drive-download-20250129T061639Z-001/fight_looped.wav" id="19_5w01q"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_46cc1"]
 radius = 63.0317
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vdgqd"]
 radius = 64.0703
+
+[sub_resource type="Theme" id="Theme_jsk2q"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vl3ou"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.388235, 0.670588, 0.247059, 0)
+border_color = Color(0.388235, 0.670588, 0.247059, 0)
+corner_detail = 1
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mcvyq"]
+bg_color = Color(0.968627, 0.737255, 0.415686, 1)
+corner_detail = 1
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gk2x3"]
+bg_color = Color(1, 1, 1, 1)
+corner_detail = 1
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5144d"]
 shader = ExtResource("7_404m7")
@@ -78,11 +107,15 @@ position_smoothing_enabled = true
 script = ExtResource("1_w66lt")
 Character = NodePath("../Player")
 
-[node name="Planet1" type="StaticBody2D" parent="." node_paths=PackedStringArray("player", "fire_particles1", "fire_particles2") groups=["planet"]]
+[node name="Planet1" type="StaticBody2D" parent="." node_paths=PackedStringArray("player", "hurt_sound", "death_sound", "attack_sound", "attack_2", "fire_particles1", "fire_particles2") groups=["planet"]]
 position = Vector2(240, 135)
 collision_layer = 3
 script = ExtResource("2_tlpip")
 player = NodePath("../Player")
+hurt_sound = NodePath("../Hurt")
+death_sound = NodePath("../Death")
+attack_sound = NodePath("../Attack")
+attack_2 = NodePath("../Attack2")
 fire_particles1 = NodePath("Radiation/CPUParticles2D")
 fire_particles2 = NodePath("Radiation2/CPUParticles2D")
 
@@ -98,21 +131,38 @@ shape = SubResource("CircleShape2D_vdgqd")
 layer = 3
 
 [node name="ProgressBar" type="ProgressBar" parent="Planet1/CanvasLayer"]
-offset_left = 130.0
-offset_top = 231.0
-offset_right = 351.0
-offset_bottom = 247.0
+texture_filter = 1
+offset_left = 128.0
+offset_top = 251.0
+offset_right = 354.0
+offset_bottom = 260.0
+scale = Vector2(0.997495, 0.984467)
+theme = SubResource("Theme_jsk2q")
+theme_override_styles/background = SubResource("StyleBoxFlat_vl3ou")
+theme_override_styles/fill = SubResource("StyleBoxFlat_mcvyq")
 show_percentage = false
 
+[node name="BossBare" type="Sprite2D" parent="Planet1/CanvasLayer"]
+position = Vector2(240, 254)
+texture = ExtResource("3_k6u5y")
+
 [node name="ProgressBar2" type="ProgressBar" parent="Planet1/CanvasLayer" node_paths=PackedStringArray("player")]
-offset_left = 443.0
-offset_top = 193.0
-offset_right = 575.0
-offset_bottom = 206.0
-rotation = -1.57079
+texture_filter = 1
+offset_left = 457.0
+offset_top = 178.0
+offset_right = 560.0
+offset_bottom = 185.0
+rotation = -1.5708
+theme = SubResource("Theme_jsk2q")
+theme_override_styles/background = SubResource("StyleBoxFlat_vl3ou")
+theme_override_styles/fill = SubResource("StyleBoxFlat_gk2x3")
 show_percentage = false
 script = ExtResource("5_og7wo")
 player = NodePath("../../../Player")
+
+[node name="BossBare2" type="Sprite2D" parent="Planet1/CanvasLayer"]
+position = Vector2(461, 187)
+texture = ExtResource("5_ggngn")
 
 [node name="Rotation" type="Node2D" parent="Planet1"]
 scale = Vector2(1, 0.995188)
@@ -173,7 +223,6 @@ visible = false
 enabled = false
 target_position = Vector2(0, -351)
 collision_mask = 6
-collide_with_areas = true
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="Planet1/Radiation" groups=["pp"]]
 visible = false
@@ -198,7 +247,6 @@ visible = false
 enabled = false
 target_position = Vector2(0, -351)
 collision_mask = 6
-collide_with_areas = true
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="Planet1/Radiation2" groups=["pp"]]
 visible = false
@@ -261,3 +309,36 @@ texture = ExtResource("12_gljky")
 z_index = -1
 position = Vector2(235, 780)
 texture = ExtResource("13_qxv0p")
+
+[node name="Hurt" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("14_vih0r")
+volume_db = 10.0
+pitch_scale = 0.8
+script = ExtResource("15_bu3lt")
+upper_bound = 0.8
+
+[node name="Death" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("16_lww88")
+volume_db = 3.0
+script = ExtResource("15_bu3lt")
+
+[node name="Attack" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("17_4otht")
+volume_db = 3.0
+pitch_scale = 0.8
+script = ExtResource("15_bu3lt")
+lower_bound = 0.8
+
+[node name="Attack2" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("18_5pdo7")
+volume_db = 3.0
+pitch_scale = 0.8
+script = ExtResource("15_bu3lt")
+lower_bound = 0.8
+
+[node name="Music" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("19_5w01q")
+volume_db = -10.0
+autoplay = true
+script = ExtResource("15_bu3lt")
+lower_bound = 0.8

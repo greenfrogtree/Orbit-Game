@@ -4,7 +4,7 @@ var selections = [0,0,0,0,0]
 var cur_port = 0
 var name_dict = ["[center]Empty", "[center]Laser", "[center]Shrapnel Gun", "[center]Giant Saw", "[center]Precision Striker", "[center]Missile", "[center]Blasters", "[center]Reconstructor", "[center]Lava Lamp", "[center]Shield"]
 var text_dict = ["Empty, not much use at the moment, try adding something", 
-				"Laser: Fires a lazer beam when pointed at the planet has low damage but high range and accuracy.\nLimited to 2",
+				"Laser: Fires a lazer beam when pointed at the planet, has low damage but high range and accuracy.\nLimited to 2",
 				 "Shrapnel Gun: Blasts a large spread of bullets, good damage up close, weaker at range. \nLimited to 2",
 				 "Giant Saw: Shreds the planet when in range. High damage close to target, none at range\nLimited to 2",
 				 "", "",
@@ -25,7 +25,7 @@ var text_dict = ["Empty, not much use at the moment, try adding something",
 #Time Machine: 10
 @export var storage = [0,2,2,0,0,0,0,0,0,2]
 @export var testing = false
-var storage_dict = [[0,2,2,0,0,0,0,0,0,2], [0,2,2,2,0,0,0,2,0,2],[0,2,2,2,0,0,0,2,1,2],[0,2,2,2,0,0,1,2,1,2]]
+var storage_dict = [[0,2,2,0,0,0,0,0,0,2], [0,2,2,2,0,0,0,1,0,2],[0,2,2,2,0,0,0,1,1,2],[0,2,2,2,0,0,1,1,1,2]]
 var spaceheld = 0
 # Called when the node enters the scene tree for the first time.
 func _ready():

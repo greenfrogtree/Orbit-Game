@@ -7,9 +7,9 @@ extends StaticBody2D
 @onready var homing = preload("res://homingbullet.tscn")
 @onready var spread = preload("res://spreadbullet.tscn")
 @onready var orbit = preload("res://orbitingbullet.tscn")
-@export var missile_damage = 30
+@export var missile_damage = 20
 @export var homing_damage = 30
-@export var orbit_damage = 30
+@export var orbit_damage = 10
 @export var hurt_sound: AudioStreamPlayer2D
 @export var death_sound: AudioStreamPlayer2D
 @export var attack_sound: AudioStreamPlayer2D

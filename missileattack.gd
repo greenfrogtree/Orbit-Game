@@ -12,6 +12,8 @@ func _ready():
 	#print("time2")
 	for bullet in bullets:
 		if bullet!= null: bullet.launched = true
+		if $Attack:
+			$Attack.play2()
 		await get_tree().create_timer(0.1).timeout
 	if damage!= null:
 		for i in bullets:

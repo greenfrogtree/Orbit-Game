@@ -1,5 +1,5 @@
 extends StaticBody2D
-@export var health = 1000
+@export var health = 2500
 @export var radius = 75
 @export var player: CharacterBody2D
 @export var CENTER = Vector2(240,135)
@@ -13,10 +13,14 @@ extends StaticBody2D
 @onready var flare_bullet = preload("res://solarflare.tscn")
 @onready var fireball = preload("res://fireball.tscn")
 @onready var ufo = preload("res://ufo.tscn")
+@export var hurt_sound: AudioStreamPlayer2D
+@export var death_sound: AudioStreamPlayer2D
+@export var attack_sound: AudioStreamPlayer2D
+@export var attack_2: AudioStreamPlayer2D
 @export var radiation_gap = 30
-@export var radiation_damage = 30
-@export var fireball_damage = 60
-@export var bullet_damage = 30
+@export var radiation_damage = 50
+@export var fireball_damage = 50
+@export var bullet_damage = 20
 @onready var stations = [$SpaceStation, $SpaceStation2, $SpaceStation3, $SpaceStation4]
 @export var sandstorm_damage = 30
 @export var sandstorm_particles: CPUParticles2D
@@ -50,6 +54,8 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	if health <= 0:
+		win()
 	if stopped:
 		return
 	if $Radiation.is_colliding() and $Radiation.get_collider().is_in_group("player"):
@@ -118,6 +124,7 @@ func _process(delta):
 	
 func damage(num):
 	health-= num
+	hurt_sound.play2()
 	#Health bar stuff
 func missile_attack():
 	pass
@@ -155,6 +162,7 @@ func orbiting_attack(speed,target_radius):
 	spawnedmissiles.speed = speed
 	spawnedmissiles.target_radius_true = true
 	spawnedmissiles.target_radius = target_radius
+	attack_sound.play2()
 	get_tree().get_root().add_child(spawnedmissiles)
 	#var thing = object.instantiate()
 	#thing.global_position = $BulletExitPoint.global_position
@@ -238,6 +246,9 @@ func pinball():
 	$Radiation.visible = true
 	fire_particles1.visible = true
 	fire_particles2.visible = true
+	fire_particles1.emitting = true
+	fire_particles2.emitting = true
+	attack_2.play()
 	$Radiation.enabled = true
 	$Radiation2.visible = true
 	$Radiation2.enabled = true
@@ -262,8 +273,8 @@ func pinball():
 	$Radiation.enabled = false
 	$Radiation2.visible = false
 	$Radiation2.enabled = false
-	fire_particles1.visible = false
-	fire_particles2.visible = false
+	fire_particles1.emitting = false
+	fire_particles2.emitting = false
 func spiral_attack(speed):
 	var offset = player.rotation_direction
 	mlaunch.get_parent().rotation = angle+PI/2* offset
@@ -273,6 +284,7 @@ func spiral_attack(speed):
 	spawnedmissiles.r_direction = -player.rotation_direction
 	spawnedmissiles.speed = speed
 	spawnedmissiles.damage = bullet_damage
+	attack_sound.play2()
 	get_tree().get_root().add_child(spawnedmissiles)
 func spiral_combo(num):
 	var rand = rng. randf_range(1.5,3)
@@ -292,8 +304,13 @@ func fireballshot():
 	spawnedmissiles.damage = fireball_damage
 	get_tree().get_root().add_child(spawnedmissiles)	
 	await get_tree().create_timer(1).timeout
-	spawnedmissiles.launched = true
+	if spawnedmissiles!= null:
+		spawnedmissiles.launched = true
+	attack_2.play()
 func flare_combo():
 	for i in range(3):
 		flare_attack()
 		await get_tree().create_timer(1.5).timeout
+func win():
+	death_sound.play()
+	#win stuff

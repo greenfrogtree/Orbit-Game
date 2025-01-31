@@ -4,7 +4,7 @@ var on = false
 @export var particles: CPUParticles2D
 @export var particles2: CPUParticles2D
 @export var damagetick = 0.2
-@export var damage = 50
+@export var damage = 35
 @export var blink_noise: AudioStreamPlayer2D
 @export var lazer_noise: AudioStreamPlayer2D
 var damage_timer = 0
@@ -17,11 +17,11 @@ func _ready():
 func _process(delta):
 	pass
 	damage_timer -= delta
-	if is_colliding() and get_collider().is_in_group("player"):
+	if is_colliding() and get_collider().is_in_group("player") and on:
 		if damage_timer <= 0:
 			get_collider().damage(damage)
 			damage_timer = damagetick
-	if is_colliding() and get_collider().is_in_group("shield") and get_collider().get_parent().value == 9:
+	if is_colliding() and get_collider().is_in_group("shield") and get_collider().get_parent().value == 9 and on:
 		end()
 	#if on:
 		#$CPUParticles2D.position = points[0]
@@ -35,6 +35,7 @@ func start():
 		particles2.emitting = true
 	on = true
 	await blink(3)
+	lazer_noise.play()
 	enabled = true
 	print("blinking done")
 	if lazer != null:
@@ -55,6 +56,7 @@ func blink(num):
 		if !on:
 			break
 		lazer.visible = true
+		blink_noise.play()
 		await get_tree().create_timer(0.1).timeout
 		lazer.visible = false
 		await get_tree().create_timer(0.1).timeout

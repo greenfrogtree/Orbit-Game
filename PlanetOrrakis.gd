@@ -1,5 +1,5 @@
 extends StaticBody2D
-@export var health = 1000
+@export var health = 1700
 @export var radius = 75
 @export var player: CharacterBody2D
 @export var CENTER = Vector2(240,135)
@@ -204,25 +204,24 @@ func sandstorm():
 	spawnedmissiles.global_position = CENTER
 	#spawnedmissiles.global_rotation = angle+PI/2 * offset
 	get_tree().get_root().add_child(spawnedmissiles)
-	await get_tree().create_timer(2).timeout
-	attack_sound.play2()
 	await get_tree().create_timer(0.2).timeout
 	spawnedmissiles = ringshot.instantiate()
 	spawnedmissiles.global_position = CENTER
 	spawnedmissiles.rotation = PI/16
 	#spawnedmissiles.global_rotation = angle+PI/2 * offset
 	get_tree().get_root().add_child(spawnedmissiles)
-	await get_tree().create_timer(2).timeout
-	attack_sound.play2()
 	await get_tree().create_timer(0.2).timeout
 	spawnedmissiles = ringshot.instantiate()
 	spawnedmissiles.global_position = CENTER
 	spawnedmissiles.rotation = PI/8
 	#spawnedmissiles.global_rotation = angle+PI/2 * offset
 	get_tree().get_root().add_child(spawnedmissiles)
-	await get_tree().create_timer(2).timeout
+	await get_tree().create_timer(1.6).timeout
 	attack_sound.play2()
-
+	await get_tree().create_timer(0.2).timeout
+	attack_sound.play2()
+	await get_tree().create_timer(0.2).timeout
+	attack_sound.play2()
 func win():
 	stopped = true
 	death_sound.play2()

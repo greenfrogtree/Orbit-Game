@@ -4,7 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://bwmhea4u1vn5h" path="res://Bullet6.png" id="2_yo0h7"]
 
 [sub_resource type="Gradient" id="Gradient_ia75x"]
-colors = PackedColorArray(0.811765, 0.341176, 0.235294, 1, 0.854902, 0.52549, 0.243137, 1)
+offsets = PackedFloat32Array(0, 0.101266, 1)
+colors = PackedColorArray(0.811765, 0.341176, 0.235294, 0, 0.811765, 0.341176, 0.235294, 1, 0.854902, 0.52549, 0.243137, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d4y6g"]
 size = Vector2(1.52379, 3.5756)
@@ -19,7 +20,6 @@ radius = 228.37
 position = Vector2(75, 50)
 script = ExtResource("1_4rkow")
 original_speed = 1.75
-damage = 50.0
 icon = NodePath("Icon")
 particles = NodePath("CPUParticles2D")
 time = 5
@@ -36,6 +36,7 @@ emission_sphere_radius = 13.5
 spread = 180.0
 gravity = Vector2(0, 0)
 initial_velocity_max = 10.0
+angle_max = 180.0
 scale_amount_min = 3.0
 scale_amount_max = 7.0
 color_ramp = SubResource("Gradient_ia75x")

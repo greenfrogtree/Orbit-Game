@@ -1,14 +1,16 @@
-[gd_scene load_steps=7 format=3 uid="uid://c6og0iwrnbvol"]
+[gd_scene load_steps=9 format=3 uid="uid://c6og0iwrnbvol"]
 
 [ext_resource type="Script" path="res://missileattack.gd" id="1_8u12e"]
 [ext_resource type="Script" path="res://bullet.gd" id="2_s0fi7"]
 [ext_resource type="Texture2D" uid="uid://buhl7aajipgdr" path="res://Bullet5.png" id="3_1tame"]
+[ext_resource type="AudioStream" uid="uid://fuppg6ofuqct" path="res://drive-download-20250129T061639Z-001/Asteroid.wav" id="4_5b5g0"]
+[ext_resource type="Script" path="res://pitch.gd" id="5_23ob0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lpp8o"]
 size = Vector2(1.52379, 3.5756)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dadef"]
-size = Vector2(17.6671, 20)
+size = Vector2(6.76608, 11.9193)
 
 [sub_resource type="Gradient" id="Gradient_eo2c5"]
 colors = PackedColorArray(0.811765, 0.341176, 0.235294, 1, 0.854902, 0.52549, 0.243137, 1)
@@ -23,7 +25,6 @@ scale = Vector2(1.032, 1)
 script = ExtResource("2_s0fi7")
 speed = 0.3
 original_speed = 0.5
-damage = 50.0
 icon = NodePath("Icon")
 particles = NodePath("CPUParticles2D")
 time = 6
@@ -55,7 +56,7 @@ update_scale = false
 [node name="Area2D" type="Area2D" parent="Bullet"]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet/Area2D"]
-position = Vector2(0.0917969, -4.76837e-07)
+position = Vector2(0, -4.73489)
 shape = SubResource("RectangleShape2D_dadef")
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="Bullet" groups=["pp"]]
@@ -64,6 +65,7 @@ lifetime = 0.1
 spread = 180.0
 gravity = Vector2(0, 0)
 initial_velocity_max = 10.0
+angle_max = 180.0
 scale_amount_max = 3.0
 color_ramp = SubResource("Gradient_eo2c5")
 
@@ -78,7 +80,6 @@ rotation = -0.0872665
 script = ExtResource("2_s0fi7")
 speed = 0.3
 original_speed = 0.5
-damage = 50.0
 icon = NodePath("icon")
 particles = NodePath("CPUParticles2D")
 time = 6
@@ -110,7 +111,7 @@ update_scale = false
 [node name="Area2D" type="Area2D" parent="Bullet2"]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet2/Area2D"]
-position = Vector2(0.0398979, 0)
+position = Vector2(0.0413218, -4.98097)
 shape = SubResource("RectangleShape2D_dadef")
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="Bullet2" groups=["pp"]]
@@ -119,6 +120,7 @@ lifetime = 0.1
 spread = 180.0
 gravity = Vector2(0, 0)
 initial_velocity_max = 10.0
+angle_max = 180.0
 scale_amount_max = 3.0
 color_ramp = SubResource("Gradient_eo2c5")
 
@@ -133,7 +135,6 @@ rotation = 0.0872665
 script = ExtResource("2_s0fi7")
 speed = 0.3
 original_speed = 0.5
-damage = 50.0
 icon = NodePath("Icon")
 particles = NodePath("CPUParticles2D")
 time = 6
@@ -165,7 +166,7 @@ update_scale = false
 [node name="Area2D" type="Area2D" parent="Bullet3"]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet3/Area2D"]
-position = Vector2(0.0398979, 0)
+position = Vector2(0.560415, -5.06813)
 shape = SubResource("RectangleShape2D_dadef")
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="Bullet3" groups=["pp"]]
@@ -174,6 +175,7 @@ lifetime = 0.1
 spread = 180.0
 gravity = Vector2(0, 0)
 initial_velocity_max = 10.0
+angle_max = 180.0
 scale_amount_max = 3.0
 color_ramp = SubResource("Gradient_eo2c5")
 
@@ -188,7 +190,6 @@ rotation = 0.261799
 script = ExtResource("2_s0fi7")
 speed = 0.3
 original_speed = 0.5
-damage = 50.0
 icon = NodePath("Icon")
 particles = NodePath("CPUParticles2D")
 time = 6
@@ -220,7 +221,7 @@ update_scale = false
 [node name="Area2D" type="Area2D" parent="Bullet4"]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet4/Area2D"]
-position = Vector2(0.0398979, 0)
+position = Vector2(-0.328167, -5.08845)
 shape = SubResource("RectangleShape2D_dadef")
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="Bullet4" groups=["pp"]]
@@ -229,6 +230,7 @@ lifetime = 0.1
 spread = 180.0
 gravity = Vector2(0, 0)
 initial_velocity_max = 10.0
+angle_max = 180.0
 scale_amount_max = 3.0
 color_ramp = SubResource("Gradient_eo2c5")
 
@@ -236,6 +238,13 @@ color_ramp = SubResource("Gradient_eo2c5")
 remote_path = NodePath("../CPUParticles2D")
 update_rotation = false
 update_scale = false
+
+[node name="Attack" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_5b5g0")
+volume_db = 3.0
+pitch_scale = 0.8
+script = ExtResource("5_23ob0")
+lower_bound = 0.8
 
 [connection signal="body_entered" from="Bullet/Area2D" to="Bullet" method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="Bullet2/Area2D" to="Bullet2" method="_on_area_2d_body_entered"]

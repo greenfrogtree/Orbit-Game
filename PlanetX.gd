@@ -1,5 +1,5 @@
 extends StaticBody2D
-@export var health = 1000
+@export var health = 2000
 @export var radius = 63
 @export var player: CharacterBody2D
 @export var CENTER = Vector2(240,135)
@@ -9,8 +9,12 @@ extends StaticBody2D
 @onready var orbit = preload("res://orbitingbullet.tscn")
 @onready var spreadshot = preload("res://AsteroidSpray.tscn")
 @export var radiation_gap = 30
-@export var radiation_damage = 30
+@export var radiation_damage = 60
 @export var bullet_damage = 30
+@export var hurt_sound: AudioStreamPlayer2D
+@export var death_sound: AudioStreamPlayer2D
+@export var attack_sound: AudioStreamPlayer2D
+@export var attack_2: AudioStreamPlayer2D
 @onready var stations = [$SpaceStation, $SpaceStation2, $SpaceStation3, $SpaceStation4]
 var rng = RandomNumberGenerator.new()
 var elapsed_time= 0
@@ -50,8 +54,10 @@ func _process(delta):
 		$Radiation.rotation += TAU/4 *delta * radiation_speed
 		if $Radiation.is_colliding() and $Radiation.get_collider().is_in_group("player"):
 			$Radiation.get_collider().damage(radiation_damage)
+			print("Hit")
 		if $Radiation/RayCast2D.is_colliding() and $Radiation/RayCast2D.get_collider().is_in_group("player"):
 			$Radiation/RayCast2D.get_collider().damage(radiation_damage)
+			print("Hit")
 	pass
 	attack_timer -= delta
 	if attack_timer <= 0:
@@ -90,6 +96,7 @@ func _process(delta):
 	
 func damage(num):
 	health-= num
+	hurt_sound.play2()
 	#Health bar stuff
 func missile_attack():
 	pass
@@ -128,7 +135,7 @@ func radiation_attack(gap_distance):
 	$Radiation.on(gap_distance)
 	radiation_active = true
 	radiation_timer = 5
-	
+	attack_2.play()
 	#.add_child(thing)
 func spread_shot(offset):
 	print("spreadshot")
@@ -137,6 +144,7 @@ func spread_shot(offset):
 	var spawnedmissiles = spreadshot.instantiate()
 	spawnedmissiles.global_position = mlaunch.global_position
 	spawnedmissiles.global_rotation = offset
+	attack_sound.play2()
 	for i in spawnedmissiles.get_children():
 		i.damage = bullet_damage
 	get_tree().get_root().add_child(spawnedmissiles)
@@ -157,7 +165,8 @@ func lazer_attack():
 		i.lazers_end()
 func win():
 	stopped = true
-	await get_tree().create_timer(0.5).timeout
+	death_sound.play()
+	await get_tree().create_timer(2.0).timeout
 	Global.round += 1
 	get_tree().change_scene_to_file("res://SelectionScreen.tscn")
 

@@ -83,13 +83,14 @@ b = Vector2(-11, 10)
 offsets = PackedFloat32Array(0, 0.139241, 1)
 colors = PackedColorArray(0.854902, 0.52549, 0.243137, 0, 0.854902, 0.52549, 0.243137, 1, 0.909804, 0.756863, 0.439216, 1)
 
-[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("dash_particles", "hurt_noise", "death_noise") groups=["player"]]
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("dash_particles", "hurt_noise", "death_noise", "dash_noise") groups=["player"]]
 position = Vector2(99, 147)
 collision_layer = 3
 script = ExtResource("1_wtwne")
 dash_particles = NodePath("CPUParticles2D")
 hurt_noise = NodePath("Hurt")
 death_noise = NodePath("Death")
+dash_noise = NodePath("Dash")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["player"]]
 visible = false
@@ -816,6 +817,7 @@ remote_path = NodePath("../Lazer")
 [node name="Lazer" type="Line2D" parent="Ports/Port4/RayCast2D" groups=["pp"]]
 z_index = 1
 position = Vector2(7.62939e-06, -12)
+scale = Vector2(1, 1)
 points = PackedVector2Array(0, -11, 0, -11)
 width = 4.0
 default_color = Color(0.411765, 1, 1, 1)
@@ -923,9 +925,14 @@ volume_db = 3.0
 pitch_scale = 0.8
 script = ExtResource("23_nepmp")
 
+[node name="Dash" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("27_fn74x")
+volume_db = 10.0
+script = ExtResource("23_nepmp")
+
 [node name="Lazer" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("20_7md34")
-volume_db = 2.0
+volume_db = -10.0
 pitch_scale = 0.5
 attenuation = 23.9436
 script = ExtResource("23_nepmp")
@@ -933,7 +940,7 @@ upper_bound = 0.8
 
 [node name="SustainedLazer" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("21_apdu2")
-volume_db = 1.0
+volume_db = -10.0
 script = ExtResource("23_nepmp")
 
 [node name="Shrapnel" type="AudioStreamPlayer2D" parent="."]

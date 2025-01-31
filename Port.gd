@@ -2,7 +2,7 @@ extends Node2D
 @export var value = 0
 @export var num = 0
 @export var laser_damage = 1
-@export var laser_tick = 0.1
+@export var laser_tick = 0.125
 @export var laser: Line2D
 @export var precisiontime = 1
 @export var missiletime = 0.5
@@ -13,12 +13,12 @@ extends Node2D
 @export var saw_sprite: Sprite2D
 @export var shrapnel_particles: CPUParticles2D
 @export var regen_health = 2
-@export var regen_tick = 2
+@export var regen_tick = 1
 @export var shield_recharge = 2
 @export var shield_icon: Sprite2D
 @export var shrapnel_icon: Sprite2D
 @export var shield_factor = 1
-@export var blaster_limit = 10
+@export var blaster_limit = 5
 var max_recon = 125
 var regened_health = 0
 var boosted = false
