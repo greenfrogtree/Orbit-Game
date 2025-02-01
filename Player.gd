@@ -45,15 +45,17 @@ var collision_type = 0
 var health = 250
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	
 	pass # Replace with function body.
 	position = CENTER - Vector2(radius+50,0) 
 	if Global.round == 2:
 		position = CENTER - Vector2(radius,0)
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta):
+	print(str(position))
 	#print(str(changing_factor))
-	pass	
+	pass
+	$SubViewport/Graphics.position = Vector2(128,128)
+	$TextureRect.position = Vector2(-128,-129)
 	dash_cooldown -= delta
 	switch_cooldown -= delta
 	if Input.is_action_just_released("Switch") and switch_cooldown <= 0 and impact_timer <=0:
@@ -66,22 +68,25 @@ func _physics_process(delta):
 		else:
 			to_ccw = true
 			rotation_direction = -1
-		
+	var exact = false
 	if changing_direction:
 		if to_ccw:
 			changing_factor -= direction_change_speed * delta*15
-			if changing_factor < -1:
+			if changing_factor < -1 :
 				print("alreadyccw")
 				changing_factor = -1
+				exact = true
 				changing_direction = false
+				
 		if !to_ccw:
 			changing_factor += direction_change_speed * delta*15
 			if changing_factor > 1:
 				print("alreadycw")
 				changing_factor = 1
+				exact = true
 				changing_direction = false	 
 	dash_particles.emitting = false
-	if Input.is_action_pressed("dash") and cur_dash <thrusters_limit and dash_cooldown <= 0 and abs(changing_factor) == 1:
+	if Input.is_action_pressed("dash") and cur_dash <thrusters_limit and dash_cooldown <= 0 and abs(changing_factor) == 1 and !exact:
 		dash_particles.emitting = true
 		if !dash_noise.playing:
 			dash_noise.playing = true

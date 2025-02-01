@@ -13,6 +13,7 @@ extends StaticBody2D
 @export var hurt_sound: AudioStreamPlayer2D
 @export var death_sound: AudioStreamPlayer2D
 @export var attack_sound: AudioStreamPlayer2D
+var spawned_bullets = []
 var rng = RandomNumberGenerator.new()
 var elapsed_time= 0
 var stopped = false
@@ -89,6 +90,7 @@ func missile_attack():
 	spawnedmissiles.global_position = mlaunch.global_position
 	spawnedmissiles.global_rotation = angle+PI/2 * offset
 	spawnedmissiles.damage = missile_damage
+	spawned_bullets.append(spawnedmissiles)
 	get_tree().get_root().add_child(spawnedmissiles)
 	await get_tree().create_timer(0.5).timeout
 	attack_sound.play2()
@@ -105,6 +107,7 @@ func homing_attack():
 	spawnedmissiles.global_position = mlaunch.global_position
 	spawnedmissiles.global_rotation = angle+PI/2 * offset
 	spawnedmissiles.damage = homing_damage
+	spawned_bullets.append(spawnedmissiles)
 	attack_sound.play2()
 	get_tree().get_root().add_child(spawnedmissiles)
 func orbiting_attack(speed,target_radius):
@@ -120,6 +123,7 @@ func orbiting_attack(speed,target_radius):
 		spawnedmissiles.target_radius = locked_radius
 		spawnedmissiles.damage = orbit_damage
 		spawnedmissiles.r_direction = player.rotation_direction
+		spawned_bullets.append(spawnedmissiles)
 		attack_sound.play2()
 		get_tree().get_root().add_child(spawnedmissiles)
 		await get_tree().create_timer(0.3).timeout
@@ -133,6 +137,8 @@ func orbiting_attack(speed,target_radius):
 func win():
 	stopped = true
 	death_sound.play()
+	for i in spawned_bullets:
+		i.queue_free()
 	await get_tree().create_timer(2).timeout
 	Global.round += 1
 	get_tree().change_scene_to_file("res://SelectionScreen.tscn")

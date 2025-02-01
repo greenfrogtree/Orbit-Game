@@ -1,0 +1,95 @@
+[gd_scene load_steps=14 format=3 uid="uid://c8qovth4vsuf4"]
+
+[ext_resource type="Script" path="res://Camera2D.gd" id="1_74fx5"]
+[ext_resource type="Script" path="res://PPLayer.gd" id="10_0ivkb"]
+[ext_resource type="PackedScene" uid="uid://d4k0epfwpj2p" path="res://Player.tscn" id="11_spv6l"]
+[ext_resource type="Texture2D" uid="uid://ceckcsu61wuwu" path="res://Space Background.png" id="12_cyaux"]
+[ext_resource type="Texture2D" uid="uid://fxxu4hhixycs" path="res://Space Background (1).png" id="13_4g6mn"]
+[ext_resource type="Texture2D" uid="uid://cv0f6ys11ce2n" path="res://Space Background (3).png" id="14_gpmeo"]
+[ext_resource type="Texture2D" uid="uid://cklk3v63ieawy" path="res://Space Background (4).png" id="15_an3ik"]
+[ext_resource type="AudioStream" uid="uid://ne2g8xc58n4g" path="res://drive-download-20250129T061639Z-001/HitPlanet.wav" id="16_53lec"]
+[ext_resource type="Script" path="res://pitch.gd" id="17_0hhod"]
+[ext_resource type="AudioStream" uid="uid://dmpahhc0p0wgp" path="res://drive-download-20250129T061639Z-001/PlanetDeath.wav" id="18_6prgo"]
+[ext_resource type="AudioStream" uid="uid://fuppg6ofuqct" path="res://drive-download-20250129T061639Z-001/Asteroid.wav" id="19_tnsgj"]
+[ext_resource type="AudioStream" uid="uid://bech7x22uo648" path="res://drive-download-20250129T061639Z-001/singularity_action.wav" id="20_36mr1"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_kla0c"]
+viewport_path = NodePath("PPLayer/SubViewport")
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="." node_paths=PackedStringArray("Character")]
+position = Vector2(240, 135)
+position_smoothing_enabled = true
+script = ExtResource("1_74fx5")
+Character = NodePath("../Player")
+
+[node name="PPLayer" type="CanvasLayer" parent="." node_paths=PackedStringArray("MainCam", "PPCam")]
+script = ExtResource("10_0ivkb")
+MainCam = NodePath("../Camera2D")
+PPCam = NodePath("SubViewport/PPCamera")
+
+[node name="SubViewport" type="SubViewport" parent="PPLayer"]
+transparent_bg = true
+canvas_item_default_texture_filter = 0
+size = Vector2i(480, 270)
+
+[node name="PPCamera" type="Camera2D" parent="PPLayer/SubViewport"]
+position = Vector2(240, 135)
+
+[node name="TextureRect" type="TextureRect" parent="PPLayer"]
+texture_filter = 1
+offset_right = 40.0
+offset_bottom = 40.0
+texture = SubResource("ViewportTexture_kla0c")
+
+[node name="Player" parent="." instance=ExtResource("11_spv6l")]
+position = Vector2(96, 125)
+rotation = -0.000286555
+scale = Vector2(0.995749, 1.0295)
+
+[node name="SpaceBackground" type="Sprite2D" parent="."]
+z_index = -3
+position = Vector2(248, 209)
+texture = ExtResource("12_cyaux")
+
+[node name="SpaceBackground(1)" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(271, 145)
+texture = ExtResource("13_4g6mn")
+
+[node name="SpaceBackground(3)" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(241, 133)
+texture = ExtResource("14_gpmeo")
+
+[node name="SpaceBackground(4)2" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(235, 780)
+texture = ExtResource("15_an3ik")
+
+[node name="Hurt" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("16_53lec")
+volume_db = 3.0
+pitch_scale = 0.8
+script = ExtResource("17_0hhod")
+upper_bound = 0.8
+
+[node name="Death" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("18_6prgo")
+volume_db = 3.0
+script = ExtResource("17_0hhod")
+
+[node name="Attack" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("19_tnsgj")
+volume_db = 3.0
+pitch_scale = 0.8
+script = ExtResource("17_0hhod")
+lower_bound = 0.8
+
+[node name="Music" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("20_36mr1")
+volume_db = -10.0
+autoplay = true
+script = ExtResource("17_0hhod")
+lower_bound = 0.8
