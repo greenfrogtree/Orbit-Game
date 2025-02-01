@@ -51,7 +51,8 @@ func _ready():
 		position = CENTER - Vector2(radius,0)
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta):
-	print(str(position))
+	#print(str(position))
+	print(str(velocity))
 	#print(str(changing_factor))
 	pass
 	$SubViewport/Graphics.position = Vector2(128,128)
@@ -59,34 +60,38 @@ func _physics_process(delta):
 	dash_cooldown -= delta
 	switch_cooldown -= delta
 	if Input.is_action_just_released("Switch") and switch_cooldown <= 0 and impact_timer <=0:
-		dash_noise.play2()
+		changing_factor = -changing_factor
 		switch_cooldown = 1
-		changing_direction = true
-		if to_ccw:
-			to_ccw = false
-			rotation_direction = 1
-		else:
-			to_ccw = true
-			rotation_direction = -1
-	var exact = false
-	if changing_direction:
-		if to_ccw:
-			changing_factor -= direction_change_speed * delta*15
-			if changing_factor < -1 :
-				print("alreadyccw")
-				changing_factor = -1
-				exact = true
-				changing_direction = false
-				
-		if !to_ccw:
-			changing_factor += direction_change_speed * delta*15
-			if changing_factor > 1:
-				print("alreadycw")
-				changing_factor = 1
-				exact = true
-				changing_direction = false	 
+		dash_noise.play2()
+	#if Input.is_action_just_released("Switch") and switch_cooldown <= 0 and impact_timer <=0:
+		#dash_noise.play2()
+		#switch_cooldown = 1
+		#changing_direction = true
+		#if to_ccw:
+			#to_ccw = false
+			#rotation_direction = 1
+		#else:
+			#to_ccw = true
+			#rotation_direction = -1
+	#var exact = false
+	#if changing_direction:
+		#if to_ccw:
+			#changing_factor -= direction_change_speed * delta*15
+			#if changing_factor < -1 :
+				#print("alreadyccw")
+				#changing_factor = -1
+				#exact = true
+				#changing_direction = false
+				#
+		#if !to_ccw:
+			#changing_factor += direction_change_speed * delta*15
+			#if changing_factor > 1:
+				#print("alreadycw")
+				#changing_factor = 1
+				#exact = true
+				#changing_direction = false	 
 	dash_particles.emitting = false
-	if Input.is_action_pressed("dash") and cur_dash <thrusters_limit and dash_cooldown <= 0 and abs(changing_factor) == 1 and !exact:
+	if Input.is_action_pressed("dash") and cur_dash <thrusters_limit and dash_cooldown <= 0 and abs(changing_factor) == 1:
 		dash_particles.emitting = true
 		if !dash_noise.playing:
 			dash_noise.playing = true
