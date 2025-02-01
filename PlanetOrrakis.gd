@@ -236,7 +236,10 @@ func win():
 			i.queue_free()
 	await get_tree().create_timer(2).timeout
 	Global.round += 1
-	get_tree().change_scene_to_file("res://SelectionScreen.tscn")
+	if !Global.library:
+		get_tree().change_scene_to_file("res://SelectionScreen.tscn")
+	elif Global.library:
+		get_tree().change_scene_to_file("res://Tutorial.tscn")
 func _on_area_2d_2_body_entered(body):
 	pass # Replace with function body.
 	if body.is_in_group("player"):

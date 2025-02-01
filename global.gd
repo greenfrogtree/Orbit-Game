@@ -3,6 +3,7 @@ var ports: Array = [0,0,0,0,0]
 var boost: Array = [1,1,1,1,1]
 var bosses = ["res://Planet_Earth.tscn","res://Planet_Orrakis.tscn" ,"res://Planet_X.tscn", "res://Alpha Centauri B.tscn"]
 var round = 0
+var library = false
 #Empty: 0
 #Laser Cell: 1
 #Shrapnel Turret: 2

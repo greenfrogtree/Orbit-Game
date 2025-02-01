@@ -17,6 +17,7 @@ extends StaticBody2D
 @export var attack_2: AudioStreamPlayer2D
 @onready var stations = [$SpaceStation, $SpaceStation2, $SpaceStation3, $SpaceStation4]
 var rng = RandomNumberGenerator.new()
+var spawned_bullets = []
 var elapsed_time= 0
 var missiletimer = 1
 @export var radiation_rotation = 0
@@ -145,6 +146,7 @@ func spread_shot(offset):
 	spawnedmissiles.global_position = mlaunch.global_position
 	spawnedmissiles.global_rotation = offset
 	attack_sound.play2()
+	spawned_bullets.append(spawnedmissiles)
 	for i in spawnedmissiles.get_children():
 		i.damage = bullet_damage
 	get_tree().get_root().add_child(spawnedmissiles)
@@ -166,8 +168,18 @@ func lazer_attack():
 func win():
 	stopped = true
 	death_sound.play()
+	$Radiation.queue_free()
+	for i in stations:
+		i.lazers_end()
+		i.won =true
+	for i in spawned_bullets:
+		if i != null:
+			i.queue_free()
 	await get_tree().create_timer(2.0).timeout
-	Global.round += 1
+	if !Global.library:
+		get_tree().change_scene_to_file("res://SelectionScreen.tscn")
+	elif Global.library:
+		get_tree().change_scene_to_file("res://Tutorial.tscn")
 	get_tree().change_scene_to_file("res://SelectionScreen.tscn")
 
 

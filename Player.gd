@@ -16,9 +16,12 @@ var relposition = Vector2(0,0)
 @export var hurt_noise: AudioStreamPlayer2D
 @export var death_noise: AudioStreamPlayer2D
 @export var dash_noise: AudioStreamPlayer2D
+var stopped = true
+var final_recalc = false
 var impact_timer = 0
 var switch_cooldown = 0
-var dash_cooldown = 0
+var dash_cooldown = 0.5
+var dash_held_since_start = true
 var cur_dash = 0
 var state = "static"
 var radius = 100
@@ -51,6 +54,8 @@ func _ready():
 		position = CENTER - Vector2(radius,0)
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta):
+	if stopped:
+		return
 	#print(str(position))
 	print(str(velocity))
 	#print(str(changing_factor))
@@ -63,6 +68,7 @@ func _physics_process(delta):
 		changing_factor = -changing_factor
 		switch_cooldown = 1
 		dash_noise.play2()
+		rotationdirection = abs(rotationdirection * abs(((TAU/(TAU*radius/velocity.length()))/rotationdirection)))*changing_factor
 	#if Input.is_action_just_released("Switch") and switch_cooldown <= 0 and impact_timer <=0:
 		#dash_noise.play2()
 		#switch_cooldown = 1
@@ -91,7 +97,9 @@ func _physics_process(delta):
 				#exact = true
 				#changing_direction = false	 
 	dash_particles.emitting = false
-	if Input.is_action_pressed("dash") and cur_dash <thrusters_limit and dash_cooldown <= 0 and abs(changing_factor) == 1:
+	if !Input.is_action_pressed("dash"):
+		dash_held_since_start = false
+	if Input.is_action_pressed("dash") and cur_dash <thrusters_limit and dash_cooldown <= 0 and abs(changing_factor) == 1 and !dash_held_since_start:
 		dash_particles.emitting = true
 		if !dash_noise.playing:
 			dash_noise.playing = true
@@ -115,8 +123,12 @@ func _physics_process(delta):
 		
 		dash_held = 0
 		if velocity_factor > 1:
+			final_recalc = false
 			velocity_factor = (max(1, velocity_factor- dash_decel*delta))
 			rotationdirection = rotationdirection * abs(((TAU/(TAU*radius/velocity.length()))/rotationdirection))
+		if final_recalc == false:
+			rotationdirection = rotationdirection * abs(((TAU/(TAU*radius/velocity.length()))/rotationdirection))
+			final_recalc = true
 	#print(str(dash_cooldown))
 	health_timer -= delta
 	$Ports.rotation+= rotationdirection*delta*rotation_direction
@@ -126,7 +138,7 @@ func _physics_process(delta):
 		
 		recalculationtimer= 0.25
 		if rotationlock:
-			rotationdirection = abs(rotationdirection * abs(((TAU/(TAU*radius/velocity.length()))/rotationdirection)))
+			rotationdirection = abs(rotationdirection * abs(((TAU/(TAU*radius/velocity.length()))/rotationdirection)))*changing_factor
 	#if rotationlock:
 		#rotationdirection = rotationdirection * abs(((TAU/(TAU*radius/velocity.length()))/rotationdirection))
 	#if relposition.x !=0:

@@ -26,6 +26,7 @@ extends StaticBody2D
 @export var sandstorm_particles: CPUParticles2D
 @export var fire_particles1: CPUParticles2D
 @export var fire_particles2: CPUParticles2D
+var spawned_bullets = []
 var rng = RandomNumberGenerator.new()
 var in_sandstorm= false
 var elapsed_time= 0
@@ -75,9 +76,9 @@ func _process(delta):
 	pass
 	attack_timer -= delta
 	if attack_timer <= 0:
-		var random = rng.randi_range(0,4)
+		var random = rng.randi_range(-2,4)
 		#print("reroll:" +str(random))
-		if random == 0:
+		if random <= 0:
 			attack= "solarflare"
 			attack_timer = 2
 		elif random == 1:
@@ -162,6 +163,7 @@ func orbiting_attack(speed,target_radius):
 	spawnedmissiles.speed = speed
 	spawnedmissiles.target_radius_true = true
 	spawnedmissiles.target_radius = target_radius
+	spawned_bullets.append(spawnedmissiles)
 	attack_sound.play2()
 	get_tree().get_root().add_child(spawnedmissiles)
 	#var thing = object.instantiate()
@@ -240,6 +242,7 @@ func flare_attack():
 			spawnedmissiles.global_position = mlaunch.global_position
 			spawnedmissiles.damage = bullet_damage
 			spawnedmissiles.global_rotation = original_angle+ offset
+			spawned_bullets.append(spawnedmissiles)
 			get_tree().get_root().add_child(spawnedmissiles)
 			await get_tree().create_timer(0.2).timeout
 func pinball():
@@ -284,6 +287,7 @@ func spiral_attack(speed):
 	spawnedmissiles.r_direction = -player.rotation_direction
 	spawnedmissiles.speed = speed
 	spawnedmissiles.damage = bullet_damage
+	spawned_bullets.append(spawnedmissiles)
 	attack_sound.play2()
 	get_tree().get_root().add_child(spawnedmissiles)
 func spiral_combo(num):
@@ -302,6 +306,7 @@ func fireballshot():
 	spawnedmissiles.global_position = mlaunch.global_position
 	spawnedmissiles.global_rotation = angle+PI/2 * offset
 	spawnedmissiles.damage = fireball_damage
+	spawned_bullets.append(spawnedmissiles)
 	get_tree().get_root().add_child(spawnedmissiles)	
 	await get_tree().create_timer(1).timeout
 	if spawnedmissiles!= null:
@@ -313,4 +318,8 @@ func flare_combo():
 		await get_tree().create_timer(1.5).timeout
 func win():
 	death_sound.play()
+	$Radiation.queue_free()
+	$Radiation2.queue_free()
+	for i in spawned_bullets:
+		i.queue_free()
 	#win stuff

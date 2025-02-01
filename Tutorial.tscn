@@ -1,6 +1,7 @@
-[gd_scene load_steps=16 format=3 uid="uid://c8qovth4vsuf4"]
+[gd_scene load_steps=24 format=3 uid="uid://c8qovth4vsuf4"]
 
 [ext_resource type="Script" path="res://Camera2D.gd" id="1_74fx5"]
+[ext_resource type="Script" path="res://Tutorial.gd" id="1_rcf0i"]
 [ext_resource type="Script" path="res://PPLayer.gd" id="10_0ivkb"]
 [ext_resource type="PackedScene" uid="uid://d4k0epfwpj2p" path="res://Player.tscn" id="11_spv6l"]
 [ext_resource type="Texture2D" uid="uid://ceckcsu61wuwu" path="res://Space Background.png" id="12_cyaux"]
@@ -10,7 +11,10 @@
 [ext_resource type="Texture2D" uid="uid://cv0f6ys11ce2n" path="res://Space Background (3).png" id="14_gpmeo"]
 [ext_resource type="Texture2D" uid="uid://cklk3v63ieawy" path="res://Space Background (4).png" id="15_an3ik"]
 [ext_resource type="AudioStream" uid="uid://ne2g8xc58n4g" path="res://drive-download-20250129T061639Z-001/HitPlanet.wav" id="16_53lec"]
+[ext_resource type="Script" path="res://Transition.gd" id="16_vyb6p"]
+[ext_resource type="Texture2D" uid="uid://c7pk07qdn6q8r" path="res://BigTriangle1.png" id="16_x3gms"]
 [ext_resource type="Script" path="res://pitch.gd" id="17_0hhod"]
+[ext_resource type="Texture2D" uid="uid://bq7t2jp5s3tk2" path="res://BigTriangle2.png" id="17_ptcoj"]
 [ext_resource type="AudioStream" uid="uid://dmpahhc0p0wgp" path="res://drive-download-20250129T061639Z-001/PlanetDeath.wav" id="18_6prgo"]
 [ext_resource type="AudioStream" uid="uid://fuppg6ofuqct" path="res://drive-download-20250129T061639Z-001/Asteroid.wav" id="19_tnsgj"]
 [ext_resource type="AudioStream" uid="uid://bech7x22uo648" path="res://drive-download-20250129T061639Z-001/singularity_action.wav" id="20_36mr1"]
@@ -18,7 +22,23 @@
 [sub_resource type="ViewportTexture" id="ViewportTexture_kla0c"]
 viewport_path = NodePath("PPLayer/SubViewport")
 
+[sub_resource type="Gradient" id="Gradient_vcf2e"]
+offsets = PackedFloat32Array(0, 0.544304, 1)
+colors = PackedColorArray(0.458824, 0.141176, 0.219608, 1, 0.647059, 0.188235, 0.188235, 1, 0.811765, 0.341176, 0.235294, 1)
+
+[sub_resource type="Gradient" id="Gradient_12did"]
+offsets = PackedFloat32Array(0, 0.518987, 1)
+colors = PackedColorArray(0.235294, 0.368627, 0.545098, 1, 0.309804, 0.560784, 0.729412, 1, 0.45098, 0.745098, 0.827451, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ss8tc"]
+radius = 21.0
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_fesw3"]
+viewport_path = NodePath("Transition")
+
 [node name="Node2D" type="Node2D"]
+visible = false
+script = ExtResource("1_rcf0i")
 
 [node name="Camera2D" type="Camera2D" parent="." node_paths=PackedStringArray("Character")]
 position = Vector2(240, 135)
@@ -92,7 +112,6 @@ lower_bound = 0.8
 [node name="Music" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("20_36mr1")
 volume_db = -10.0
-autoplay = true
 script = ExtResource("17_0hhod")
 lower_bound = 0.8
 
@@ -113,10 +132,123 @@ theme_override_fonts/normal_font = ExtResource("13_r4i8f")
 theme_override_font_sizes/normal_font_size = 13
 bbcode_enabled = true
 text = "You orbit a center point constantly,
-Use [W] & [S] to move in or out
-Use [A] & [D] to rotate the character
+Use [W] or [S] to move in or out
+Use [A] or [D] to rotate the character
 Press [Shift] to change direction
 Hold [Space] to Dash
-Dash Into a Portal to select it"
+Enter a Portal to select it"
 script = ExtResource("14_efusq")
 selected = true
+
+[node name="Boss Rush" type="RichTextLabel" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 422.0
+offset_top = 169.0
+offset_right = 643.0
+offset_bottom = 262.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(64, 0)
+theme_override_fonts/normal_font = ExtResource("13_r4i8f")
+theme_override_font_sizes/normal_font_size = 13
+bbcode_enabled = true
+text = "Boss Rush"
+script = ExtResource("14_efusq")
+selected = true
+
+[node name="Boss Rush2" type="RichTextLabel" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 1.0
+offset_top = 169.0
+offset_right = 222.0
+offset_bottom = 262.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(64, 0)
+theme_override_fonts/normal_font = ExtResource("13_r4i8f")
+theme_override_font_sizes/normal_font_size = 13
+bbcode_enabled = true
+text = "Library"
+script = ExtResource("14_efusq")
+selected = true
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." groups=["pp"]]
+position = Vector2(450, 135)
+amount = 150
+lifetime = 1.5
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 20.0
+angle_max = 180.0
+scale_amount_min = 3.0
+scale_amount_max = 10.0
+color_ramp = SubResource("Gradient_vcf2e")
+
+[node name="CPUParticles2D2" type="CPUParticles2D" parent="." groups=["pp"]]
+position = Vector2(24, 134)
+amount = 150
+lifetime = 1.5
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 20.0
+angle_max = 180.0
+scale_amount_min = 3.0
+scale_amount_max = 10.0
+color_ramp = SubResource("Gradient_12did")
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(450, 135)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_ss8tc")
+
+[node name="Area2D2" type="Area2D" parent="."]
+position = Vector2(26, 135)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2"]
+position = Vector2(-2, 0)
+shape = SubResource("CircleShape2D_ss8tc")
+
+[node name="Transition" type="SubViewport" parent="."]
+transparent_bg = true
+canvas_item_default_texture_filter = 0
+size = Vector2i(480, 270)
+script = ExtResource("16_vyb6p")
+
+[node name="BigTriangle1" type="Sprite2D" parent="Transition"]
+position = Vector2(240, 135)
+texture = ExtResource("16_x3gms")
+
+[node name="BigTriangle2" type="Sprite2D" parent="Transition"]
+position = Vector2(240, 135)
+texture = ExtResource("17_ptcoj")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 3
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer"]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = SubResource("ViewportTexture_fesw3")
+metadata/_edit_use_anchors_ = true
+
+[node name="Noise" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("19_tnsgj")
+volume_db = 1.0
+pitch_scale = 10.0
+script = ExtResource("17_0hhod")
+upper_bound = 3.0
+lower_bound = 2.0
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="area_entered" from="Area2D2" to="." method="_on_area_2d_2_area_entered"]
+[connection signal="body_entered" from="Area2D2" to="." method="_on_area_2d_2_body_entered"]

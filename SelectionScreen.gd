@@ -29,6 +29,7 @@ var storage_dict = [[0,2,2,0,0,0,0,0,0,2], [0,2,2,2,0,0,0,1,0,2],[0,2,2,2,0,0,0,
 var spaceheld = 0
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	start()
 	pass # Replace with function body.
 	selections = Global.ports
 	storage = storage_dict[Global.round]
@@ -45,6 +46,7 @@ func _process(delta):
 	pass
 	if Input.is_key_pressed(KEY_ENTER):
 		$Noise.play2()
+		await end()
 		get_tree().change_scene_to_file(Global.bosses[Global.round])
 	$SubViewport/Graphics.rotation += PI/4*delta
 	if Input.is_action_just_released("closer"):
@@ -100,4 +102,13 @@ func _process(delta):
 		$SubViewport/Graphics.refresh()
 func global_refresh():
 	$SubViewport/Graphics.refresh()
-
+func start():
+	await get_tree().create_timer(0.5).timeout
+	visible = true
+	await get_tree().create_timer(0.5).timeout
+	$Transition.open()
+	$Music.playing = true
+func end():
+	$Transition.close()
+	$Music.fade()
+	await get_tree().create_timer(1).timeout 

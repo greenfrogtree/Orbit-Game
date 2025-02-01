@@ -13,7 +13,7 @@ extends Node2D
 @export var saw_sprite: Sprite2D
 @export var shrapnel_particles: CPUParticles2D
 @export var regen_health = 2
-@export var regen_tick = 1
+@export var regen_tick = 2
 @export var shield_recharge = 2
 @export var shield_icon: Sprite2D
 @export var shrapnel_icon: Sprite2D

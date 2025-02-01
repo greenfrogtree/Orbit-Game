@@ -16,7 +16,7 @@ extends StaticBody2D
 var spawned_bullets = []
 var rng = RandomNumberGenerator.new()
 var elapsed_time= 0
-var stopped = false
+var stopped = true
 var missiletimer = 1
 var attack = "missiles"
 var attack_timer = 5
@@ -29,7 +29,7 @@ func _ready():
 	pass # Replace with function body.
 	$CanvasLayer/ProgressBar.max_value = health
 	$CanvasLayer/ProgressBar.value = health
-	
+
 	mlaunch.get_parent().global_position = CENTER
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -142,5 +142,10 @@ func win():
 			i.queue_free()
 	await get_tree().create_timer(2).timeout
 	Global.round += 1
-	get_tree().change_scene_to_file("res://SelectionScreen.tscn")
+	if !Global.library:
+		get_tree().change_scene_to_file("res://SelectionScreen.tscn")
+	elif Global.library:
+		get_tree().change_scene_to_file("res://Tutorial.tscn")
+
+
 

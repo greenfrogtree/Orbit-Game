@@ -37,6 +37,7 @@ var changing_factor = 1
 var changing_direction = false
 var rotation_direction = 1
 var dash_held = 0
+var won = false
 @export var health = 100
 @export var num = 0
 var elapsed_time = 0
@@ -87,6 +88,8 @@ func damage(num):
 
 
 func _on_area_2d_body_entered(body):
+	if won: 
+		return
 	if body != null and body.is_in_group("player"):
 		player = body
 		player.base_speed/=4
@@ -95,6 +98,8 @@ func _on_area_2d_body_entered(body):
 
 func _on_area_2d_body_exited(body):
 	pass # Replace with function body.
+	if won:
+		return
 	if body == player:
 		body.base_speed*= 4
 		player = null

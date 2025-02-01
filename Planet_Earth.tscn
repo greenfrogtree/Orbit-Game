@@ -1,5 +1,6 @@
-[gd_scene load_steps=29 format=3 uid="uid://6gwhwgxxe3m6"]
+[gd_scene load_steps=34 format=3 uid="uid://6gwhwgxxe3m6"]
 
+[ext_resource type="Script" path="res://Planet_Earth.gd" id="1_dpapt"]
 [ext_resource type="Script" path="res://Camera2D.gd" id="1_eg8w7"]
 [ext_resource type="Script" path="res://Planet1.gd" id="3_hinmp"]
 [ext_resource type="Texture2D" uid="uid://c0y7vyfd52dmw" path="res://BossBare.aseprite" id="4_3s3ae"]
@@ -19,6 +20,9 @@
 [ext_resource type="AudioStream" uid="uid://dmpahhc0p0wgp" path="res://drive-download-20250129T061639Z-001/PlanetDeath.wav" id="18_3aknl"]
 [ext_resource type="AudioStream" uid="uid://fuppg6ofuqct" path="res://drive-download-20250129T061639Z-001/Asteroid.wav" id="19_tgqkj"]
 [ext_resource type="AudioStream" uid="uid://bech7x22uo648" path="res://drive-download-20250129T061639Z-001/singularity_action.wav" id="20_a4x0r"]
+[ext_resource type="Script" path="res://Transition.gd" id="20_v6qay"]
+[ext_resource type="Texture2D" uid="uid://c7pk07qdn6q8r" path="res://BigTriangle1.png" id="21_8i44j"]
+[ext_resource type="Texture2D" uid="uid://bq7t2jp5s3tk2" path="res://BigTriangle2.png" id="22_4brv3"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_46cc1"]
 radius = 63.0317
@@ -84,7 +88,12 @@ shader_parameter/time = 0.0
 [sub_resource type="ViewportTexture" id="ViewportTexture_kla0c"]
 viewport_path = NodePath("PPLayer/SubViewport")
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_wq8yk"]
+viewport_path = NodePath("Transition")
+
 [node name="Node2D" type="Node2D"]
+visible = false
+script = ExtResource("1_dpapt")
 
 [node name="Camera2D" type="Camera2D" parent="." node_paths=PackedStringArray("Character")]
 position = Vector2(240, 135)
@@ -250,6 +259,28 @@ lower_bound = 0.8
 [node name="Music" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("20_a4x0r")
 volume_db = -10.0
-autoplay = true
 script = ExtResource("17_dd377")
 lower_bound = 0.8
+
+[node name="Transition" type="SubViewport" parent="."]
+transparent_bg = true
+canvas_item_default_texture_filter = 0
+size = Vector2i(480, 270)
+script = ExtResource("20_v6qay")
+
+[node name="BigTriangle1" type="Sprite2D" parent="Transition"]
+position = Vector2(240, 135)
+texture = ExtResource("21_8i44j")
+
+[node name="BigTriangle2" type="Sprite2D" parent="Transition"]
+position = Vector2(240, 135)
+texture = ExtResource("22_4brv3")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 3
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer"]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = SubResource("ViewportTexture_wq8yk")
+metadata/_edit_use_anchors_ = true
