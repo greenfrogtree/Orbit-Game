@@ -138,7 +138,8 @@ func win():
 	stopped = true
 	death_sound.play()
 	for i in spawned_bullets:
-		i.queue_free()
+		if i != null:
+			i.queue_free()
 	await get_tree().create_timer(2).timeout
 	Global.round += 1
 	get_tree().change_scene_to_file("res://SelectionScreen.tscn")

@@ -18,6 +18,7 @@ extends StaticBody2D
 @export var hurt_sound: AudioStreamPlayer2D
 @export var death_sound: AudioStreamPlayer2D
 @export var attack_sound: AudioStreamPlayer2D
+var spawned_bullets = []
 var rng = RandomNumberGenerator.new()
 var in_sandstorm= false
 var elapsed_time= 0
@@ -130,6 +131,7 @@ func ufo_attack():
 	spawnedufo.rotation = angle+PI/2 * offset
 	spawnedufo.player = player
 	spawnedufo.radius = radius
+	spawned_bullets.append(spawnedufo)
 	get_tree().get_root().add_child(spawnedufo)
 func homing_attack():
 	var offset = rng.randf_range(0.25,1.0)*player.rotation_direction
@@ -182,6 +184,7 @@ func spread_pattern():
 func ring_shot():
 	var spawnedmissiles = ringshot.instantiate()
 	spawnedmissiles.global_position = CENTER
+	spawned_bullets.append(spawnedmissiles)
 	for i in spawnedmissiles.get_children():
 		i.damage = sand_bullet_damage
 	#spawnedmissiles.global_rotation = angle+PI/2 * offset
@@ -202,17 +205,20 @@ func sandstorm():
 	pass
 	var spawnedmissiles = ringshot.instantiate()
 	spawnedmissiles.global_position = CENTER
+	spawned_bullets.append(spawnedmissiles)
 	#spawnedmissiles.global_rotation = angle+PI/2 * offset
 	get_tree().get_root().add_child(spawnedmissiles)
 	await get_tree().create_timer(0.2).timeout
 	spawnedmissiles = ringshot.instantiate()
 	spawnedmissiles.global_position = CENTER
+	spawned_bullets.append(spawnedmissiles)
 	spawnedmissiles.rotation = PI/16
 	#spawnedmissiles.global_rotation = angle+PI/2 * offset
 	get_tree().get_root().add_child(spawnedmissiles)
 	await get_tree().create_timer(0.2).timeout
 	spawnedmissiles = ringshot.instantiate()
 	spawnedmissiles.global_position = CENTER
+	spawned_bullets.append(spawnedmissiles)
 	spawnedmissiles.rotation = PI/8
 	#spawnedmissiles.global_rotation = angle+PI/2 * offset
 	get_tree().get_root().add_child(spawnedmissiles)
@@ -225,6 +231,9 @@ func sandstorm():
 func win():
 	stopped = true
 	death_sound.play2()
+	for i in spawned_bullets:
+		if i != null:
+			i.queue_free()
 	await get_tree().create_timer(2).timeout
 	Global.round += 1
 	get_tree().change_scene_to_file("res://SelectionScreen.tscn")
