@@ -27,7 +27,7 @@ func _on_area_2d_body_entered(body):
 	get_tree().change_scene_to_file("res://SelectionScreen.tscn")
 	Global.library = false
 	Global.round = 0
-	
+	Global.ports = [0,0,0,0,0]
 
 func _on_area_2d_2_body_entered(body):
 	pass # Replace with function body.
@@ -35,6 +35,7 @@ func _on_area_2d_2_body_entered(body):
 	await end()
 	get_tree().change_scene_to_file("res://Library.tscn")
 	Global.library = true
+	Global.ports = [0,0,0,0,0]
 func start():
 	await get_tree().create_timer(0.5).timeout
 	visible = true

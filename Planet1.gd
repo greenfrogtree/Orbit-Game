@@ -13,6 +13,8 @@ extends StaticBody2D
 @export var hurt_sound: AudioStreamPlayer2D
 @export var death_sound: AudioStreamPlayer2D
 @export var attack_sound: AudioStreamPlayer2D
+@export var portal_particles :CPUParticles2D
+@export var death_particles: Array[CPUParticles2D]
 var spawned_bullets = []
 var rng = RandomNumberGenerator.new()
 var elapsed_time= 0
@@ -125,6 +127,8 @@ func orbiting_attack(speed,target_radius):
 		spawnedmissiles.r_direction = player.rotation_direction
 		spawned_bullets.append(spawnedmissiles)
 		attack_sound.play2()
+		if stopped:
+			break
 		get_tree().get_root().add_child(spawnedmissiles)
 		await get_tree().create_timer(0.3).timeout
 	#var thing = object.instantiate()
@@ -133,19 +137,29 @@ func orbiting_attack(speed,target_radius):
 #
 	#.add_child(thing)
 	
-
-func win():
-	stopped = true
-	death_sound.play()
+func lose():
 	for i in spawned_bullets:
 		if i != null:
 			i.queue_free()
-	await get_tree().create_timer(2).timeout
-	Global.round += 1
-	if !Global.library:
-		get_tree().change_scene_to_file("res://SelectionScreen.tscn")
-	elif Global.library:
-		get_tree().change_scene_to_file("res://Tutorial.tscn")
+	stopped = true
+	
+
+func win():
+	stopped = true
+	player.stopped = true
+	death_sound.play()
+	for i in death_particles:
+		i.emitting=  true
+	$Cloud.visible = false
+	$Land.visible= false
+	for i in spawned_bullets:
+		if i != null:
+			i.queue_free()
+	$Rotation/Area2D/CollisionShape2D.disabled = false
+	$CollisionShape2D.disabled = true
+	mlaunch.get_parent().rotation = angle + PI/2
+	portal_particles.emitting = true
+
 
 
 

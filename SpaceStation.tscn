@@ -55,6 +55,8 @@ position = Vector2(99, 147)
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("1_0qxti")
+target_radius = 130
+damageamount = 15
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["player"]]
 shape = SubResource("CircleShape2D_qulei")
@@ -155,7 +157,7 @@ lazer = NodePath("Lazer")
 particles = NodePath("Lazer/CPUParticles2D")
 particles2 = NodePath("Lazer/CPUParticles2D2")
 damagetick = 0.1
-damage = 5
+damage = 15
 blink_noise = NodePath("../Blink")
 lazer_noise = NodePath("../Fire")
 
@@ -223,7 +225,7 @@ lazer = NodePath("Lazer")
 particles = NodePath("Lazer/CPUParticles2D")
 particles2 = NodePath("Lazer/CPUParticles2D2")
 damagetick = 0.1
-damage = 5
+damage = 15
 blink_noise = NodePath("../Blink")
 lazer_noise = NodePath("../Fire")
 
@@ -291,7 +293,7 @@ lazer = NodePath("Lazer")
 particles = NodePath("Lazer/CPUParticles2D")
 particles2 = NodePath("Lazer/CPUParticles2D2")
 damagetick = 0.1
-damage = 5
+damage = 15
 blink_noise = NodePath("../Blink")
 lazer_noise = NodePath("../Fire")
 
@@ -359,7 +361,7 @@ lazer = NodePath("Lazer")
 particles = NodePath("Lazer/CPUParticles2D")
 particles2 = NodePath("Lazer/CPUParticles2D2")
 damagetick = 0.1
-damage = 5
+damage = 15
 blink_noise = NodePath("../Blink")
 lazer_noise = NodePath("../Fire")
 

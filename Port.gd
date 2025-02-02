@@ -94,7 +94,8 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-
+	if get_parent().get_parent().stopped:
+		return
 	match value:
 		1:
 			damage_tick -= delta

@@ -16,6 +16,8 @@ extends StaticBody2D
 @export var attack_sound: AudioStreamPlayer2D
 @export var attack_2: AudioStreamPlayer2D
 @onready var stations = [$SpaceStation, $SpaceStation2, $SpaceStation3, $SpaceStation4]
+@export var portal_particles: CPUParticles2D
+@export var death_particles: Array[CPUParticles2D]
 var rng = RandomNumberGenerator.new()
 var spawned_bullets = []
 var elapsed_time= 0
@@ -28,6 +30,7 @@ var orbit_speed = 1
 var radiation_timer = 0
 var radiation_active= false
 var radiation_speed = 1
+var gap
 @onready var mlaunch = $Rotation/MissileLaunchPoint
 var angle = 0
 var stopped = false
@@ -52,7 +55,11 @@ func _process(delta):
 			$Radiation.enabled = false
 			$Radiation.visible = false
 			$Radiation.off()
-		$Radiation.rotation += TAU/4 *delta * radiation_speed
+		
+		if player.radius < gap:
+			$Radiation.rotation += TAU/4 *delta * radiation_speed * 1.1
+		else:
+			$Radiation.rotation += TAU/4 *delta * radiation_speed
 		if $Radiation.is_colliding() and $Radiation.get_collider().is_in_group("player"):
 			$Radiation.get_collider().damage(radiation_damage)
 			print("Hit")
@@ -81,7 +88,7 @@ func _process(delta):
 	$Cloud.material.set_shader_parameter("time", elapsed_time *$Cloud.material.get_shader_parameter("time_speed")*2)
 	missiletimer -= delta
 	if missiletimer <= 0 and attack == "radiation":
-		var gap = rng.randi_range(80,180)
+		gap = rng.randi_range(80,180)
 		radiation_attack(gap)
 		missiletimer = 6
 	elif missiletimer <= 0 and attack == "spread":
@@ -140,6 +147,8 @@ func radiation_attack(gap_distance):
 	#.add_child(thing)
 func spread_shot(offset):
 	print("spreadshot")
+	if stopped:
+		return
 	#var offset =  player.rotation_direction#rng.randf_range(0.25,2.0)
 	mlaunch.get_parent().rotation = offset
 	var spawnedmissiles = spreadshot.instantiate()
@@ -168,6 +177,12 @@ func lazer_attack():
 func win():
 	stopped = true
 	death_sound.play()
+	$CollisionShape2D.disabled = true
+	for i in [$Land, $Lakes, $Cloud]:
+		i.visible = false
+	for i in death_particles:
+		i.emitting = true
+	$Radiation.visible = false
 	$Radiation.queue_free()
 	for i in stations:
 		i.lazers_end()
@@ -175,11 +190,6 @@ func win():
 	for i in spawned_bullets:
 		if i != null:
 			i.queue_free()
-	await get_tree().create_timer(2.0).timeout
-	if !Global.library:
-		get_tree().change_scene_to_file("res://SelectionScreen.tscn")
-	elif Global.library:
-		get_tree().change_scene_to_file("res://Tutorial.tscn")
-	get_tree().change_scene_to_file("res://SelectionScreen.tscn")
-
-
+	$Rotation/Area2D/CollisionShape2D.disabled = false
+	mlaunch.get_parent().rotation = angle + PI/2
+	portal_particles.emitting = true

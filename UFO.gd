@@ -34,8 +34,8 @@ func _physics_process(delta):
 	if player != null and active_time >= 0:
 		$Node2D.position = $Node2D.position.lerp(Vector2(0, -player.radius-50), 0.5)
 		$Node2D/RayCast2D.target_position = -$Node2D.position
-		particles2.position = -$Node2D.position -Vector2(0,radius)- Vector2(0,0)
-		lazer.points[1] = -$Node2D.position -Vector2(0,radius) -Vector2(0,0)
+		particles2.position = -$Node2D.position -Vector2(0,radius)- Vector2(0,-10)
+		lazer.points[1] = -$Node2D.position -Vector2(0,radius) -Vector2(0,-10)
 	elif active_time <=0:
 		$Node2D.position = $Node2D.position.lerp(Vector2(0, -3*player.radius), 0.05)
 		disappear_timer+=delta

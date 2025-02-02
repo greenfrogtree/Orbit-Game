@@ -16,6 +16,7 @@ var relposition = Vector2(0,0)
 @export var hurt_noise: AudioStreamPlayer2D
 @export var death_noise: AudioStreamPlayer2D
 @export var dash_noise: AudioStreamPlayer2D
+@export var death_particles: CPUParticles2D
 var stopped = true
 var final_recalc = false
 var impact_timer = 0
@@ -44,6 +45,7 @@ var collided = false
 var collision_normal = Vector2(0,0)
 var collision_timer = 0
 var collision_type = 0
+var lost = false
 @export var max_health = 250
 var health = 250
 # Called when the node enters the scene tree for the first time.
@@ -54,12 +56,16 @@ func _ready():
 		position = CENTER - Vector2(radius,0)
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta):
-	if stopped:
-		return
 	#print(str(position))
 	print(str(velocity))
 	#print(str(changing_factor))
 	pass
+	if health <= 0 and !lost:
+		get_parent().lose()
+		$SubViewport/Graphics.visible = false
+		dash_particles.visible = false
+		death_particles.global_position = global_position
+		death_particles.emitting = true
 	$SubViewport/Graphics.position = Vector2(128,128)
 	$TextureRect.position = Vector2(-128,-129)
 	dash_cooldown -= delta
@@ -230,3 +236,4 @@ func damage(num):
 		#print(health)
 func die():
 	death_noise.play()
+	

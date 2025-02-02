@@ -1,6 +1,7 @@
-[gd_scene load_steps=29 format=3 uid="uid://cgpodsqdo6xgk"]
+[gd_scene load_steps=40 format=3 uid="uid://cgpodsqdo6xgk"]
 
 [ext_resource type="Script" path="res://Camera2D.gd" id="1_k4nnh"]
+[ext_resource type="Script" path="res://Planet_Orrakis.gd" id="1_kboli"]
 [ext_resource type="Script" path="res://PlanetOrrakis.gd" id="2_o2pld"]
 [ext_resource type="Texture2D" uid="uid://c0y7vyfd52dmw" path="res://BossBare.aseprite" id="3_ypr61"]
 [ext_resource type="Texture2D" uid="uid://b0gkyfa6oxoca" path="res://icon.svg" id="5_i1u5w"]
@@ -18,6 +19,12 @@
 [ext_resource type="Texture2D" uid="uid://cv0f6ys11ce2n" path="res://Space Background (3).png" id="15_rfc5f"]
 [ext_resource type="Texture2D" uid="uid://cklk3v63ieawy" path="res://Space Background (4).png" id="16_jsgfk"]
 [ext_resource type="AudioStream" uid="uid://d1atjydukkqvp" path="res://drive-download-20250129T061639Z-001/at_the_end_of_hope_loop_emma_ma_vs_vitalezz_plus_wormhole_travel_224bpm.ogg" id="16_nuq1p"]
+[ext_resource type="AudioStream" uid="uid://ca51utfgt07ln" path="res://drive-download-20250129T061639Z-001/PlayerDeath.wav" id="20_8864x"]
+[ext_resource type="Script" path="res://Transition.gd" id="20_xww5r"]
+[ext_resource type="Texture2D" uid="uid://c7pk07qdn6q8r" path="res://BigTriangle1.png" id="21_hbgfx"]
+[ext_resource type="Texture2D" uid="uid://bq7t2jp5s3tk2" path="res://BigTriangle2.png" id="22_lqjxl"]
+[ext_resource type="FontFile" uid="uid://dfdd7k00xdt2f" path="res://ThaleahFat.ttf" id="24_a0071"]
+[ext_resource type="Script" path="res://Selection.gd" id="25_r8igw"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_46cc1"]
 radius = 63.0317
@@ -46,6 +53,13 @@ anti_aliasing = false
 bg_color = Color(1, 1, 1, 1)
 corner_detail = 1
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_ml4jb"]
+radius = 21.0
+
+[sub_resource type="Gradient" id="Gradient_r6gyj"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.25098, 0.286275, 0.45098, 1, 0.368627, 0.439216, 0.647059, 1, 0.752941, 0.890196, 1, 1)
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lv1o8"]
 shader = ExtResource("7_b8hcd")
 shader_parameter/pixels = 125.0
@@ -66,13 +80,23 @@ shader_parameter/should_dither = true
 [sub_resource type="CircleShape2D" id="CircleShape2D_u2rct"]
 radius = 29.2215
 
-[sub_resource type="Gradient" id="Gradient_wsmo8"]
-colors = PackedColorArray(0.745098, 0.466667, 0.168627, 1, 0.909804, 0.756863, 0.439216, 1)
+[sub_resource type="Gradient" id="Gradient_ybot3"]
+offsets = PackedFloat32Array(0, 0.544304, 1)
+colors = PackedColorArray(0.745098, 0.466667, 0.168627, 1, 0.870588, 0.619608, 0.254902, 1, 0.909804, 0.756863, 0.439216, 1)
+
+[sub_resource type="Gradient" id="Gradient_rdiyr"]
+offsets = PackedFloat32Array(0.974684, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_kla0c"]
 viewport_path = NodePath("PPLayer/SubViewport")
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_jencq"]
+viewport_path = NodePath("Transition")
+
 [node name="Node2D" type="Node2D"]
+visible = false
+script = ExtResource("1_kboli")
 
 [node name="Camera2D" type="Camera2D" parent="." node_paths=PackedStringArray("Character")]
 position = Vector2(240, 135)
@@ -80,7 +104,7 @@ position_smoothing_enabled = true
 script = ExtResource("1_k4nnh")
 Character = NodePath("../Player")
 
-[node name="Planet1" type="StaticBody2D" parent="." node_paths=PackedStringArray("player", "sandstorm_particles", "hurt_sound", "death_sound", "attack_sound") groups=["planet"]]
+[node name="Planet1" type="StaticBody2D" parent="." node_paths=PackedStringArray("player", "sandstorm_particles", "hurt_sound", "death_sound", "attack_sound", "portal_particles", "death_particles") groups=["planet"]]
 position = Vector2(240, 135)
 collision_layer = 3
 script = ExtResource("2_o2pld")
@@ -89,6 +113,8 @@ sandstorm_particles = NodePath("Area2D2/CPUParticles2D")
 hurt_sound = NodePath("../Hurt")
 death_sound = NodePath("../Death")
 attack_sound = NodePath("../Attack")
+portal_particles = NodePath("Rotation/Area2D/CPUParticles2D3")
+death_particles = [NodePath("CPUParticles2D"), NodePath("CPUParticles2D2"), NodePath("CPUParticles2D3")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Planet1" groups=["planet"]]
 shape = SubResource("CircleShape2D_46cc1")
@@ -100,6 +126,7 @@ shape = SubResource("CircleShape2D_vdgqd")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Planet1"]
 layer = 3
+visible = false
 
 [node name="ProgressBar" type="ProgressBar" parent="Planet1/CanvasLayer"]
 texture_filter = 1
@@ -145,6 +172,28 @@ position = Vector2(1, -74)
 visible = false
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("5_i1u5w")
+
+[node name="Area2D" type="Area2D" parent="Planet1/Rotation"]
+position = Vector2(0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Planet1/Rotation/Area2D"]
+shape = SubResource("CircleShape2D_ml4jb")
+disabled = true
+
+[node name="CPUParticles2D3" type="CPUParticles2D" parent="Planet1/Rotation/Area2D" groups=["pp"]]
+emitting = false
+amount = 150
+lifetime = 1.5
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 20.0
+angle_max = 180.0
+scale_amount_min = 3.0
+scale_amount_max = 10.0
+color_ramp = SubResource("Gradient_r6gyj")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Planet1/Rotation/Area2D"]
+remote_path = NodePath("../CPUParticles2D3")
 
 [node name="Land" type="ColorRect" parent="Planet1"]
 material = SubResource("ShaderMaterial_lv1o8")
@@ -205,7 +254,58 @@ orbit_velocity_max = 0.15
 angle_min = -305.5
 scale_amount_min = 3.0
 scale_amount_max = 5.0
-color_ramp = SubResource("Gradient_wsmo8")
+color_ramp = SubResource("Gradient_ybot3")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Planet1" groups=["pp"]]
+emitting = false
+amount = 200
+lifetime = 3.0
+one_shot = true
+explosiveness = 1.0
+randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 60.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 200.0
+angle_max = 180.0
+scale_amount_max = 20.0
+color = Color(0.745098, 0.466667, 0.168627, 1)
+color_ramp = SubResource("Gradient_rdiyr")
+
+[node name="CPUParticles2D2" type="CPUParticles2D" parent="Planet1" groups=["pp"]]
+emitting = false
+amount = 200
+lifetime = 3.0
+one_shot = true
+explosiveness = 1.0
+randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 60.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 200.0
+angle_max = 180.0
+scale_amount_max = 20.0
+color = Color(0.870588, 0.619608, 0.254902, 1)
+color_ramp = SubResource("Gradient_rdiyr")
+
+[node name="CPUParticles2D3" type="CPUParticles2D" parent="Planet1" groups=["pp"]]
+emitting = false
+amount = 200
+lifetime = 3.0
+one_shot = true
+explosiveness = 1.0
+randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 60.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 200.0
+angle_max = 180.0
+scale_amount_max = 20.0
+color = Color(0.909804, 0.756863, 0.439216, 1)
+color_ramp = SubResource("Gradient_rdiyr")
 
 [node name="PPLayer" type="CanvasLayer" parent="." node_paths=PackedStringArray("MainCam", "PPCam")]
 script = ExtResource("11_sib35")
@@ -260,7 +360,7 @@ upper_bound = 0.8
 
 [node name="Death" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("14_mp2mr")
-volume_db = 3.0
+volume_db = 10.0
 script = ExtResource("13_i336b")
 
 [node name="Attack" type="AudioStreamPlayer2D" parent="."]
@@ -277,5 +377,57 @@ autoplay = true
 script = ExtResource("13_i336b")
 lower_bound = 0.8
 
+[node name="PlayerDeath" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("20_8864x")
+volume_db = 5.0
+pitch_scale = 0.8
+script = ExtResource("13_i336b")
+lower_bound = 0.8
+
+[node name="Transition" type="SubViewport" parent="."]
+transparent_bg = true
+canvas_item_default_texture_filter = 0
+size = Vector2i(480, 270)
+script = ExtResource("20_xww5r")
+
+[node name="BigTriangle1" type="Sprite2D" parent="Transition"]
+position = Vector2(240, 135)
+texture = ExtResource("21_hbgfx")
+
+[node name="BigTriangle2" type="Sprite2D" parent="Transition"]
+position = Vector2(240, 135)
+texture = ExtResource("22_lqjxl")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 3
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer"]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = SubResource("ViewportTexture_jencq")
+metadata/_edit_use_anchors_ = true
+
+[node name="GameOver" type="RichTextLabel" parent="CanvasLayer"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -61.0
+offset_top = -26.0
+offset_right = 67.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(3, 3)
+pivot_offset = Vector2(64, 0)
+theme_override_fonts/normal_font = ExtResource("24_a0071")
+bbcode_enabled = true
+text = "[center]Game Over"
+script = ExtResource("25_r8igw")
+selected = true
+
+[connection signal="body_entered" from="Planet1/Rotation/Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="Planet1/Area2D2" to="Planet1" method="_on_area_2d_2_body_entered"]
 [connection signal="body_exited" from="Planet1/Area2D2" to="Planet1" method="_on_area_2d_2_body_exited"]

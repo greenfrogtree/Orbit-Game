@@ -26,6 +26,8 @@ extends StaticBody2D
 @export var sandstorm_particles: CPUParticles2D
 @export var fire_particles1: CPUParticles2D
 @export var fire_particles2: CPUParticles2D
+@export var portal_particles: CPUParticles2D
+@export var death_particles: Array[CPUParticles2D]
 var spawned_bullets = []
 var rng = RandomNumberGenerator.new()
 var in_sandstorm= false
@@ -154,6 +156,8 @@ func homing_attack():
 	spawnedmissiles.global_rotation = angle+PI/2 * offset
 	get_tree().get_root().add_child(spawnedmissiles)
 func orbiting_attack(speed,target_radius):
+	if stopped:
+		return
 	var offset = player.rotation_direction
 	mlaunch.get_parent().rotation = angle+PI/4* offset
 	var spawnedmissiles = spiral.instantiate()
@@ -236,6 +240,7 @@ func flare_attack():
 	var original_angle = angle
 	for i in range(10):
 		if i not in [4,5,6]:
+			if stopped:return
 			var offset = i*player.rotation_direction*PI/10
 			mlaunch.get_parent().rotation = original_angle+ offset
 			var spawnedmissiles = flare_bullet.instantiate()
@@ -278,7 +283,10 @@ func pinball():
 	$Radiation2.enabled = false
 	fire_particles1.emitting = false
 	fire_particles2.emitting = false
+	
 func spiral_attack(speed):
+	if stopped:
+		return
 	var offset = player.rotation_direction
 	mlaunch.get_parent().rotation = angle+PI/2* offset
 	var spawnedmissiles = spiral.instantiate()
@@ -317,9 +325,16 @@ func flare_combo():
 		flare_attack()
 		await get_tree().create_timer(1.5).timeout
 func win():
+	stopped = true
 	death_sound.play()
+	$CollisionShape2D.disabled = true
+	$Radiation.visible =false
+	$Radiation2.visible = false
 	$Radiation.queue_free()
 	$Radiation2.queue_free()
 	for i in spawned_bullets:
 		i.queue_free()
+	$Rotation/Area2D/CollisionShape2D.disabled = false
+	mlaunch.get_parent().rotation = angle + PI/2
+	portal_particles.emitting = true
 	#win stuff

@@ -83,7 +83,7 @@ b = Vector2(-11, 10)
 offsets = PackedFloat32Array(0, 0.139241, 1)
 colors = PackedColorArray(0.854902, 0.52549, 0.243137, 0, 0.854902, 0.52549, 0.243137, 1, 0.909804, 0.756863, 0.439216, 1)
 
-[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("dash_particles", "hurt_noise", "death_noise", "dash_noise") groups=["player"]]
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("dash_particles", "hurt_noise", "death_noise", "dash_noise", "death_particles") groups=["player"]]
 position = Vector2(99, 147)
 collision_layer = 3
 script = ExtResource("1_wtwne")
@@ -91,6 +91,7 @@ dash_particles = NodePath("CPUParticles2D")
 hurt_noise = NodePath("Hurt")
 death_noise = NodePath("Death")
 dash_noise = NodePath("Dash")
+death_particles = NodePath("CPUParticles2D2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["player"]]
 visible = false
@@ -394,7 +395,7 @@ sounds = [NodePath("../Lazer"), NodePath("../SustainedLazer"), NodePath("../Shra
 
 [node name="Port0" type="Node2D" parent="Ports" node_paths=PackedStringArray("laser", "saw_sprite")]
 script = ExtResource("2_sgt2u")
-laser_damage = 5
+laser_damage = 3
 laser = NodePath("RayCast2D/Lazer")
 saw_sprite = NodePath("SawArea/Saw Point/SawSprite")
 
@@ -505,7 +506,7 @@ color_ramp = SubResource("Gradient_0ib2p")
 rotation = 1.25664
 script = ExtResource("2_sgt2u")
 num = 1
-laser_damage = 5
+laser_damage = 3
 laser = NodePath("RayCast2D/Lazer")
 saw_sprite = NodePath("../Port0/SawArea/Saw Point/SawSprite")
 
@@ -604,7 +605,7 @@ rotation = 2.51327
 script = ExtResource("2_sgt2u")
 value = 1
 num = 2
-laser_damage = 5
+laser_damage = 3
 laser = NodePath("RayCast2D/Lazer")
 saw_sprite = NodePath("../Port0/SawArea/Saw Point/SawSprite")
 
@@ -703,7 +704,7 @@ rotation = 3.76991
 script = ExtResource("2_sgt2u")
 value = 1
 num = 3
-laser_damage = 5
+laser_damage = 3
 laser = NodePath("RayCast2D/Lazer")
 saw_sprite = NodePath("../Port0/SawArea/Saw Point/SawSprite")
 
@@ -802,7 +803,7 @@ rotation = 5.02655
 script = ExtResource("2_sgt2u")
 value = 1
 num = 4
-laser_damage = 5
+laser_damage = 3
 laser = NodePath("RayCast2D/Lazer")
 saw_sprite = NodePath("../Port0/SawArea/Saw Point/SawSprite")
 
@@ -898,12 +899,25 @@ position = Vector2(-2, -43)
 shape = SubResource("SegmentShape2D_yjh25")
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="." groups=["pp"]]
-emitting = false
 amount = 100
 lifetime = 0.5
 spread = 180.0
 gravity = Vector2(0, 0)
 initial_velocity_max = 25.0
+angular_velocity_max = 2.0
+angle_max = 180.0
+scale_amount_min = 3.0
+scale_amount_max = 5.0
+color_ramp = SubResource("Gradient_7j5ch")
+
+[node name="CPUParticles2D2" type="CPUParticles2D" parent="." groups=["pp"]]
+emitting = false
+amount = 100
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 100.0
 angular_velocity_max = 2.0
 angle_max = 180.0
 scale_amount_min = 3.0

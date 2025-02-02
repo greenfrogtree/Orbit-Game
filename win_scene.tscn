@@ -1,0 +1,108 @@
+[gd_scene load_steps=12 format=3 uid="uid://ukfuuqhcgl2p"]
+
+[ext_resource type="Texture2D" uid="uid://cklk3v63ieawy" path="res://Space Background (4).png" id="1_vrwg7"]
+[ext_resource type="Script" path="res://win_scene.gd" id="1_yfpoq"]
+[ext_resource type="FontFile" uid="uid://dfdd7k00xdt2f" path="res://ThaleahFat.ttf" id="2_otada"]
+[ext_resource type="Script" path="res://Selection.gd" id="3_j7cwi"]
+[ext_resource type="Script" path="res://Transition.gd" id="5_u7dso"]
+[ext_resource type="Texture2D" uid="uid://c7pk07qdn6q8r" path="res://BigTriangle1.png" id="6_ymxhb"]
+[ext_resource type="Texture2D" uid="uid://bq7t2jp5s3tk2" path="res://BigTriangle2.png" id="7_12aqj"]
+[ext_resource type="AudioStream" uid="uid://bech7x22uo648" path="res://drive-download-20250129T061639Z-001/singularity_action.wav" id="8_3gmki"]
+[ext_resource type="Script" path="res://pitch.gd" id="9_xt85y"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_dhren"]
+viewport_path = NodePath("SubViewport2")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_fnny1"]
+viewport_path = NodePath("Transition")
+
+[node name="WinScene" type="Node2D"]
+visible = false
+script = ExtResource("1_yfpoq")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_top = 1.0
+offset_right = 480.0
+offset_bottom = 271.0
+texture = SubResource("ViewportTexture_dhren")
+stretch_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="SpaceBackground(4)" type="Sprite2D" parent="."]
+modulate = Color(0.192157, 0.192157, 0.192157, 1)
+z_index = -1
+position = Vector2(-43, 155)
+texture = ExtResource("1_vrwg7")
+
+[node name="SubViewport2" type="SubViewport" parent="."]
+transparent_bg = true
+canvas_item_default_texture_filter = 0
+size = Vector2i(480, 270)
+size_2d_override_stretch = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="SubViewport2"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -128.0
+offset_right = 64.0
+offset_bottom = -105.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(4, 4)
+pivot_offset = Vector2(64, 0)
+theme_override_fonts/normal_font = ExtResource("2_otada")
+bbcode_enabled = true
+text = "[center]You Won!"
+script = ExtResource("3_j7cwi")
+selected = true
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="SubViewport2"]
+offset_left = 65.0
+offset_top = 50.0
+offset_right = 305.0
+offset_bottom = 190.0
+scale = Vector2(2, 2)
+pivot_offset = Vector2(64, 0)
+theme_override_fonts/normal_font = ExtResource("2_otada")
+bbcode_enabled = true
+text = "
+[center]Thanks for playing!!!
+Please Let me know what you think in the comments!
+
+Press [enter] to play again"
+script = ExtResource("3_j7cwi")
+selected = true
+
+[node name="Transition" type="SubViewport" parent="."]
+transparent_bg = true
+canvas_item_default_texture_filter = 0
+size = Vector2i(480, 270)
+script = ExtResource("5_u7dso")
+
+[node name="BigTriangle1" type="Sprite2D" parent="Transition"]
+position = Vector2(240, 135)
+texture = ExtResource("6_ymxhb")
+
+[node name="BigTriangle2" type="Sprite2D" parent="Transition"]
+position = Vector2(240, 135)
+texture = ExtResource("7_12aqj")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 3
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer"]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = SubResource("ViewportTexture_fnny1")
+metadata/_edit_use_anchors_ = true
+
+[node name="Music" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_3gmki")
+volume_db = -10.0
+pitch_scale = 1.5
+script = ExtResource("9_xt85y")
+lower_bound = 0.8

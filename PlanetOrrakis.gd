@@ -18,6 +18,8 @@ extends StaticBody2D
 @export var hurt_sound: AudioStreamPlayer2D
 @export var death_sound: AudioStreamPlayer2D
 @export var attack_sound: AudioStreamPlayer2D
+@export var portal_particles: CPUParticles2D
+@export var death_particles: Array[CPUParticles2D]
 var spawned_bullets = []
 var rng = RandomNumberGenerator.new()
 var in_sandstorm= false
@@ -183,6 +185,8 @@ func spread_pattern():
 	await get_tree().create_timer(1).timeout
 func ring_shot():
 	var spawnedmissiles = ringshot.instantiate()
+	if stopped:
+		return
 	spawnedmissiles.global_position = CENTER
 	spawned_bullets.append(spawnedmissiles)
 	for i in spawnedmissiles.get_children():
@@ -234,12 +238,15 @@ func win():
 	for i in spawned_bullets:
 		if i != null:
 			i.queue_free()
-	await get_tree().create_timer(2).timeout
-	Global.round += 1
-	if !Global.library:
-		get_tree().change_scene_to_file("res://SelectionScreen.tscn")
-	elif Global.library:
-		get_tree().change_scene_to_file("res://Tutorial.tscn")
+	$Rotation/Area2D/CollisionShape2D.disabled = false
+	$Area2D2/CollisionShape2D.disabled = true
+	mlaunch.get_parent().rotation = angle + PI/2
+	for i in death_particles:
+		i.emitting = true
+	$CollisionShape2D.disabled = true
+	$Land.visible = false
+	portal_particles.emitting = true
+	$Area2D2.visible = false
 func _on_area_2d_2_body_entered(body):
 	pass # Replace with function body.
 	if body.is_in_group("player"):
@@ -249,3 +256,9 @@ func _on_area_2d_2_body_exited(body):
 	pass # Replace with function body.
 	if body.is_in_group("player"):
 		in_sandstorm = false
+func lose():
+	for i in spawned_bullets:
+		if i != null:
+			i.queue_free()
+	stopped = true
+	

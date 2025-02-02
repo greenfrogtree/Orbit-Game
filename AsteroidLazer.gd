@@ -23,6 +23,8 @@ func _process(delta):
 			damage_timer = damagetick
 	if is_colliding() and get_collider().is_in_group("shield") and get_collider().get_parent().value == 9 and on:
 		end()
+		get_collider().get_parent().shield_factor = 0
+		get_collider().get_parent().get_parent().sounds[6].play2()
 	#if on:
 		#$CPUParticles2D.position = points[0]
 		#$CPUParticles2D2.position = points[1]
