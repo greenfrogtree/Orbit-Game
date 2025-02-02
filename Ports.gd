@@ -40,3 +40,7 @@ func _ready():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	pass
+func die():
+	for i in ports:
+		i.laser.visible = false
+		i.saw_sprite.visible = false

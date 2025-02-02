@@ -24,7 +24,7 @@ var regened_health = 0
 var boosted = false
 var precision_bullet = preload("res://bullet.tscn")
 var regen_timer = regen_tick
-var spreadtimer = spreadtime
+var spreadtimer = 0
 var precisiontimer = precisiontime
 var missiletimer = missiletime
 var supertimer = supertime
@@ -86,11 +86,10 @@ func _ready():
 			neighbors[1] = num +1
 			if neighbors[0] == -1: neighbors[0] = 4
 			if neighbors[1] == 5: neighbors[1] = 0
-			if num in get_parent().ports[neighbors[0]].lamps_boosting:
-				pass
-			else:
-				get_parent().ports[neighbors[0]].lamps_boosting.append(num)
-				get_parent().ports[neighbors[0]].lamp_boost += 0.2
+			get_parent().ports[neighbors[0]].lamps_boosting.append(num)
+			get_parent().ports[neighbors[0]].lamp_boost += 0.2
+			get_parent().ports[neighbors[1]].lamps_boosting.append(num)
+			get_parent().ports[neighbors[1]].lamp_boost += 0.2
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):

@@ -33,7 +33,7 @@ var rng = RandomNumberGenerator.new()
 var in_sandstorm= false
 var elapsed_time= 0
 var missiletimer = 1
-var stopped = false
+var stopped = true
 @export var radiation_rotation = 0
 var attack = "missiles"
 var attack_timer = 1
@@ -57,6 +57,13 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	elapsed_time += delta
+	$Star.material.set_shader_parameter("time", elapsed_time *$Star.material.get_shader_parameter("time_speed")*10)
+	$Blobs.material.set_shader_parameter("time", elapsed_time *$Blobs.material.get_shader_parameter("time_speed")*100)
+	$Flares.material.set_shader_parameter("time", elapsed_time *$Flares.material.get_shader_parameter("time_speed")*10)
+	if stopped:
+		return
+	print($Radiation)
 	if health <= 0:
 		win()
 	if stopped:
@@ -78,7 +85,8 @@ func _process(delta):
 	pass
 	attack_timer -= delta
 	if attack_timer <= 0:
-		var random = rng.randi_range(-2,4)
+		#(-2,6)
+		var random = rng.randi_range(-2,6)
 		#print("reroll:" +str(random))
 		if random <= 0:
 			attack= "solarflare"
@@ -92,15 +100,13 @@ func _process(delta):
 		elif random == 3:
 			attack = "fireball"
 			attack_timer = 6
-		elif random == 4:
+		elif random >=4:
 			if !stormbig:
 				attack = "flare_combo"
 				attack_timer = 5
 
-	elapsed_time += delta
-	$Star.material.set_shader_parameter("time", elapsed_time *$Star.material.get_shader_parameter("time_speed")*10)
-	$Blobs.material.set_shader_parameter("time", elapsed_time *$Blobs.material.get_shader_parameter("time_speed")*100)
-	$Flares.material.set_shader_parameter("time", elapsed_time *$Flares.material.get_shader_parameter("time_speed")*10)
+	
+	
 	missiletimer -= delta
 	if missiletimer <= 0 and attack == "solarflare":
 		flare_attack()
@@ -326,15 +332,27 @@ func flare_combo():
 		await get_tree().create_timer(1.5).timeout
 func win():
 	stopped = true
+	player.won  = true
 	death_sound.play()
 	$CollisionShape2D.disabled = true
-	$Radiation.visible =false
-	$Radiation2.visible = false
-	$Radiation.queue_free()
-	$Radiation2.queue_free()
+	$Blobs.visible= false
+	$Star.visible = false
+	$Flares.visible = false
+	for i in death_particles:
+		i.emitting = true
+	#$Radiation.visible =false
+	#$Radiation2.visible = false
+	#$Radiation.queue_free()
+	#$Radiation2.queue_free()
 	for i in spawned_bullets:
-		i.queue_free()
+		if i!= null:
+			i.queue_free()
 	$Rotation/Area2D/CollisionShape2D.disabled = false
 	mlaunch.get_parent().rotation = angle + PI/2
 	portal_particles.emitting = true
 	#win stuff
+func lose():
+	for i in spawned_bullets:
+		if i != null:
+			i.queue_free()
+	stopped = true

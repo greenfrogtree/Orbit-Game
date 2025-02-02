@@ -46,6 +46,7 @@ var collision_normal = Vector2(0,0)
 var collision_timer = 0
 var collision_type = 0
 var lost = false
+var won = false
 @export var max_health = 250
 var health = 250
 # Called when the node enters the scene tree for the first time.
@@ -57,15 +58,16 @@ func _ready():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta):
 	#print(str(position))
-	print(str(velocity))
+	print(str(radius))
 	#print(str(changing_factor))
 	pass
-	if health <= 0 and !lost:
+	if health <= 0 and !lost and !won:
 		get_parent().lose()
 		$SubViewport/Graphics.visible = false
 		dash_particles.visible = false
 		death_particles.global_position = global_position
 		death_particles.emitting = true
+		$Ports.die()
 	$SubViewport/Graphics.position = Vector2(128,128)
 	$TextureRect.position = Vector2(-128,-129)
 	dash_cooldown -= delta
@@ -177,7 +179,7 @@ func _physics_process(delta):
 			else:
 				collision_type = 0
 			#planet collision (needs juice)
-	if Input.is_action_pressed("further") and changing_factor != 0:
+	if Input.is_action_pressed("further") and changing_factor != 0 and radius <= 275:
 		adjustment = adjustment - (relposition *delta * accel_factor)
 		state = "moving_out"
 		if adjustment.length() > max_adjustment:

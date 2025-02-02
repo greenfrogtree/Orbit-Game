@@ -36,6 +36,9 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	elapsed_time += delta
+	$Land.material.set_shader_parameter("time", elapsed_time *$Land.material.get_shader_parameter("time_speed")*2)
+	$Cloud.material.set_shader_parameter("time", elapsed_time *$Cloud.material.get_shader_parameter("time_speed")*2)
 	pass
 	if stopped:
 		return
@@ -57,9 +60,8 @@ func _process(delta):
 			attack ="homing"
 			attack_timer = 5
 	
-	elapsed_time += delta
-	$Land.material.set_shader_parameter("time", elapsed_time *$Land.material.get_shader_parameter("time_speed")*2)
-	$Cloud.material.set_shader_parameter("time", elapsed_time *$Cloud.material.get_shader_parameter("time_speed")*2)
+	
+	
 	missiletimer -= delta
 	if missiletimer <= 0 and attack == "missiles":
 		missile_attack()
@@ -145,6 +147,7 @@ func lose():
 	
 
 func win():
+	player.won = true
 	stopped = true
 	player.stopped = true
 	death_sound.play()

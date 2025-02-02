@@ -10,7 +10,7 @@ var text_dict = ["Empty, not much use at the moment, try adding something",
 				 "", "",
 				 "Blasters: Fires twin bullets rapidly. Very powerful, but heats up with use. If overheated, they take considerable time to reignite. \nLimited to 1",
 				 "Reconstructor: Regenerates health slowly if you are damaged, can heal up to half of your original health \nLimited to 1. ",
-				 "Lava Lamp: Boosts adjacent weapons' attack speeds/damage by a little bit. \nLimited to 1",
+				 "Lava Lamp: Boosts adjacent projectile weapons' attack speeds/damage by a little bit. \nLimited to 1",
 				 "Shield: Blocks hit, after every hit, it takes a couple seconds to regenerate. \nLimited to 2 "]
 #Empty: 0
 #Laser Cell: 1

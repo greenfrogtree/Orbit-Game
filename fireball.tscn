@@ -19,7 +19,7 @@ radius = 228.37
 [node name="Bullet" type="CharacterBody2D" node_paths=PackedStringArray("icon", "particles") groups=["enemybullet", "fireball"]]
 position = Vector2(75, 50)
 script = ExtResource("1_4rkow")
-original_speed = 1.75
+original_speed = 2.75
 icon = NodePath("Icon")
 particles = NodePath("CPUParticles2D")
 time = 5

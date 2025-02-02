@@ -1,6 +1,8 @@
 extends Node2D
 var falling = false
-
+var name_array = ["[center]A", "r", 'r','a','k','i','s']
+var erase = ["[center]Arraki","[center]Arrak","[center]Arra","[center]Arr","[center]Ar","[center]A", ""]
+var name2 = ["[center]O","r", "r", "u", "k", "i",'s']
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	pass # Replace with function body.
@@ -11,16 +13,30 @@ func _process(delta):
 	if falling:
 		$CanvasLayer/GameOver.position.y += delta * 300
 func start():
-	$Music.playing = true
+	
 	await get_tree().create_timer(0.5).timeout
 	visible = true
 	$Planet1/CanvasLayer.visible = true
 	await get_tree().create_timer(0.5).timeout
 	$Transition.open()
-	
+	for i in name_array:
+		print(i)
+		$Planet1/CanvasLayer/RichTextLabel.text += i
+		$Hurt.play()
+		await get_tree().create_timer(0.11).timeout
+	await get_tree().create_timer(0.7).timeout
+	for i in erase:
+		$Planet1/CanvasLayer/RichTextLabel.text = i
+		$Hurt.play()
+		await get_tree().create_timer(0.11).timeout
+	for i in name2:
+		$Planet1/CanvasLayer/RichTextLabel.text += i
+		$Hurt.play()
+		await get_tree().create_timer(0.11).timeout
+	$Music.playing = true
 	await get_tree().create_timer(0.2).timeout
 	$Player.stopped = false
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(1).timeout
 	$Planet1.stopped = false
 func end():
 	$Player.stopped = true

@@ -33,7 +33,7 @@ var radiation_speed = 1
 var gap
 @onready var mlaunch = $Rotation/MissileLaunchPoint
 var angle = 0
-var stopped = false
+var stopped = true
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	pass # Replace with function body.
@@ -44,6 +44,10 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	$Land.material.set_shader_parameter("time", elapsed_time *$Land.material.get_shader_parameter("time_speed")*10)
+	$Lakes.material.set_shader_parameter("time", elapsed_time *$Lakes.material.get_shader_parameter("time_speed")*2)
+	$Cloud.material.set_shader_parameter("time", elapsed_time *$Cloud.material.get_shader_parameter("time_speed")*2)
+	elapsed_time += delta
 	if stopped:
 		return
 	if health <= 0:
@@ -82,7 +86,7 @@ func _process(delta):
 			attack_timer = 5
 			lazer_attack()
 	
-	elapsed_time += delta
+	
 	$Land.material.set_shader_parameter("time", elapsed_time *$Land.material.get_shader_parameter("time_speed")*10)
 	$Lakes.material.set_shader_parameter("time", elapsed_time *$Lakes.material.get_shader_parameter("time_speed")*2)
 	$Cloud.material.set_shader_parameter("time", elapsed_time *$Cloud.material.get_shader_parameter("time_speed")*2)
@@ -175,6 +179,7 @@ func lazer_attack():
 	for i in stations:
 		i.lazers_end()
 func win():
+	player.won = true
 	stopped = true
 	death_sound.play()
 	$CollisionShape2D.disabled = true
@@ -193,3 +198,8 @@ func win():
 	$Rotation/Area2D/CollisionShape2D.disabled = false
 	mlaunch.get_parent().rotation = angle + PI/2
 	portal_particles.emitting = true
+func lose():
+	for i in spawned_bullets:
+		if i != null:
+			i.queue_free()
+	stopped = true

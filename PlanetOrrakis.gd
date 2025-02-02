@@ -33,7 +33,7 @@ var orbit_speed = 1
 var radiation_timer = 0
 var radiation_active= false
 var radiation_speed = 1
-var stopped = false
+var stopped = true
 @onready var mlaunch = $Rotation/MissileLaunchPoint
 var angle = 0
 var storm_growing = false
@@ -49,6 +49,8 @@ func _ready():
 	mlaunch.get_parent().global_position = CENTER
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	elapsed_time += delta
+	$Land.material.set_shader_parameter("time", elapsed_time *$Land.material.get_shader_parameter("time_speed")*10)
 	if stopped:
 		return
 	if health <= 0:
@@ -85,8 +87,8 @@ func _process(delta):
 				attack = "sandstorm"
 				attack_timer = 2
 
-	elapsed_time += delta
-	$Land.material.set_shader_parameter("time", elapsed_time *$Land.material.get_shader_parameter("time_speed")*10)
+	
+	
 	missiletimer -= delta
 	if missiletimer <= 0 and attack == "ufo":
 		ufo_attack()
@@ -129,6 +131,8 @@ func missile_attack():
 func ufo_attack():
 	var offset= PI/2 *player.rotation_direction
 	var spawnedufo = ufo.instantiate()
+	if stopped:
+		return
 	spawnedufo.global_position = global_position
 	spawnedufo.rotation = angle+PI/2 * offset
 	spawnedufo.player = player
@@ -233,6 +237,7 @@ func sandstorm():
 	await get_tree().create_timer(0.2).timeout
 	attack_sound.play2()
 func win():
+	player.won = true
 	stopped = true
 	death_sound.play2()
 	for i in spawned_bullets:
@@ -246,6 +251,7 @@ func win():
 	$CollisionShape2D.disabled = true
 	$Land.visible = false
 	portal_particles.emitting = true
+	sandstorm_particles.visible = false
 	$Area2D2.visible = false
 func _on_area_2d_2_body_entered(body):
 	pass # Replace with function body.

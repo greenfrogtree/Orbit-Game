@@ -1,6 +1,6 @@
 extends Node2D
 var falling = false
-
+var name_array = ["[center]E", "a", 'r','t','h']
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	pass # Replace with function body.
@@ -16,8 +16,13 @@ func start():
 	$Planet1/CanvasLayer.visible = true
 	await get_tree().create_timer(0.5).timeout
 	$Transition.open()
-	$Music.playing = true
 	await get_tree().create_timer(0.2).timeout
+	for i in name_array:
+		$Planet1/CanvasLayer/RichTextLabel.text += i
+		await get_tree().create_timer(0.11).timeout
+		$Hurt.play()
+	await get_tree().create_timer(0.2).timeout
+	$Music.playing = true
 	$Player.stopped = false
 	await get_tree().create_timer(0.5).timeout
 	$Planet1.stopped = false
@@ -31,14 +36,13 @@ func lose():
 	$PlayerDeath.play()
 	$Planet1.lose()
 	$Player.lost = true
+	await get_tree().create_timer(1).timeout
 	await end()
 	$CanvasLayer/GameOver.visible = true
 	$Attack.play()
 	await get_tree().create_timer(2).timeout
-	falling = true
 	await get_tree().create_timer(0.4).timeout
 	get_tree().change_scene_to_file("res://Tutorial.tscn")
-	
 
 func _on_area_2d_area_entered(area):
 	
